@@ -19,4 +19,4 @@ The QR carries the previous card IDs and the upcoming host’s four card IDs in 
 
 ## Card library
 
-`cards.json` holds 440 original bilingual entries. To substitute a deck, supply English and Traditional Chinese labels and a unique two-character uppercase alphanumeric ID for each entry. Rebuild and use the same build on both phones. See [third-party notices](THIRD_PARTY.md) for the bundled QR code.
+`cards.json` holds 755 English and Taiwan Traditional Chinese entries adapted from ZinkLu’s word list. See [card library sources and localization](CARD_LIBRARIES.md) for the original list, alternatives, and how to switch decks. See [third-party notices](THIRD_PARTY.md) for attribution.
