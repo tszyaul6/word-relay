@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f1e3">
-<title>Word Relay — 密語接力</title>
+<title>密語接力 — Word Relay</title>
 <style>:root {
   color-scheme: light;
   --paper: #f7f1e3;
@@ -24,25 +24,25 @@
 body { margin: 0 auto; max-width: 1500px; min-height: 100dvh; display: flex; flex-direction: column; }
 button, input { font: inherit; }
 button { cursor: pointer; color: inherit; }
-button:focus-visible, label:focus-within, a:focus-visible { outline: 3px solid #236792; outline-offset: 4px; }
+button:focus-visible, label:focus-within, summary:focus-visible, a:focus-visible { outline: 3px solid #236792; outline-offset: 4px; }
 button:disabled { cursor: wait; opacity: .7; }
 .topbar, .footer { display: flex; align-items: center; justify-content: space-between; margin-inline: clamp(20px, 5vw, 76px); }
 .topbar { height: 76px; border-bottom: 1px solid var(--line); }
+.localized { display: grid; gap: .12em; line-height: 1.22; }
+.localized > [lang="en"] { font-size: .8em; }
+.brand .localized { text-align: left; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: -.04em; border: 0; background: none; padding: 0; }
 .brand-mark { width: 27px; height: 27px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; padding: 3px; background: var(--green); border-radius: 5px; }
 .brand-mark i { background: var(--yellow); border-radius: 2px; }
 .brand-mark i:nth-child(2) { background: var(--coral); }
 .brand-mark i:nth-child(3) { background: var(--blue); }
 .brand-mark i:nth-child(4) { background: var(--mint); }
-.offline, .footer { letter-spacing: .1em; font-size: .7rem; font-weight: 800; }
-.offline { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
-.offline i { background: #42764c; height: 8px; width: 8px; border-radius: 50%; }
-.footer { min-height: 54px; border-top: 1px solid var(--line); margin-top: auto; color: #4d574b; }
+.footer { justify-content: flex-end; font-size: .76rem; font-weight: 750; min-height: 54px; border-top: 1px solid var(--line); margin-top: auto; color: #4d574b; }
 main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); outline: none; }
 .home { display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 8vw, 118px); }
-.home h1, .screen h1 { margin: 0; font-weight: 950; letter-spacing: -.075em; line-height: .9; }
-.home h1 { font-size: clamp(3.7rem, 8.3vw, 8.6rem); }
-.subtitle { margin: 13px 0 26px; font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 750; letter-spacing: .15em; }
+.home h1, .screen h1 { margin: 0; font-weight: 950; letter-spacing: -.045em; line-height: 1.05; }
+.home h1 { font-size: clamp(3.1rem, 7.1vw, 7.3rem); }
+.subtitle { margin: 13px 0 26px; font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 800; letter-spacing: .03em; }
 .actions { display: grid; gap: 12px; }
 .action { border: 2px solid var(--ink); width: 100%; min-height: 65px; border-radius: 12px; padding: 10px 16px; display: flex; text-align: left; align-items: center; gap: 13px; background: var(--mint); box-shadow: 0 3px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
 .action:nth-child(2) { background: var(--coral); }
@@ -50,8 +50,7 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .action:hover, .primary:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
 .action:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .action svg { width: 23px; height: 23px; flex: none; }
-.action b { display: block; font-size: 1.04rem; }
-.action small { display: block; margin-top: 1px; font-size: .78rem; }
+.action .localized { font-size: 1.04rem; font-weight: 800; }
 .arrow { margin-left: auto; font-size: 1.3rem; }
 .art { aspect-ratio: 1.06; border: 2px solid var(--ink); border-radius: 24px; background: #ebbd58; overflow: hidden; position: relative; display: grid; place-items: center; isolation: isolate; }
 .art::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .45; background-image: radial-gradient(#755016 1px, transparent 1.5px); background-size: 12px 12px; mask-image: linear-gradient(145deg,#000,transparent 75%); }
@@ -71,8 +70,10 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .spark.one { top: 13%; right: 13%; }.spark.two { bottom: 12%; left: 10%; font-size: clamp(18px, 3vw, 38px); }
 .screen { max-width: 560px; margin: 0 auto; }
 .screen.wide { max-width: 1080px; }
-.screen h1 { font-size: clamp(2.4rem, 7vw, 4.8rem); }
-.screen p { line-height: 1.5; }
+.screen h1 { font-size: clamp(2rem, 6vw, 4rem); }
+.screen h1 .localized > [lang="en"] { font-size: .52em; letter-spacing: -.02em; }
+.screen p { margin: 0 0 12px; line-height: 1.5; }
+.screen p .localized { gap: .32em; line-height: 1.45; }
 .screen-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .back, .text-button { background: transparent; border: 0; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; min-height: 44px; font-weight: 750; }
 .back { margin-bottom: 14px; }
@@ -83,18 +84,23 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .primary { box-shadow: 0 3px 0 var(--ink); }
 .secondary { background: var(--cream); }
 .qr { display: block; width: min(100%, 260px); height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; }
-.camera { width: 100%; max-height: 46dvh; background: var(--green); border-radius: 12px; object-fit: contain; }
+.camera-preview { width: min(100%, 60dvh, 410px); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border: 2px solid var(--green); border-radius: 12px; background: var(--green); }
+.camera-preview video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.error > span { display: block; }
+.error > [lang="en"] { font-size: .8em; }
+.error:empty { display: none; }
 .error { color: #8a321e; font-weight: 750; min-height: 1.4em; overflow-wrap: anywhere; }
 .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .file-label { cursor: pointer; display: inline-grid; place-items: center; }
 .board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 20px); background: var(--green); padding: clamp(8px, 2vw, 20px); border: 2px solid var(--ink); border-radius: 18px; }
-.word { min-height: clamp(115px, 27vw, 185px); background: var(--mint); display: flex; flex-direction: column; justify-content: space-between; border: 2px solid var(--ink); box-shadow: inset 0 0 0 4px #fff3, 0 3px #152c21; border-radius: 10px; padding: clamp(9px, 2vw, 20px); min-width: 0; overflow-wrap: anywhere; }
-.word:nth-child(2) { background: var(--coral); }
-.word:nth-child(3) { background: var(--yellow); }
-.word:nth-child(4) { background: var(--blue); }
+.word { min-height: clamp(115px, 27vw, 185px); background: var(--slot-color); display: flex; flex-direction: column; justify-content: space-between; border: 2px solid var(--ink); box-shadow: inset 0 0 0 4px #fff3, 0 3px #152c21; border-radius: 10px; padding: clamp(9px, 2vw, 20px); min-width: 0; overflow-wrap: anywhere; }
+[data-slot="1"] { --slot-color: var(--mint); }
+[data-slot="2"] { --slot-color: var(--coral); }
+[data-slot="3"] { --slot-color: var(--yellow); }
+[data-slot="4"] { --slot-color: var(--blue); }
 .slot { font-size: 1.05rem; font-weight: 900; }
-.word strong { display: block; font-size: clamp(.95rem, 3.5vw, 1.7rem); line-height: 1.16; }
-.word [lang] { display: block; font-size: clamp(.95rem, 3vw, 1.4rem); margin-top: .3em; }
+.word strong { display: block; font-size: clamp(1.48rem, 5.6vw, 2.9rem); line-height: 1.13; }
+.word [lang="en"] { display: block; font-size: clamp(1.04rem, 4.1vw, 1.9rem); font-weight: 730; line-height: 1.13; margin-top: .26em; }
 .mask { letter-spacing: .24em; }
 .room-controls { margin-top: 18px; }
 .menu { position: relative; flex: none; }
@@ -104,10 +110,9 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .menu-panel button { background: none; text-align: left; border: 0; border-radius: 4px; min-height: 44px; padding: 6px 12px; font-weight: 750; }
 .menu-panel button:hover { background: var(--yellow); }
 .digits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
-.digits strong { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 12px; background: var(--yellow); font-size: clamp(2.5rem, 11vw, 5rem); }
-.digits strong:nth-child(2) { background: var(--coral); }
-.digits strong:nth-child(3) { background: var(--mint); }
-.countdown { font-weight: 950; font-size: 1.8rem; min-width: 3ch; }
+.digits strong { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 12px; background: var(--slot-color); font-size: clamp(2.5rem, 11vw, 5rem); }
+.countdown-screen { display: grid; justify-items: center; gap: clamp(14px, 3vmin, 30px); text-align: center; }
+.countdown-circle { display: grid; place-items: center; inline-size: clamp(126px, 47vmin, 270px); aspect-ratio: 1; border: 4px solid var(--green); border-radius: 50%; background: var(--yellow); box-shadow: 0 6px 0 var(--green), inset 0 0 0 7px var(--cream); font-size: clamp(4.4rem, 28vmin, 9.4rem); line-height: 1; font-weight: 950; font-variant-numeric: tabular-nums; }
 [hidden] { display: none !important; }
 @media (max-width: 620px) and (orientation: portrait) {
   .topbar { height: 62px; }
@@ -122,15 +127,15 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 @media (orientation: landscape) and (max-height: 530px) {
   .topbar { height: 51px; }
   main { padding-block: 19px; }
-  .footer { min-height: 39px; }
-  .home h1 { font-size: clamp(3rem, 7vw, 5.3rem); }
+  .footer { justify-content: flex-end; font-size: .76rem; font-weight: 750; min-height: 39px; }
+  .home h1 { font-size: clamp(2.4rem, 6vw, 5.3rem); }
   .subtitle { margin: 7px 0 14px; }
   .art { aspect-ratio: 1.3; }
   .action { min-height: 47px; padding-block: 5px; }
   .board { padding: 10px; gap: 10px; }
   .word { min-height: 104px; padding: 9px; }
-  .word strong { font-size: clamp(.9rem, 2.4vw, 1.32rem); }
-  .word [lang] { font-size: clamp(.9rem, 2.2vw, 1.16rem); }
+  .word strong { font-size: clamp(1.42rem, 3.7vw, 2.15rem); }
+  .word [lang="en"] { font-size: clamp(1.02rem, 2.6vw, 1.52rem); }
   .room-controls { margin-top: 12px; }
   .screen h1 { font-size: 2.4rem; }
 }
@@ -139,14 +144,13 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 </head>
 <body>
 <header class="topbar">
-  <button class="brand" id="brand" type="button" aria-label="Word Relay home">
+  <button class="brand" id="brand" type="button" aria-label="密語接力首頁 / Word Relay home">
     <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span>WORD RELAY</span>
+    <span class="localized"><span>密語接力</span><span lang="en">WORD RELAY</span></span>
   </button>
-  <span class="offline"><i aria-hidden="true"></i> OFFLINE PLAY</span>
 </header>
 <main id="app" tabindex="-1"></main>
-<footer class="footer"><span lang="zh-Hant">密語接力</span><span>ENGLISH / 繁體中文</span></footer>
+<footer class="footer"><span class="localized"><span>製作：@tszyaul6</span><span lang="en">Made by @tszyaul6</span></span></footer>
 <script>/*
 # Third-party notices
 
@@ -1684,6 +1688,7 @@ function createGameLibrary(cards, version, random = Math.random) {
   const include = (bits, index) => { bits[index >> 3] |= 1 << (index % 8); };
   const has = (bits, index) => (bits[index >> 3] & (1 << (index % 8))) !== 0;
   const indices = cards.map((_, index) => index);
+  const roomError = (en, zh) => Object.assign(Error(en), { zh });
 
   function draw(values, count) {
     const pool = [...values];
@@ -1700,10 +1705,10 @@ function createGameLibrary(cards, version, random = Math.random) {
   }
 
   function decode(text) {
-    if (!/^[A-Za-z0-9_-]+$/.test(text)) throw Error('This QR contains an invalid card list.');
+    if (!/^[A-Za-z0-9_-]+$/.test(text)) throw roomError('This QR contains an invalid card list.', 'QR 碼中的卡片清單無效。');
     const bits = Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0));
     if (bits.length !== bytes || encode(bits) !== text || (cards.length % 8 && bits.at(-1) >> (cards.length % 8))) {
-      throw Error('This QR contains an invalid card list.');
+      throw roomError('This QR contains an invalid card list.', 'QR 碼中的卡片清單無效。');
     }
     return bits;
   }
@@ -1729,26 +1734,26 @@ function createGameLibrary(cards, version, random = Math.random) {
   }
 
   function join(wire, previous = null) {
-    if (typeof wire !== 'string' || wire.length > 400 || !wire.startsWith('WR1.')) throw Error('Scan a Word Relay room QR.');
+    if (typeof wire !== 'string' || wire.length > 400 || !wire.startsWith('WR1.')) throw roomError('Scan a Word Relay room QR.', '請掃描「密語接力」的房間 QR 碼。');
     const parts = wire.split('.');
-    if (parts.length !== 9) throw Error('This room QR is incomplete.');
+    if (parts.length !== 9) throw roomError('This room QR is incomplete.', '這個房間 QR 碼的資料不完整。');
     const [, library, series, sequence, encoded, ...hostValues] = parts;
-    if (library !== version) throw Error('This QR uses a different card library. Open the same app version on both phones.');
+    if (library !== version) throw roomError('This QR uses a different card library. Open the same app version on both phones.', '這個 QR 碼使用不同的牌庫。請在兩支手機上開啟相同版本。');
     if (!/^[0-9a-f]{16}$/.test(series) || !/^[1-9][0-9]{0,8}$/.test(sequence) || hostValues.some(value => !/^(0|[1-9][0-9]{0,3})$/.test(value))) {
-      throw Error('This room QR is invalid.');
+      throw roomError('This room QR is invalid.', '這個房間 QR 碼無效。');
     }
     const round = Number(sequence);
     if (previous?.role === 'joiner' && previous.wire === wire) return previous;
     if (previous && (previous.role !== 'host' || series !== previous.series || round !== previous.round + 1)) {
-      throw Error('Ask the other team to show the QR for the next deal.');
+      throw roomError('Ask the other team to show the QR for the next deal.', '請對方隊伍顯示下一局的 QR 碼。');
     }
     const used = decode(encoded);
     const host = hostValues.map(Number);
     if (new Set(host).size !== 4 || host.some(index => index >= cards.length || !has(used, index))) {
-      throw Error('This QR contains an invalid deal.');
+      throw roomError('This QR contains an invalid deal.', 'QR 碼中的發牌資料無效。');
     }
     const available = indices.filter(index => !has(used, index));
-    if (available.length < 4) throw Error('This QR has too few cards left to join.');
+    if (available.length < 4) throw roomError('This QR has too few cards left to join.', '這個 QR 碼的剩餘卡片不足，無法加入。');
     const own = draw(available, 4);
     own.forEach(index => include(used, index));
     return { role: 'joiner', series, round, own, current: [...host, ...own], used: encode(used), wire };
@@ -1797,20 +1802,22 @@ function createGameLibrary(cards, version, random = Math.random) {
     app.focus({ preventScroll: true });
   }
 
-  const action = (name, label, translation) => `
+  const bilingual = (zh, en) => `<span class="localized"><span>${zh}</span><span lang="en">${en}</span></span>`;
+
+  const action = (name, zh, en) => `
     <button class="action" id="${name}" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${icons[name]}</svg>
-      <span><b>${label}</b><small lang="zh-Hant">${translation}</small></span>
+      ${bilingual(zh, en)}
       <span class="arrow" aria-hidden="true">→</span>
     </button>`;
 
   function home() {
     render('home', `<section class="home"><div>
-      <h1>Word<br>Relay.</h1><p class="subtitle" lang="zh-Hant">密語接力</p>
+      <h1>密語接力</h1><p class="subtitle" lang="en">Word Relay</p>
       <div class="actions">
-      ${action('create', 'Create a room', '建立房間')}
-      ${action('join', 'Join a room', '加入房間')}
-      ${action('clue', 'Draw clue code', '抽取提示密碼')}
+      ${action('create', '建立房間', 'Create a room')}
+      ${action('join', '加入房間', 'Join a room')}
+      ${action('clue', '抽取提示密碼', 'Draw clue code')}
       </div></div>
       <div class="art" aria-hidden="true">
         <span class="orbit"></span><span class="orbit"></span><span class="orbit"></span>
@@ -1831,14 +1838,14 @@ function createGameLibrary(cards, version, random = Math.random) {
 
   function clue() {
     render('clue', `<section class="screen">
-      <button class="back" id="back">← Home</button>
-      <div class="screen-head"><h1>Clue code</h1></div>
-      <p>Give clues for these slots in order.</p>
+      <button class="back" id="back">${bilingual('← 首頁', '← Home')}</button>
+      <div class="screen-head"><h1>${bilingual('提示密碼', 'Clue code')}</h1></div>
+      <p>${bilingual('請依照畫面上的編號順序給提示。', 'Give clues for these slots in order.')}</p>
       <div id="digits" class="digits" aria-live="polite"></div>
-      <button class="primary" id="draw">Draw again</button>
+      <button class="primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
     </section>`);
     const draw = () => {
-      document.querySelector('#digits').innerHTML = game.clue().map(digit => `<strong>${digit}</strong>`).join('');
+      document.querySelector('#digits').innerHTML = game.clue().map(digit => `<strong data-slot="${digit}">${digit}</strong>`).join('');
     };
     draw();
     listen('draw', draw);
@@ -1851,20 +1858,20 @@ function createGameLibrary(cards, version, random = Math.random) {
     unlocked = false;
     save();
     render('share', `<section class="screen">
-      <div class="screen-head"><h1>Room QR</h1></div>
+      <div class="screen-head"><h1>${bilingual('房間 QR 碼', 'Room QR')}</h1></div>
       <div class="panel stack">
-        <p>Let the other team scan this QR, then tap Start on each phone.</p>
-        ${next.reset ? '<p>The card library has been refreshed.</p>' : ''}
-        <canvas class="qr" id="qr" role="img" aria-label="Room QR code"></canvas>
+        <p>${bilingual('請讓對方隊伍掃描這個 QR 碼，再各自在手機上點選「開始」。', 'Let the other team scan this QR, then tap Start on each phone.')}</p>
+        ${next.reset ? `<p>${bilingual('牌庫已重新洗牌。', 'The card library has been refreshed.')}</p>` : ''}
+        <canvas class="qr" id="qr" role="img" aria-label="房間 QR 碼 / Room QR code"></canvas>
         <div class="row">
-          <button class="primary" id="start">Start</button>
-          <button class="secondary" id="download">Save QR image</button>
+          <button class="primary" id="start">${bilingual('開始', 'Start')}</button>
+          <button class="secondary" id="download">${bilingual('儲存 QR 碼圖片', 'Save QR image')}</button>
         </div>
       </div>
     </section>`);
     const canvas = document.querySelector('#qr');
     paintQr(canvas, next.wire);
-    listen('start', () => { board(); startCountdown(); });
+    listen('start', startCountdown);
     listen('download', () => {
       const link = document.createElement('a');
       link.href = canvas.toDataURL('image/png');
@@ -1894,20 +1901,28 @@ function createGameLibrary(cards, version, random = Math.random) {
 
   function scanner(previous = null) {
     render('scan', `<section class="screen">
-      <button class="back" id="back">← ${previous ? 'Back to cards' : 'Home'}</button>
-      <div class="screen-head"><h1>Scan room QR</h1></div>
+      <button class="back" id="back">${previous ? bilingual('← 返回隊伍卡片', '← Back to cards') : bilingual('← 首頁', '← Home')}</button>
+      <div class="screen-head"><h1>${bilingual('掃描房間 QR 碼', 'Scan room QR')}</h1></div>
       <div class="panel stack">
-        <video id="camera" class="camera" muted playsinline hidden></video>
+        <div class="camera-preview" id="camera-preview" hidden><video id="camera" muted playsinline></video></div>
         <div class="row">
-          <button id="scan-camera" class="primary">Open camera</button>
+          <button id="scan-camera" class="primary">${bilingual('開啟相機', 'Open camera')}</button>
           <label class="secondary file-label">
-            Scan from photo <input id="photo" class="file-input" type="file" accept="image/*">
+            ${bilingual('從照片掃描', 'Scan from photo')} <input id="photo" class="file-input" type="file" accept="image/*">
           </label>
         </div>
         <div id="scan-message" class="error" role="status"></div>
       </div>
     </section>`);
     const message = document.querySelector('#scan-message');
+    function announce(zh, en) {
+      const english = document.createElement('span');
+      english.lang = 'en';
+      english.textContent = en;
+      const chinese = document.createElement('span');
+      chinese.textContent = zh;
+      message.replaceChildren(chinese, english);
+    }
     function accept(wire) {
       try {
         const joined = game.join(wire, previous);
@@ -1915,29 +1930,34 @@ function createGameLibrary(cards, version, random = Math.random) {
         deal = joined;
         visible = false;
         save();
-        board();
+        if (unlocked) board();
+        else ready();
         return true;
       } catch (error) {
-        message.textContent = error.message;
+        announce(error.zh ?? '無法讀取房間 QR 碼。', error.zh ? error.message : 'Could not read the room QR.');
         return false;
       }
     }
     const video = document.querySelector('#camera');
+    const preview = document.querySelector('#camera-preview');
     const canvas = document.createElement('canvas');
     const context = canvas.getContext('2d', { willReadFrequently: true });
 
-    async function readImage(image, width, height, limit) {
-      const ratio = Math.min(1, limit / Math.max(width, height));
-      canvas.width = Math.max(1, Math.round(width * ratio));
-      canvas.height = Math.max(1, Math.round(height * ratio));
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    async function readImage(image, width, height, limit, square = false) {
+      const cropWidth = square ? Math.min(width, height) : width;
+      const cropHeight = square ? cropWidth : height;
+      const ratio = Math.min(1, limit / Math.max(cropWidth, cropHeight));
+      canvas.width = Math.max(1, Math.round(cropWidth * ratio));
+      canvas.height = Math.max(1, Math.round(cropHeight * ratio));
+      context.drawImage(image, (width - cropWidth) / 2, (height - cropHeight) / 2,
+        cropWidth, cropHeight, 0, 0, canvas.width, canvas.height);
       return readQr(context.getImageData(0, 0, canvas.width, canvas.height));
     }
 
     listen('back', () => previous ? board() : home());
     listen('scan-camera', async event => {
       if (!navigator.mediaDevices?.getUserMedia) {
-        message.textContent = 'Camera access is unavailable here. Use Scan from photo.';
+        announce('無法開啟相機，請改用「從照片掃描」。', 'Camera access is unavailable here. Use Scan from photo.');
         return;
       }
       const button = event.currentTarget;
@@ -1951,16 +1971,16 @@ function createGameLibrary(cards, version, random = Math.random) {
         }
         stream = camera;
         video.srcObject = stream;
-        video.hidden = false;
+        preview.hidden = false;
         await video.play();
         if (generation !== scanGeneration) return;
         let last = 0;
         async function scan(now) {
           if (generation !== scanGeneration) return;
           try {
-            if (video.videoWidth && now - last >= 160) {
+            if (video.videoWidth && video.videoHeight && now - last >= 160) {
               last = now;
-              const wire = await readImage(video, video.videoWidth, video.videoHeight, 850);
+              const wire = await readImage(video, video.videoWidth, video.videoHeight, 850, true);
               if (generation !== scanGeneration) return;
               if (wire && accept(wire)) return;
             }
@@ -1968,18 +1988,18 @@ function createGameLibrary(cards, version, random = Math.random) {
           } catch {
             if (generation !== scanGeneration) return;
             stopCamera();
-            video.hidden = true;
+            preview.hidden = true;
             button.disabled = false;
-            message.textContent = 'The camera could not read the QR. Try Scan from photo.';
+            announce('相機無法讀取 QR 碼，請試試「從照片掃描」。', 'The camera could not read the QR. Try Scan from photo.');
           }
         }
         frame = requestAnimationFrame(scan);
       } catch {
         if (generation !== scanGeneration) return;
         stopCamera();
-        video.hidden = true;
+        preview.hidden = true;
         button.disabled = false;
-        message.textContent = 'Camera access is unavailable. Use Scan from photo.';
+        announce('無法開啟相機，請改用「從照片掃描」。', 'Camera access is unavailable. Use Scan from photo.');
       }
     });
 
@@ -1989,7 +2009,7 @@ function createGameLibrary(cards, version, random = Math.random) {
       input.value = '';
       if (!file) return;
       stopCamera();
-      video.hidden = true;
+      preview.hidden = true;
       document.querySelector('#scan-camera').disabled = false;
       const generation = scanGeneration;
       const url = URL.createObjectURL(file);
@@ -2000,9 +2020,9 @@ function createGameLibrary(cards, version, random = Math.random) {
         const wire = await readImage(image, image.naturalWidth, image.naturalHeight, 1800);
         if (generation !== scanGeneration || view !== 'scan') return;
         if (wire) accept(wire);
-        else message.textContent = 'No QR found. Try a clear image of the entire code.';
+        else announce('找不到 QR 碼，請選擇完整且清晰的 QR 碼圖片。', 'No QR found. Try a clear image of the entire code.');
       } catch {
-        if (generation === scanGeneration) message.textContent = 'Could not read that photo. Try another image.';
+        if (generation === scanGeneration) announce('無法讀取照片，請換一張圖片。', 'Could not read that photo. Try another image.');
       } finally {
         URL.revokeObjectURL(url);
       }
@@ -2011,40 +2031,41 @@ function createGameLibrary(cards, version, random = Math.random) {
 
   function board() {
     render('board', `<section class="screen wide">
-      <div class="screen-head"><h1>Team cards</h1>
+      <div class="screen-head"><h1>${bilingual('隊伍卡片', 'Team cards')}</h1>
         <details class="menu">
-          <summary aria-label="Room options">⋯</summary>
+          <summary aria-label="房間選項 / Room options">⋯</summary>
           <div class="menu-panel">
-            <button id="next">Next Game</button>
-            <button id="redeal">Redeal Cards</button>
+            <button id="next">${bilingual('下一局', 'Next game')}</button>
+            <button id="end">${bilingual('結束遊戲', 'End game')}</button>
           </div>
         </details>
       </div>
       <div class="board" id="words"></div>
       <div class="room-controls row">
-        <button class="primary" id="visibility">${unlocked ? (visible ? 'Hide cards' : 'Reveal cards') : 'Start'}</button>
-        <span class="countdown" id="countdown" role="status" aria-live="polite"></span>
+        <button class="primary" id="visibility">${visible ? bilingual('隱藏卡片', 'Hide cards') : bilingual('顯示卡片', 'Reveal cards')}</button>
       </div>
     </section>`);
     const board = document.querySelector('#words');
     deal.own.forEach((index, position) => {
       const tile = document.createElement('div');
       tile.className = 'word';
+      tile.dataset.slot = position + 1;
       const slot = document.createElement('span');
       slot.className = 'slot';
       slot.textContent = position + 1;
       tile.append(slot);
       const face = document.createElement('div');
       if (visible) {
-        const english = document.createElement('strong');
+        const english = document.createElement('span');
+        english.lang = 'en';
         english.textContent = CARDS[index].en;
-        const chinese = document.createElement('span');
+        const chinese = document.createElement('strong');
         chinese.lang = 'zh-Hant';
         chinese.textContent = CARDS[index]['zh-Hant'];
-        face.append(english, chinese);
+        face.append(chinese, english);
       } else {
         face.className = 'mask';
-        face.setAttribute('aria-label', 'Card hidden');
+        face.setAttribute('aria-label', '卡片已隱藏 / Card hidden');
         face.textContent = '•••';
       }
       tile.append(face);
@@ -2052,7 +2073,6 @@ function createGameLibrary(cards, version, random = Math.random) {
     });
 
     listen('visibility', () => {
-      if (!unlocked) { startCountdown(); return; }
       visible = !visible;
       boardView();
     });
@@ -2062,7 +2082,7 @@ function createGameLibrary(cards, version, random = Math.random) {
       else scanner(deal);
     };
     listen('next', advance);
-    listen('redeal', advance);
+    listen('end', end);
   }
 
   function boardView() {
@@ -2070,22 +2090,45 @@ function createGameLibrary(cards, version, random = Math.random) {
     document.querySelector('#visibility').focus({ preventScroll: true });
   }
 
+  function ready() {
+    render('ready', `<section class="screen">
+      <div class="screen-head"><h1>${bilingual('已加入房間', 'Room joined')}</h1></div>
+      <div class="panel stack">
+        <p>${bilingual('點選「開始」後，請將手機轉向自己的隊伍。', 'Tap Start, then turn the phone toward your team.')}</p>
+        <div class="row"><button class="primary" id="start">${bilingual('開始', 'Start')}</button></div>
+      </div>
+    </section>`);
+    listen('start', startCountdown);
+  }
+
   function startCountdown() {
-    const button = document.querySelector('#visibility');
+    render('countdown', `<section class="screen countdown-screen">
+      <h1>${bilingual('準備開牌', 'Get ready')}</h1>
+      <div class="countdown-circle" id="countdown" role="status" aria-live="polite"></div>
+      <p>${bilingual('請將手機轉向自己的隊伍。', 'Turn the phone toward your team.')}</p>
+    </section>`);
     const counter = document.querySelector('#countdown');
-    button.disabled = true;
     let remaining = 3;
     const tick = () => {
       if (remaining === 0) {
         unlocked = true;
+        visible = true;
         save();
-        boardView();
+        board();
         return;
       }
       counter.textContent = remaining--;
       timer = setTimeout(tick, 1000);
     };
     tick();
+  }
+
+  function end() {
+    deal = null;
+    visible = false;
+    unlocked = false;
+    save();
+    home();
   }
 
   brand.addEventListener('click', () => { if (!deal) home(); });
@@ -2098,7 +2141,8 @@ function createGameLibrary(cards, version, random = Math.random) {
     }
   } catch { /* Local file storage may be unavailable. */ }
   if (deal && deal.role === 'host' && !unlocked) showHost(deal, true);
-  else if (deal) board();
+  else if (deal && unlocked) board();
+  else if (deal) ready();
   else home();
 })();
 </script>
