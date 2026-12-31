@@ -53,7 +53,9 @@ const script = [
   encoder, reader, await source('game.js')
 ].join('\n').replace(/<\/script/gi, '<\\/script');
 const [template, css, app] = await Promise.all([source('page.html'), source('style.css'), source('app.js')]);
+const favicon = await readFile(new URL('docs/icons/favicon.png', import.meta.url), 'base64');
 const result = template
+  .replace('/* FAVICON */', () => favicon)
   .replace('/* CSS */', () => css)
   .replace('/* ENGINE */', () => script)
   .replace('/* APP */', () => app);
