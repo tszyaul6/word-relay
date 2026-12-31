@@ -211,8 +211,9 @@ body[data-view="countdown"] #app {
   .art-keys b { font-size: 1.5rem; }
 }
 @media (orientation: landscape) {
-  :root:has(body.playing) { background: var(--green); }
-  .playing { background: var(--green); }
+  :root:has(body[data-view="board"]),
+  body[data-view="board"] { background: var(--green); }
+  body[data-view="clue"] { background: var(--paper); }
   .topbar,
   .home-credit,
   .clue-screen > .back,
