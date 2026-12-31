@@ -11,6 +11,11 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <style>:root {
   color-scheme: light;
+  --viewport-height: 100vh;
+  --vh: calc(var(--viewport-height) / 100);
+  height: var(--viewport-height);
+  overflow: hidden;
+  overscroll-behavior: none;
   touch-action: manipulation;
   touch-action: pan-x pan-y;
   --paper: #f7f1e3;
@@ -32,13 +37,24 @@
   -webkit-user-select: none;
   user-select: none;
 }
-body { margin: 0 auto; max-width: 1500px; min-height: 100dvh; display: flex; flex-direction: column; }
+@supports (height: 100dvh) {
+  :root { --viewport-height: 100dvh; }
+}
+body {
+  margin: 0 auto;
+  max-width: 1500px;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+}
 button, input { font: inherit; }
 button { cursor: pointer; color: inherit; }
 button:focus-visible, label:focus-within, summary:focus-visible, a:focus-visible { outline: 3px solid #236792; outline-offset: 4px; }
 button:disabled { cursor: wait; opacity: .7; }
 .topbar { display: flex; align-items: center; justify-content: space-between; margin-inline: clamp(20px, 5vw, 76px); }
-.topbar { height: 76px; border-bottom: 1px solid var(--line); touch-action: manipulation; }
+.topbar { flex: none; height: clamp(46px, calc(var(--vh) * 8), 68px); border-bottom: 1px solid var(--line); touch-action: manipulation; }
 .localized { display: grid; gap: .12em; line-height: 1.22; }
 .localized > [lang="en"] { font-size: .8em; }
 .stable-label { display: grid; }
@@ -49,14 +65,32 @@ button:disabled { cursor: wait; opacity: .7; }
 .brand:disabled { opacity: 1; cursor: default; pointer-events: none; }
 .brand-mark i { background: var(--slot-color); border-radius: 2px; }
 .brand-mark { width: 27px; height: 27px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; padding: 3px; background: var(--green); border-radius: 5px; }
-main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); outline: none; }
-.home { display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 8vw, 118px); }
-.home-credit { margin-top: 24px; text-align: left; color: #64695e; font-size: .8rem; }
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  padding: clamp(12px, calc(var(--vh) * 2.5), 36px)
+    max(clamp(16px, 5vw, 76px), env(safe-area-inset-right, 0px))
+    max(clamp(12px, calc(var(--vh) * 2.5), 36px), env(safe-area-inset-bottom, 0px))
+    max(clamp(16px, 5vw, 76px), env(safe-area-inset-left, 0px));
+  outline: none;
+}
+body[data-view="home"] main { grid-template-rows: minmax(0, 1fr) auto; gap: clamp(6px, calc(var(--vh) * 1.8), 20px); }
+.home {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(100%, 540px);
+  margin-inline: auto;
+  gap: clamp(8px, calc(var(--vh) * 2.3), 24px);
+  min-height: 0;
+}
+.home-credit { width: min(100%, 540px); margin-inline: auto; text-align: left; color: #64695e; font-size: .8rem; }
 .home-credit a { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
 .home-heading .brand-mark { display: none; }
 .home h1, .screen h1 { margin: 0; font-weight: 950; letter-spacing: -.045em; line-height: 1.05; }
-.home h1 { font-size: clamp(3.1rem, 7.1vw, 7.3rem); }
-.subtitle { margin: 13px 0 26px; font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 800; letter-spacing: .03em; }
+.home h1 { font-size: clamp(1.85rem, min(10vw, calc(var(--vh) * 6.2)), 4.5rem); }
+.subtitle { margin: 4px 0 clamp(10px, calc(var(--vh) * 2), 22px); font-size: clamp(.95rem, calc(var(--vh) * 2.7), 1.6rem); font-weight: 800; letter-spacing: .03em; }
 .control {
   min-height: 46px;
   padding: 10px 16px;
@@ -73,20 +107,20 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
   .control:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
 }
 .control:not(:disabled):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
-.actions { display: grid; gap: 12px; }
-.action { width: 100%; min-height: 65px; display: flex; text-align: left; align-items: center; gap: 13px; background: var(--mint); }
+.actions { display: grid; gap: clamp(7px, calc(var(--vh) * 1.6), 12px); }
+.action { width: 100%; min-height: clamp(44px, calc(var(--vh) * 8), 65px); padding-block: clamp(4px, calc(var(--vh) * 1.15), 10px); display: flex; text-align: left; align-items: center; gap: 13px; background: var(--mint); }
 .action:nth-child(2) { background: var(--coral); }
 .action:nth-child(3) { background: var(--yellow); }
 .action:nth-child(4) { background: var(--blue); }
 .action svg { width: 23px; height: 23px; flex: none; }
 .action .localized { font-size: 1.04rem; font-weight: 800; }
 .arrow { margin-left: auto; font-size: 1.3rem; }
-.art { aspect-ratio: 1.06; border: 2px solid var(--ink); border-radius: 24px; background: #ebbd58; overflow: hidden; position: relative; display: grid; place-items: center; isolation: isolate; }
+.art { container-type: size; min-height: 0; max-height: 300px; border: 2px solid var(--ink); border-radius: 24px; background: #ebbd58; overflow: hidden; position: relative; display: grid; place-items: center; isolation: isolate; }
 .art::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .45; background-image: radial-gradient(#755016 1px, transparent 1.5px); background-size: 12px 12px; mask-image: linear-gradient(145deg,#000,transparent 75%); }
 .orbit { position: absolute; width: 85%; aspect-ratio: 1; border: 1px solid #895f20; border-radius: 50%; opacity: .52; }
 .orbit:nth-child(2) { width: 70%; }
 .orbit:nth-child(3) { width: 54%; }
-.art-board { position: relative; width: 75%; background: var(--green); color: var(--cream); padding: 5% 5% 7%; transform: rotate(-11deg); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 8px 13px 0 #593e1c66, inset 0 1px #fff5; }
+.art-board { position: relative; width: 75%; width: min(75%, 110cqh); background: var(--green); color: var(--cream); padding: 5% 5% 7%; transform: rotate(-11deg); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 8px 13px 0 #593e1c66, inset 0 1px #fff5; }
 .art-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8%; }
 .art-top span { height: 5px; width: 28%; background: #e2d4a7; border-radius: 4px; }
 .art-top i { display: block; width: 8px; height: 8px; background: #f4cd72; border-radius: 50%; box-shadow: -13px 0 #ee9e84, -26px 0 #b8d4b5; }
@@ -97,26 +131,53 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .art-keys b:nth-child(4) { background: var(--blue); }
 .spark { position: absolute; font-size: clamp(24px, 5vw, 58px); font-weight: 400; line-height: 1; }
 .spark.one { top: 13%; right: 13%; }.spark.two { bottom: 12%; left: 10%; font-size: clamp(18px, 3vw, 38px); }
-.screen { max-width: 560px; margin: 0 auto; }
+.screen { width: 100%; min-height: 0; max-width: 560px; margin: 0 auto; }
 .screen.wide { max-width: 1080px; }
-.screen h1 { font-size: clamp(2rem, 6vw, 4rem); }
+.screen h1 { font-size: clamp(1.55rem, min(6.5vw, calc(var(--vh) * 5.5)), 3.4rem); }
 .screen h1 .localized > [lang="en"] { font-size: .52em; letter-spacing: -.02em; }
 .screen p { margin: 0 0 12px; line-height: 1.5; }
 .screen p .localized { gap: .32em; line-height: 1.45; }
-.screen-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.back { margin-bottom: 14px; display: inline-flex; align-items: center; gap: .4em; }
+.screen-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: clamp(8px, calc(var(--vh) * 2.5), 20px); }
+.back { margin-bottom: clamp(7px, calc(var(--vh) * 1.7), 14px); display: inline-flex; align-items: center; gap: .4em; }
 .panel { padding: clamp(16px, 4vw, 27px); border: 2px solid var(--ink); border-radius: 18px; background: var(--cream); }
 .stack { display: grid; gap: 12px; }
 .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .primary { background: var(--yellow); }
 .secondary { background: var(--cream); }
 .control.white { background: #fff; }
-.qr { display: block; width: min(100%, 260px); height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; }
-.camera-frame {
-  position: relative;
-  width: min(100%, 56dvh, 360px);
-  margin-inline: auto;
+.setup-screen {
+  display: grid;
+  grid-template: "heading" auto "note" auto "preview" minmax(0, 340px) "controls" auto / minmax(0, 1fr);
+  gap: clamp(8px, calc(var(--vh) * 2), 18px);
+  padding-bottom: clamp(10px, calc(var(--vh) * 3), 26px);
 }
+.setup-side { display: contents; }
+.setup-side .split-controls { grid-area: controls; }
+.setup-note { grid-area: note; }
+body[data-view="scan"] .setup-screen {
+  grid-template: "heading" auto "preview" minmax(0, 340px) "controls" auto "note" auto / minmax(0, 1fr);
+}
+.setup-heading { grid-area: heading; }
+.setup-heading .screen-head { margin-bottom: 0; }
+.setup-preview {
+  grid-area: preview;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+}
+.setup-note {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  font-size: clamp(.75rem, calc(var(--vh) * 2), .98rem);
+}
+body[data-view="scan"] .setup-note { height: clamp(42px, calc(var(--vh) * 10), 70px); overflow: hidden; }
+.setup-note .localized { gap: 3px; }
+.qr, .camera-frame { width: min(100%, calc(var(--vh) * 40), 340px); width: min(100%, 100cqh, 340px); }
+.qr { display: block; height: auto; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; }
+.camera-frame { position: relative; }
 .camera-source {
   position: absolute;
   inset: 0;
@@ -137,7 +198,7 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .error > span { display: block; }
 .error > [lang="en"] { font-size: .8em; }
 .error:empty { display: none; }
-.error { color: #8a321e; font-weight: 750; min-height: 1.4em; overflow-wrap: anywhere; }
+.error { color: #8a321e; font-weight: 750; line-height: 1.23; overflow-wrap: anywhere; }
 .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .file-label { cursor: pointer; display: inline-grid; place-items: center; }
 .board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 20px); background: var(--green); padding: clamp(8px, 2vw, 20px); border: 2px solid var(--ink); border-radius: 18px; }
@@ -150,7 +211,20 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .word strong { display: block; font-size: clamp(.95rem, 3vw, 1.4rem); line-height: 1.16; }
 .word [lang="en"] { display: block; font-size: clamp(.95rem, 3.5vw, 1.7rem); font-weight: 730; line-height: 1.16; margin-top: .3em; }
 .mask { letter-spacing: .24em; }
-.room-controls { margin-top: 18px; }
+body[data-view="board"] .screen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  align-self: start;
+  height: min(100%, 495px);
+  gap: clamp(8px, calc(var(--vh) * 2), 18px);
+}
+body[data-view="board"] .screen-head { margin: 0; }
+.board { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+.word { min-height: 0; }
+.clue-screen { display: flex; flex-direction: column; align-items: flex-start; }
+.clue-screen .digits { width: 100%; min-height: 0; }
+.clue-screen .digits strong { max-height: calc(var(--vh) * 28); }
+.clue-controls { width: 100%; }
 .room-controls #visibility { width: 100%; }
 .split-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .split-controls .control { overflow-wrap: anywhere; }
@@ -167,7 +241,6 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 body[data-view="countdown"] .topbar { display: none; }
 body[data-view="countdown"] #app {
   display: grid;
-  min-height: 100dvh;
   padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
     max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
 }
@@ -214,12 +287,17 @@ body[data-view="countdown"] #app {
 }
 @keyframes countdown-sweep { to { --sweep-angle: 360deg; } }
 [hidden] { display: none !important; }
-@media (max-width: 620px) and (orientation: portrait) {
-  .topbar { height: 62px; }
-  .home { grid-template-columns: 1fr; gap: 26px; }
-  .art { aspect-ratio: 1.7; }
-  .art-board { width: min(58%, 250px); padding: 4%; }
-  .art-keys b { font-size: 1.5rem; }
+@media (orientation: portrait) {
+  .short-viewport body:is([data-view="share"], [data-view="scan"]) .topbar { display: none; }
+  .art-keys b { font-size: clamp(.9rem, calc(var(--vh) * 3), 1.5rem); }
+  .art-board { width: min(65%, 250px); width: min(65%, 110cqh, 250px); padding: 4%; }
+}
+@media (orientation: portrait) and (max-height: 530px) {
+  .control { padding: 6px 12px; }
+  .screen-head { margin-bottom: 8px; }
+  .screen p { margin-bottom: 8px; font-size: .88rem; }
+  .clue-screen .digits { margin-bottom: 10px; }
+  .action .localized { font-size: .94rem; }
 }
 @media (orientation: landscape) {
   :root:has(body[data-view="board"]),
@@ -233,53 +311,73 @@ body[data-view="countdown"] #app {
   .playing .screen-head,
   .playing .room-controls,
   .playing .slot { display: none; }
-  body[data-view="home"] #app {
-    padding: max(clamp(16px, 3vmin, 36px), env(safe-area-inset-top))
-      max(clamp(20px, 5vw, 76px), env(safe-area-inset-right))
-      max(clamp(20px, 4vmin, 44px), env(safe-area-inset-bottom))
-      max(clamp(20px, 5vw, 76px), env(safe-area-inset-left));
-  }
+  body[data-view="home"] #app { grid-template-rows: minmax(0, 1fr); }
   .home {
-    grid-template-areas: "heading heading" "actions art";
-    gap: 0 clamp(20px, 5vw, 80px);
-    align-items: stretch;
+    width: min(100%, 1080px);
+    grid-template: "heading heading" auto "art actions" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, .97fr);
+    align-self: center;
+    gap: 0 clamp(16px, 5vw, 80px);
   }
+  .home .art { max-height: none; }
+  .setup-screen, body[data-view="scan"] .setup-screen {
+    max-width: 940px;
+    grid-template: "heading side" auto "preview side" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(16px, 5vw, 70px);
+    padding-bottom: 0;
+  }
+  .setup-side {
+    display: grid;
+    grid-area: side;
+    grid-template-areas: "note" "controls";
+    align-self: center;
+    min-width: 0;
+    gap: clamp(6px, calc(var(--vh) * 1.6), 12px);
+  }
+  body[data-view="scan"] .setup-side { grid-template-areas: "controls" "note"; }
+  .setup-side .split-controls { grid-template-columns: minmax(0, 1fr); }
+  .ready-screen .panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: clamp(12px, calc(var(--vh) * 5), 24px);
+  }
+  .ready-screen .panel p { margin: 0; }
+  .qr, .camera-frame { width: min(100%, calc(var(--vh) * 55), 340px); width: min(100%, 100cqh, 340px); }
   .home-start { display: contents; }
   .home-heading { grid-area: heading; display: flex; align-items: flex-start; gap: clamp(10px, 2vw, 20px); }
   .home-heading .brand-mark {
     display: grid;
     flex: none;
-    width: clamp(30px, 10dvh, 52px);
+    width: clamp(26px, calc(var(--vh) * 10), 52px);
     height: auto;
     aspect-ratio: 1;
     margin-top: 3px;
-    padding: clamp(3px, 1dvh, 6px);
-    gap: clamp(3px, 1dvh, 6px);
+    padding: clamp(3px, var(--vh), 6px);
+    gap: clamp(3px, var(--vh), 6px);
     border-radius: 20%;
   }
   .home-heading .brand-mark i { border-radius: 20%; }
   .home .actions { grid-area: actions; }
-  .home .art { grid-area: art; aspect-ratio: auto; }
-  .home .art-board { width: min(76%, 86dvh); }
+  .home .art { grid-area: art; }
   .playing #app {
     display: grid;
     touch-action: manipulation;
     align-items: center;
-    min-height: 100dvh;
     padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
       max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   }
   .playing .screen { width: 100%; }
-  .clue-screen { max-width: 900px; }
+  body[data-view="board"] .screen { display: block; height: auto; align-self: center; }
+  .clue-screen { display: block; max-width: 900px; }
   .clue-screen .digits { gap: clamp(10px, 2.4vw, 28px); margin: 0; }
   .clue-screen .digits strong {
     aspect-ratio: auto;
-    min-height: max(100px, 47dvh);
+    max-height: none;
+    min-height: max(78px, calc(var(--vh) * 47));
     font-size: clamp(3.5rem, 24vmin, 11rem);
     line-height: 1;
   }
   .board {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template: auto / repeat(4, minmax(0, 1fr));
     gap: clamp(7px, 1.8vw, 22px);
     padding: 0;
     border: 0;
@@ -287,7 +385,7 @@ body[data-view="countdown"] #app {
   .word {
     justify-content: center;
     container-type: inline-size;
-    min-height: max(100px, 47dvh);
+    min-height: max(78px, calc(var(--vh) * 47));
     padding: clamp(6px, 1.3vw, 16px);
     text-align: center;
     border-radius: clamp(8px, 1.5vw, 16px);
@@ -300,12 +398,13 @@ body[data-view="countdown"] #app {
   }
 }
 @media (orientation: landscape) and (max-height: 530px) {
-  main { padding-block: 19px; }
-  .home h1 { font-size: clamp(1.85rem, 10dvh, 3.7rem); }
-  .subtitle { margin: 5px 0 12px; }
-  .home .actions { gap: 8px; }
+  main { padding-block: 10px max(10px, env(safe-area-inset-bottom, 0px)); }
+  .home h1 { font-size: clamp(1.45rem, calc(var(--vh) * 9), 3.2rem); }
+  .subtitle { margin: 3px 0 9px; font-size: clamp(.85rem, calc(var(--vh) * 4.8), 1.35rem); }
+  .home .actions { gap: 7px; }
   .action { min-height: 44px; padding-block: 4px; }
-  .screen h1 { font-size: 2.4rem; }
+  .action .localized { font-size: .97rem; }
+  .screen h1 { font-size: clamp(1.4rem, calc(var(--vh) * 8), 2.4rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
@@ -569,7 +668,7 @@ SOFTWARE.
 */
 const CARDS = [{"id":"00","en":"Ace","zh-Hant":"王牌"},{"id":"01","en":"Africa","zh-Hant":"非洲"},{"id":"02","en":"Agent","zh-Hant":"代理商"},{"id":"03","en":"Air","zh-Hant":"空氣"},{"id":"04","en":"Alaska","zh-Hant":"阿拉斯加"},{"id":"05","en":"Alien","zh-Hant":"外星人"},{"id":"06","en":"Alps","zh-Hant":"阿爾卑斯山"},{"id":"07","en":"Amazon","zh-Hant":"亞馬遜"},{"id":"08","en":"Ambulance","zh-Hant":"救護車"},{"id":"09","en":"America","zh-Hant":"美國"},{"id":"0A","en":"Anchor","zh-Hant":"錨"},{"id":"0B","en":"Angel","zh-Hant":"天使"},{"id":"0C","en":"Ant","zh-Hant":"螞蟻"},{"id":"0D","en":"Antarctica","zh-Hant":"南極洲"},{"id":"0E","en":"Anthem","zh-Hant":"國歌"},{"id":"0F","en":"Apple","zh-Hant":"蘋果"},{"id":"0G","en":"Apron","zh-Hant":"圍裙"},{"id":"0H","en":"Arm","zh-Hant":"手臂"},{"id":"0I","en":"Armor","zh-Hant":"盔甲"},{"id":"0J","en":"Army","zh-Hant":"軍隊"},{"id":"0K","en":"Ash","zh-Hant":"灰"},{"id":"0L","en":"Astronaut","zh-Hant":"太空人"},{"id":"0M","en":"Atlantis","zh-Hant":"亞特蘭蒂斯"},{"id":"0N","en":"Attic","zh-Hant":"閣樓"},{"id":"0O","en":"Australia","zh-Hant":"澳洲"},{"id":"0P","en":"Avalanche","zh-Hant":"雪崩"},{"id":"0Q","en":"Axe","zh-Hant":"斧頭"},{"id":"0R","en":"Aztec","zh-Hant":"阿茲特克"},{"id":"0S","en":"Baby","zh-Hant":"寶寶"},{"id":"0T","en":"Back","zh-Hant":"背部"},{"id":"0U","en":"Bacon","zh-Hant":"培根"},{"id":"0V","en":"Ball","zh-Hant":"球"},{"id":"0W","en":"Balloon","zh-Hant":"氣球"},{"id":"0X","en":"Banana","zh-Hant":"香蕉"},{"id":"0Y","en":"Band","zh-Hant":"樂團"},{"id":"0Z","en":"Bank","zh-Hant":"銀行"},{"id":"10","en":"Bar","zh-Hant":"酒吧"},{"id":"11","en":"Barbecue","zh-Hant":"燒烤"},{"id":"12","en":"Bark","zh-Hant":"樹皮"},{"id":"13","en":"Bass","zh-Hant":"貝斯"},{"id":"14","en":"Bat","zh-Hant":"蝙蝠"},{"id":"15","en":"Bath","zh-Hant":"泡澡"},{"id":"16","en":"Battery","zh-Hant":"電池"},{"id":"17","en":"Battle","zh-Hant":"戰鬥"},{"id":"18","en":"Battleship","zh-Hant":"戰艦"},{"id":"19","en":"Bay","zh-Hant":"海灣"},{"id":"1A","en":"Beach","zh-Hant":"海灘"},{"id":"1B","en":"Bean","zh-Hant":"豆子"},{"id":"1C","en":"Bear","zh-Hant":"熊"},{"id":"1D","en":"Beard","zh-Hant":"鬍鬚"},{"id":"1E","en":"Beat","zh-Hant":"拍子"},{"id":"1F","en":"Bed","zh-Hant":"床"},{"id":"1G","en":"Bee","zh-Hant":"蜜蜂"},{"id":"1H","en":"Beer","zh-Hant":"啤酒"},{"id":"1I","en":"Beijing","zh-Hant":"北京"},{"id":"1J","en":"Bell","zh-Hant":"鈴鐺"},{"id":"1K","en":"Belt","zh-Hant":"皮帶"},{"id":"1L","en":"Bench","zh-Hant":"長凳"},{"id":"1M","en":"Berlin","zh-Hant":"柏林"},{"id":"1N","en":"Berry","zh-Hant":"漿果"},{"id":"1O","en":"Bicycle","zh-Hant":"自行車"},{"id":"1P","en":"Big Bang","zh-Hant":"大爆炸"},{"id":"1Q","en":"Big Ben","zh-Hant":"大本鐘"},{"id":"1R","en":"Bikini","zh-Hant":"比基尼"},{"id":"1S","en":"Bill","zh-Hant":"帳單"},{"id":"1T","en":"Biscuit","zh-Hant":"餅乾"},{"id":"1U","en":"Blacksmith","zh-Hant":"鐵匠"},{"id":"1V","en":"Blade","zh-Hant":"刀片"},{"id":"1W","en":"Blind","zh-Hant":"盲人"},{"id":"1X","en":"Blizzard","zh-Hant":"暴風雪"},{"id":"1Y","en":"Block","zh-Hant":"塊"},{"id":"1Z","en":"Blues","zh-Hant":"藍調"},{"id":"20","en":"Board","zh-Hant":"板子"},{"id":"21","en":"Boil","zh-Hant":"沸騰"},{"id":"22","en":"Bolt","zh-Hant":"螺栓"},{"id":"23","en":"Bomb","zh-Hant":"炸彈"},{"id":"24","en":"Bond","zh-Hant":"債券"},{"id":"25","en":"Bonsai","zh-Hant":"盆景"},{"id":"26","en":"Book","zh-Hant":"書"},{"id":"27","en":"Boom","zh-Hant":"爆炸"},{"id":"28","en":"Boot","zh-Hant":"靴子"},{"id":"29","en":"Boss","zh-Hant":"老闆"},{"id":"2A","en":"Bottle","zh-Hant":"瓶子"},{"id":"2B","en":"Bow","zh-Hant":"弓"},{"id":"2C","en":"Bowl","zh-Hant":"碗"},{"id":"2D","en":"Bowler","zh-Hant":"保齡球選手"},{"id":"2E","en":"Box","zh-Hant":"盒子"},{"id":"2F","en":"Boxer","zh-Hant":"拳擊手"},{"id":"2G","en":"Brain","zh-Hant":"腦"},{"id":"2H","en":"Brass","zh-Hant":"黃銅"},{"id":"2I","en":"Brazil","zh-Hant":"巴西"},{"id":"2J","en":"Bread","zh-Hant":"麵包"},{"id":"2K","en":"Break","zh-Hant":"打破"},{"id":"2L","en":"Brick","zh-Hant":"磚"},{"id":"2M","en":"Bride","zh-Hant":"新娘"},{"id":"2N","en":"Bridge","zh-Hant":"橋"},{"id":"2O","en":"Brother","zh-Hant":"兄弟"},{"id":"2P","en":"Brush","zh-Hant":"刷子"},{"id":"2Q","en":"Bubble","zh-Hant":"泡泡"},{"id":"2R","en":"Buck","zh-Hant":"公鹿"},{"id":"2S","en":"Bucket","zh-Hant":"水桶"},{"id":"2T","en":"Buffalo","zh-Hant":"水牛"},{"id":"2U","en":"Bug","zh-Hant":"蟲子"},{"id":"2V","en":"Bugle","zh-Hant":"軍號"},{"id":"2W","en":"Bulb","zh-Hant":"燈泡"},{"id":"2X","en":"Bunk","zh-Hant":"雙層床"},{"id":"2Y","en":"Butter","zh-Hant":"奶油"},{"id":"2Z","en":"Butterfly","zh-Hant":"蝴蝶"},{"id":"30","en":"Button","zh-Hant":"按鈕"},{"id":"31","en":"Cable","zh-Hant":"電纜"},{"id":"32","en":"Cake","zh-Hant":"蛋糕"},{"id":"33","en":"Camp","zh-Hant":"營地"},{"id":"34","en":"Canada","zh-Hant":"加拿大"},{"id":"35","en":"Cane","zh-Hant":"甘蔗"},{"id":"36","en":"Cap","zh-Hant":"帽子"},{"id":"37","en":"Capital","zh-Hant":"首都"},{"id":"38","en":"Captain","zh-Hant":"上尉"},{"id":"39","en":"Car","zh-Hant":"汽車"},{"id":"3A","en":"Card","zh-Hant":"卡片"},{"id":"3B","en":"Carrot","zh-Hant":"紅蘿蔔"},{"id":"3C","en":"Casino","zh-Hant":"賭場"},{"id":"3D","en":"Cast","zh-Hant":"演員陣容"},{"id":"3E","en":"Castle","zh-Hant":"城堡"},{"id":"3F","en":"Cat","zh-Hant":"貓"},{"id":"3G","en":"Cave","zh-Hant":"洞穴"},{"id":"3H","en":"Cell","zh-Hant":"牢房"},{"id":"3I","en":"Centaur","zh-Hant":"半人馬"},{"id":"3J","en":"Center","zh-Hant":"中心"},{"id":"3K","en":"Chain","zh-Hant":"鏈條"},{"id":"3L","en":"Chair","zh-Hant":"椅子"},{"id":"3M","en":"Chalk","zh-Hant":"粉筆"},{"id":"3N","en":"Change","zh-Hant":"變化"},{"id":"3O","en":"Charge","zh-Hant":"收費"},{"id":"3P","en":"Check","zh-Hant":"檢查"},{"id":"3Q","en":"Cheese","zh-Hant":"起司"},{"id":"3R","en":"Cherry","zh-Hant":"櫻桃"},{"id":"3S","en":"Chest","zh-Hant":"胸部"},{"id":"3T","en":"Chick","zh-Hant":"小雞"},{"id":"3U","en":"China","zh-Hant":"中國"},{"id":"3V","en":"Chip","zh-Hant":"洋芋片"},{"id":"3W","en":"Chocolate","zh-Hant":"巧克力"},{"id":"3X","en":"Christmas","zh-Hant":"聖誕節"},{"id":"3Y","en":"Church","zh-Hant":"教堂"},{"id":"3Z","en":"Circle","zh-Hant":"圓圈"},{"id":"40","en":"Cliff","zh-Hant":"懸崖"},{"id":"41","en":"Cloak","zh-Hant":"斗篷"},{"id":"42","en":"Clock","zh-Hant":"時鐘"},{"id":"43","en":"Cloud","zh-Hant":"雲"},{"id":"44","en":"Club","zh-Hant":"俱樂部"},{"id":"45","en":"Coach","zh-Hant":"教練"},{"id":"46","en":"Coast","zh-Hant":"海岸"},{"id":"47","en":"Code","zh-Hant":"程式碼"},{"id":"48","en":"Coffee","zh-Hant":"咖啡"},{"id":"49","en":"Cold","zh-Hant":"冷"},{"id":"4A","en":"Collar","zh-Hant":"衣領"},{"id":"4B","en":"Comb","zh-Hant":"梳子"},{"id":"4C","en":"Comet","zh-Hant":"彗星"},{"id":"4D","en":"Comic","zh-Hant":"漫畫"},{"id":"4E","en":"Compound","zh-Hant":"化合物"},{"id":"4F","en":"Computer","zh-Hant":"電腦"},{"id":"4G","en":"Concert","zh-Hant":"音樂會"},{"id":"4H","en":"Conductor","zh-Hant":"指揮"},{"id":"4I","en":"Cone","zh-Hant":"圓錐體"},{"id":"4J","en":"Contract","zh-Hant":"合約"},{"id":"4K","en":"Cook","zh-Hant":"廚師"},{"id":"4L","en":"Copper","zh-Hant":"銅"},{"id":"4M","en":"Cotton","zh-Hant":"棉花"},{"id":"4N","en":"Country","zh-Hant":"國家"},{"id":"4O","en":"Court","zh-Hant":"法庭"},{"id":"4P","en":"Cover","zh-Hant":"蓋子"},{"id":"4Q","en":"Cow","zh-Hant":"乳牛"},{"id":"4R","en":"Cowboy","zh-Hant":"牛仔"},{"id":"4S","en":"Crab","zh-Hant":"螃蟹"},{"id":"4T","en":"Craft","zh-Hant":"工藝"},{"id":"4U","en":"Crane","zh-Hant":"起重機"},{"id":"4V","en":"Crash","zh-Hant":"撞毀"},{"id":"4W","en":"Basketball","zh-Hant":"籃球"},{"id":"4X","en":"Cross","zh-Hant":"十字架"},{"id":"4Y","en":"Crow","zh-Hant":"烏鴉"},{"id":"4Z","en":"Crown","zh-Hant":"皇冠"},{"id":"50","en":"Crusader","zh-Hant":"十字軍"},{"id":"51","en":"Crystal","zh-Hant":"水晶"},{"id":"52","en":"Cuckoo","zh-Hant":"布穀鳥"},{"id":"53","en":"Curry","zh-Hant":"咖哩"},{"id":"55","en":"Dance","zh-Hant":"舞蹈"},{"id":"56","en":"Dash","zh-Hant":"衝刺"},{"id":"57","en":"Date","zh-Hant":"日期"},{"id":"58","en":"Day","zh-Hant":"日"},{"id":"59","en":"Death","zh-Hant":"死亡"},{"id":"5A","en":"Deck","zh-Hant":"甲板"},{"id":"5B","en":"Degree","zh-Hant":"角度"},{"id":"5C","en":"Dentist","zh-Hant":"牙醫"},{"id":"5D","en":"Desk","zh-Hant":"辦公桌"},{"id":"5E","en":"Diamond","zh-Hant":"鑽石"},{"id":"5F","en":"Dice","zh-Hant":"骰子"},{"id":"5G","en":"Dinosaur","zh-Hant":"恐龍"},{"id":"5H","en":"Director","zh-Hant":"主任"},{"id":"5I","en":"Disease","zh-Hant":"疾病"},{"id":"5J","en":"Disk","zh-Hant":"磁碟"},{"id":"5K","en":"Doctor","zh-Hant":"醫生"},{"id":"5L","en":"Dog","zh-Hant":"狗"},{"id":"5M","en":"Doll","zh-Hant":"玩偶"},{"id":"5N","en":"Dollar","zh-Hant":"美元"},{"id":"5O","en":"Door","zh-Hant":"門"},{"id":"5P","en":"Draft","zh-Hant":"草稿"},{"id":"5Q","en":"Dragon","zh-Hant":"龍"},{"id":"5R","en":"Drawing","zh-Hant":"繪畫"},{"id":"5S","en":"Dream","zh-Hant":"夢想"},{"id":"5T","en":"Drill","zh-Hant":"電鑽"},{"id":"5U","en":"Driver","zh-Hant":"司機"},{"id":"5V","en":"Drone","zh-Hant":"無人機"},{"id":"5W","en":"Drop","zh-Hant":"扔"},{"id":"5X","en":"Drum","zh-Hant":"鼓"},{"id":"5Y","en":"Dryer","zh-Hant":"烘乾機"},{"id":"5Z","en":"Duck","zh-Hant":"鴨子"},{"id":"60","en":"Dust","zh-Hant":"灰塵"},{"id":"61","en":"Dwarf","zh-Hant":"侏儒"},{"id":"62","en":"Eagle","zh-Hant":"老鷹"},{"id":"63","en":"Ear","zh-Hant":"耳朵"},{"id":"64","en":"Earth","zh-Hant":"地球"},{"id":"65","en":"Earthquake","zh-Hant":"地震"},{"id":"66","en":"Egg","zh-Hant":"蛋"},{"id":"67","en":"Egypt","zh-Hant":"埃及"},{"id":"68","en":"Einstein","zh-Hant":"愛因斯坦"},{"id":"69","en":"Elephant","zh-Hant":"大象"},{"id":"6A","en":"Embassy","zh-Hant":"大使館"},{"id":"6B","en":"Engine","zh-Hant":"引擎"},{"id":"6C","en":"England","zh-Hant":"英格蘭"},{"id":"6D","en":"Europe","zh-Hant":"歐洲"},{"id":"6E","en":"Eye","zh-Hant":"眼睛"},{"id":"6F","en":"Face","zh-Hant":"臉"},{"id":"6G","en":"Fair","zh-Hant":"公平"},{"id":"6H","en":"Fall","zh-Hant":"秋天"},{"id":"6I","en":"Fan","zh-Hant":"風扇"},{"id":"6J","en":"Farm","zh-Hant":"農場"},{"id":"6K","en":"Fence","zh-Hant":"圍欄"},{"id":"6L","en":"Fever","zh-Hant":"發燒"},{"id":"6M","en":"Fiddle","zh-Hant":"小提琴"},{"id":"6N","en":"Field","zh-Hant":"田野"},{"id":"6O","en":"Fighter","zh-Hant":"鬥士"},{"id":"6P","en":"Figure","zh-Hant":"數字"},{"id":"6Q","en":"File","zh-Hant":"檔案"},{"id":"6R","en":"Film","zh-Hant":"電影"},{"id":"6S","en":"Fire","zh-Hant":"火"},{"id":"6T","en":"Fish","zh-Hant":"魚"},{"id":"6U","en":"Flag","zh-Hant":"旗"},{"id":"6V","en":"Flat","zh-Hant":"平"},{"id":"6W","en":"Flood","zh-Hant":"洪水"},{"id":"6X","en":"Floor","zh-Hant":"地板"},{"id":"6Y","en":"Flute","zh-Hant":"笛"},{"id":"6Z","en":"Fly","zh-Hant":"飛"},{"id":"70","en":"Foam","zh-Hant":"泡沫"},{"id":"71","en":"Fog","zh-Hant":"霧"},{"id":"72","en":"Foot","zh-Hant":"腳"},{"id":"73","en":"Force","zh-Hant":"力"},{"id":"74","en":"Forest","zh-Hant":"森林"},{"id":"75","en":"Fork","zh-Hant":"叉"},{"id":"76","en":"France","zh-Hant":"法國"},{"id":"77","en":"Frog","zh-Hant":"青蛙"},{"id":"78","en":"Frost","zh-Hant":"霜"},{"id":"79","en":"Fuel","zh-Hant":"燃料"},{"id":"7A","en":"Game","zh-Hant":"遊戲"},{"id":"7B","en":"Gangster","zh-Hant":"歹徒"},{"id":"7C","en":"Garden","zh-Hant":"花園"},{"id":"7D","en":"Gas","zh-Hant":"氣體"},{"id":"7E","en":"Gear","zh-Hant":"齒輪"},{"id":"7F","en":"Genie","zh-Hant":"精靈"},{"id":"7G","en":"Genius","zh-Hant":"天才"},{"id":"7H","en":"Germany","zh-Hant":"德國"},{"id":"7I","en":"Ghost","zh-Hant":"幽靈"},{"id":"7J","en":"Giant","zh-Hant":"巨人"},{"id":"7K","en":"Glacier","zh-Hant":"冰河"},{"id":"7L","en":"Glass","zh-Hant":"玻璃"},{"id":"7M","en":"Glasses","zh-Hant":"眼鏡"},{"id":"7N","en":"Glove","zh-Hant":"手套"},{"id":"7O","en":"Goat","zh-Hant":"山羊"},{"id":"7P","en":"Gold","zh-Hant":"黃金"},{"id":"7Q","en":"Goldilocks","zh-Hant":"金髮姑娘"},{"id":"7R","en":"Golf","zh-Hant":"高爾夫球"},{"id":"7S","en":"Grace","zh-Hant":"優雅"},{"id":"7T","en":"Grass","zh-Hant":"草"},{"id":"7U","en":"Greece","zh-Hant":"希臘"},{"id":"7V","en":"Green","zh-Hant":"綠色"},{"id":"7W","en":"Greenhouse","zh-Hant":"溫室"},{"id":"7X","en":"Groom","zh-Hant":"新郎"},{"id":"7Y","en":"Ground","zh-Hant":"地面"},{"id":"7Z","en":"Guitar","zh-Hant":"吉他"},{"id":"80","en":"Gum","zh-Hant":"口香糖"},{"id":"81","en":"Gymnast","zh-Hant":"體操選手"},{"id":"82","en":"Hair","zh-Hant":"頭髮"},{"id":"83","en":"Halloween","zh-Hant":"萬聖節"},{"id":"84","en":"Ham","zh-Hant":"火腿"},{"id":"85","en":"Hamburger","zh-Hant":"漢堡"},{"id":"86","en":"Hammer","zh-Hant":"槌子"},{"id":"87","en":"Hand","zh-Hant":"手"},{"id":"88","en":"Hawaii","zh-Hant":"夏威夷"},{"id":"89","en":"Hawk","zh-Hant":"鷹"},{"id":"8A","en":"Head","zh-Hant":"頭"},{"id":"8B","en":"Heart","zh-Hant":"心"},{"id":"8C","en":"Helicopter","zh-Hant":"直升機"},{"id":"8D","en":"Helmet","zh-Hant":"頭盔"},{"id":"8E","en":"Hide","zh-Hant":"隱藏"},{"id":"8F","en":"Himalayas","zh-Hant":"喜馬拉雅山"},{"id":"8G","en":"Hit","zh-Hant":"擊中"},{"id":"8H","en":"Hole","zh-Hant":"洞"},{"id":"8I","en":"Hollywood","zh-Hant":"好萊塢"},{"id":"8J","en":"Honey","zh-Hant":"蜂蜜"},{"id":"8K","en":"Hood","zh-Hant":"連帽"},{"id":"8L","en":"Hook","zh-Hant":"鉤"},{"id":"8M","en":"Horn","zh-Hant":"號角"},{"id":"8N","en":"Horse","zh-Hant":"馬"},{"id":"8O","en":"Hose","zh-Hant":"軟管"},{"id":"8P","en":"Hospital","zh-Hant":"醫院"},{"id":"8Q","en":"Hotel","zh-Hant":"旅館"},{"id":"8R","en":"House","zh-Hant":"房屋"},{"id":"8S","en":"Ice","zh-Hant":"冰"},{"id":"8T","en":"Ice Age","zh-Hant":"冰河時代"},{"id":"8U","en":"Ice cream","zh-Hant":"冰淇淋"},{"id":"8V","en":"Iceland","zh-Hant":"冰島"},{"id":"8W","en":"India","zh-Hant":"印度"},{"id":"8X","en":"Ink","zh-Hant":"墨水"},{"id":"8Y","en":"Iron","zh-Hant":"鐵"},{"id":"8Z","en":"Ivory","zh-Hant":"象牙"},{"id":"90","en":"Jail","zh-Hant":"監獄"},{"id":"91","en":"Jam","zh-Hant":"果醬"},{"id":"92","en":"Jellyfish","zh-Hant":"水母"},{"id":"93","en":"Jet","zh-Hant":"噴射機"},{"id":"94","en":"Jeweler","zh-Hant":"珠寶商"},{"id":"95","en":"Joker","zh-Hant":"小丑"},{"id":"96","en":"Judge","zh-Hant":"法官"},{"id":"97","en":"Jupiter","zh-Hant":"木星"},{"id":"98","en":"Kangaroo","zh-Hant":"袋鼠"},{"id":"99","en":"Ketchup","zh-Hant":"番茄醬"},{"id":"9A","en":"Key","zh-Hant":"鑰匙"},{"id":"9B","en":"Kick","zh-Hant":"踢"},{"id":"9C","en":"Kid","zh-Hant":"孩子"},{"id":"9D","en":"King","zh-Hant":"國王"},{"id":"9E","en":"Kiss","zh-Hant":"親吻"},{"id":"9F","en":"Kitchen","zh-Hant":"廚房"},{"id":"9G","en":"Kiwi","zh-Hant":"奇異果"},{"id":"9H","en":"Knife","zh-Hant":"刀"},{"id":"9I","en":"Knight","zh-Hant":"騎士"},{"id":"9J","en":"Knot","zh-Hant":"繩結"},{"id":"9K","en":"Kung fu","zh-Hant":"功夫"},{"id":"9L","en":"Lab","zh-Hant":"實驗室"},{"id":"9M","en":"Lace","zh-Hant":"花邊"},{"id":"9N","en":"Ladder","zh-Hant":"梯子"},{"id":"9O","en":"Lap","zh-Hant":"圈"},{"id":"9P","en":"Laser","zh-Hant":"雷射"},{"id":"9Q","en":"Laundry","zh-Hant":"洗衣房"},{"id":"9R","en":"Lawyer","zh-Hant":"律師"},{"id":"9S","en":"Lead","zh-Hant":"鉛"},{"id":"9T","en":"Leaf","zh-Hant":"葉"},{"id":"9U","en":"Leather","zh-Hant":"皮革"},{"id":"9V","en":"Lemon","zh-Hant":"檸檬"},{"id":"9W","en":"Lemonade","zh-Hant":"檸檬水"},{"id":"9X","en":"Leprechaun","zh-Hant":"妖精"},{"id":"9Y","en":"Letter","zh-Hant":"信"},{"id":"9Z","en":"Life","zh-Hant":"生活"},{"id":"A0","en":"Light","zh-Hant":"光"},{"id":"A1","en":"Lightning","zh-Hant":"閃電"},{"id":"A2","en":"Limousine","zh-Hant":"加長禮車"},{"id":"A3","en":"Line","zh-Hant":"線"},{"id":"A4","en":"Link","zh-Hant":"連結"},{"id":"A5","en":"Lion","zh-Hant":"獅子"},{"id":"A6","en":"Lip","zh-Hant":"唇"},{"id":"A7","en":"Litter","zh-Hant":"垃圾"},{"id":"A8","en":"Lock","zh-Hant":"鎖"},{"id":"A9","en":"Locust","zh-Hant":"蝗蟲"},{"id":"AA","en":"Log","zh-Hant":"原木"},{"id":"AB","en":"London","zh-Hant":"倫敦"},{"id":"AC","en":"Love","zh-Hant":"愛"},{"id":"AD","en":"Luck","zh-Hant":"運氣"},{"id":"AE","en":"Lumberjack","zh-Hant":"伐木工"},{"id":"AF","en":"Lunch","zh-Hant":"午餐"},{"id":"AG","en":"Magazine","zh-Hant":"雜誌"},{"id":"AH","en":"Magician","zh-Hant":"魔術師"},{"id":"AI","en":"Mail","zh-Hant":"郵件"},{"id":"AJ","en":"Makeup","zh-Hant":"化妝"},{"id":"AK","en":"Mammoth","zh-Hant":"長毛象"},{"id":"AL","en":"Manicure","zh-Hant":"美甲"},{"id":"AM","en":"Map","zh-Hant":"地圖"},{"id":"AN","en":"Maple","zh-Hant":"楓葉"},{"id":"AO","en":"Marathon","zh-Hant":"馬拉松"},{"id":"AP","en":"Marble","zh-Hant":"大理石"},{"id":"AQ","en":"Mark","zh-Hant":"標記"},{"id":"AR","en":"Mass","zh-Hant":"大量"},{"id":"AS","en":"Match","zh-Hant":"比賽"},{"id":"AT","en":"Medic","zh-Hant":"救護員"},{"id":"AU","en":"Memory","zh-Hant":"記憶"},{"id":"AV","en":"Mercury","zh-Hant":"水銀"},{"id":"AW","en":"Mess","zh-Hant":"混亂"},{"id":"AX","en":"Meter","zh-Hant":"公尺"},{"id":"AY","en":"Mexico","zh-Hant":"墨西哥"},{"id":"AZ","en":"Microscope","zh-Hant":"顯微鏡"},{"id":"B0","en":"Microwave","zh-Hant":"微波"},{"id":"B1","en":"Mile","zh-Hant":"英里"},{"id":"B2","en":"Milk","zh-Hant":"牛奶"},{"id":"B3","en":"Mill","zh-Hant":"磨坊"},{"id":"B4","en":"Millionaire","zh-Hant":"百萬富翁"},{"id":"B5","en":"Mine","zh-Hant":"礦"},{"id":"B6","en":"Minotaur","zh-Hant":"牛頭人"},{"id":"B7","en":"Mint","zh-Hant":"薄荷"},{"id":"B8","en":"Minute","zh-Hant":"分鐘"},{"id":"B9","en":"Mirror","zh-Hant":"鏡子"},{"id":"BA","en":"Miss","zh-Hant":"想念"},{"id":"BB","en":"Missile","zh-Hant":"飛彈"},{"id":"BC","en":"Model","zh-Hant":"模型"},{"id":"BD","en":"Mohawk","zh-Hant":"莫霍克髮型"},{"id":"BE","en":"Mole","zh-Hant":"鼴鼠"},{"id":"BF","en":"Mona Lisa","zh-Hant":"蒙娜麗莎"},{"id":"BG","en":"Monkey","zh-Hant":"猴子"},{"id":"BH","en":"Moon","zh-Hant":"月亮"},{"id":"BI","en":"Moscow","zh-Hant":"莫斯科"},{"id":"BJ","en":"Mosquito","zh-Hant":"蚊子"},{"id":"BK","en":"Mother","zh-Hant":"母親"},{"id":"BL","en":"Mount","zh-Hant":"坐騎"},{"id":"BM","en":"Mountie","zh-Hant":"加拿大騎警"},{"id":"BN","en":"Mouse","zh-Hant":"老鼠"},{"id":"BO","en":"Mouth","zh-Hant":"嘴"},{"id":"BP","en":"Mud","zh-Hant":"泥"},{"id":"BQ","en":"Mug","zh-Hant":"馬克杯"},{"id":"BR","en":"Mummy","zh-Hant":"木乃伊"},{"id":"BS","en":"Musketeer","zh-Hant":"火槍手"},{"id":"BT","en":"Mustard","zh-Hant":"芥末"},{"id":"BU","en":"Nail","zh-Hant":"釘子"},{"id":"BV","en":"Napoleon","zh-Hant":"拿破崙"},{"id":"BW","en":"Needle","zh-Hant":"針"},{"id":"BX","en":"Nerve","zh-Hant":"神經"},{"id":"BY","en":"Net","zh-Hant":"網"},{"id":"BZ","en":"New York","zh-Hant":"紐約"},{"id":"C0","en":"Newton","zh-Hant":"紐頓"},{"id":"C1","en":"Night","zh-Hant":"夜"},{"id":"C2","en":"Ninja","zh-Hant":"忍者"},{"id":"C3","en":"Nose","zh-Hant":"鼻子"},{"id":"C4","en":"Note","zh-Hant":"筆記"},{"id":"C5","en":"Notre-Dame","zh-Hant":"巴黎聖母院"},{"id":"C6","en":"Novel","zh-Hant":"小說"},{"id":"C7","en":"Nurse","zh-Hant":"護理師"},{"id":"C8","en":"Nut","zh-Hant":"堅果"},{"id":"C9","en":"Nylon","zh-Hant":"尼龍"},{"id":"CA","en":"Oasis","zh-Hant":"綠洲"},{"id":"CB","en":"Octopus","zh-Hant":"章魚"},{"id":"CC","en":"Oil","zh-Hant":"油類"},{"id":"CD","en":"Olive","zh-Hant":"橄欖"},{"id":"CE","en":"Onion","zh-Hant":"洋蔥"},{"id":"CF","en":"Opera","zh-Hant":"歌劇"},{"id":"CG","en":"Orange","zh-Hant":"柳橙"},{"id":"CH","en":"Organ","zh-Hant":"風琴"},{"id":"CI","en":"Pacific","zh-Hant":"太平洋"},{"id":"CJ","en":"Pad","zh-Hant":"墊子"},{"id":"CK","en":"Paddle","zh-Hant":"槳"},{"id":"CL","en":"Page","zh-Hant":"頁面"},{"id":"CM","en":"Paint","zh-Hant":"油漆"},{"id":"CN","en":"Palm","zh-Hant":"手掌"},{"id":"CO","en":"Pan","zh-Hant":"平底鍋"},{"id":"CP","en":"Pants","zh-Hant":"褲子"},{"id":"CQ","en":"Paper","zh-Hant":"紙"},{"id":"CR","en":"Parachute","zh-Hant":"降落傘"},{"id":"CS","en":"Parade","zh-Hant":"遊行"},{"id":"CT","en":"Park","zh-Hant":"公園"},{"id":"CU","en":"Parrot","zh-Hant":"鸚鵡"},{"id":"CV","en":"Part","zh-Hant":"部分"},{"id":"CW","en":"Pass","zh-Hant":"通過"},{"id":"CX","en":"Paste","zh-Hant":"貼上"},{"id":"CY","en":"Patient","zh-Hant":"病人"},{"id":"CZ","en":"Pea","zh-Hant":"豌豆"},{"id":"D0","en":"Peach","zh-Hant":"桃子"},{"id":"D1","en":"Peanut","zh-Hant":"花生"},{"id":"D2","en":"Pearl","zh-Hant":"珍珠"},{"id":"D3","en":"Pen","zh-Hant":"筆"},{"id":"D4","en":"Penguin","zh-Hant":"企鵝"},{"id":"D5","en":"Penny","zh-Hant":"便士"},{"id":"D6","en":"Pentagon","zh-Hant":"五角形"},{"id":"D7","en":"Pepper","zh-Hant":"胡椒"},{"id":"D8","en":"Pew","zh-Hant":"教堂長椅"},{"id":"D9","en":"Pheasant","zh-Hant":"雉雞"},{"id":"DA","en":"Piano","zh-Hant":"鋼琴"},{"id":"DB","en":"Pie","zh-Hant":"派"},{"id":"DC","en":"Pig","zh-Hant":"豬"},{"id":"DD","en":"Pillow","zh-Hant":"枕頭"},{"id":"DE","en":"Pilot","zh-Hant":"飛行員"},{"id":"DF","en":"Pin","zh-Hant":"別針"},{"id":"DG","en":"Pine","zh-Hant":"松樹"},{"id":"DH","en":"Pipe","zh-Hant":"菸斗"},{"id":"DI","en":"Pirate","zh-Hant":"海盜"},{"id":"DJ","en":"Pistol","zh-Hant":"手槍"},{"id":"DK","en":"Pit","zh-Hant":"坑"},{"id":"DL","en":"Pitch","zh-Hant":"投球"},{"id":"DM","en":"Pitcher","zh-Hant":"投手"},{"id":"DN","en":"Pizza","zh-Hant":"披薩"},{"id":"DO","en":"Plane","zh-Hant":"飛機"},{"id":"DP","en":"Plastic","zh-Hant":"塑膠"},{"id":"DQ","en":"Plate","zh-Hant":"盤子"},{"id":"DR","en":"Platypus","zh-Hant":"鴨嘴獸"},{"id":"DS","en":"Play","zh-Hant":"玩耍"},{"id":"DT","en":"Plot","zh-Hant":"情節"},{"id":"DU","en":"Pocket","zh-Hant":"口袋"},{"id":"DV","en":"Point","zh-Hant":"點"},{"id":"DW","en":"Poison","zh-Hant":"毒藥"},{"id":"DX","en":"Pole","zh-Hant":"桿子"},{"id":"DY","en":"Police","zh-Hant":"警察"},{"id":"DZ","en":"Polish","zh-Hant":"拋光"},{"id":"E0","en":"Polo","zh-Hant":"馬球"},{"id":"E1","en":"Pool","zh-Hant":"游泳池"},{"id":"E2","en":"Pop","zh-Hant":"流行"},{"id":"E3","en":"Popcorn","zh-Hant":"爆米花"},{"id":"E4","en":"Port","zh-Hant":"港口"},{"id":"E5","en":"Post","zh-Hant":"郵政"},{"id":"E6","en":"Potato","zh-Hant":"馬鈴薯"},{"id":"E7","en":"Potter","zh-Hant":"陶藝家"},{"id":"E8","en":"Pound","zh-Hant":"英鎊"},{"id":"E9","en":"Powder","zh-Hant":"粉末"},{"id":"EA","en":"Press","zh-Hant":"壓"},{"id":"EB","en":"Princess","zh-Hant":"公主"},{"id":"EC","en":"Pumpkin","zh-Hant":"南瓜"},{"id":"ED","en":"Pupil","zh-Hant":"瞳孔"},{"id":"EE","en":"Puppet","zh-Hant":"木偶"},{"id":"EF","en":"Purse","zh-Hant":"錢包"},{"id":"EG","en":"Pyramid","zh-Hant":"金字塔"},{"id":"EH","en":"Quack","zh-Hant":"庸醫"},{"id":"EI","en":"Quarter","zh-Hant":"四分之一"},{"id":"EJ","en":"Queen","zh-Hant":"皇后"},{"id":"EK","en":"Rabbit","zh-Hant":"兔子"},{"id":"EL","en":"Racket","zh-Hant":"球拍"},{"id":"EM","en":"Radio","zh-Hant":"收音機"},{"id":"EN","en":"Rail","zh-Hant":"鐵軌"},{"id":"EO","en":"Rainbow","zh-Hant":"彩虹"},{"id":"EP","en":"Ranch","zh-Hant":"牧場"},{"id":"EQ","en":"Rat","zh-Hant":"大老鼠"},{"id":"ER","en":"Ray","zh-Hant":"光線"},{"id":"ES","en":"Razor","zh-Hant":"剃刀"},{"id":"ET","en":"Record","zh-Hant":"記錄"},{"id":"EU","en":"Reindeer","zh-Hant":"馴鹿"},{"id":"EV","en":"Revolution","zh-Hant":"革命"},{"id":"EW","en":"Rice","zh-Hant":"米"},{"id":"EX","en":"Rifle","zh-Hant":"步槍"},{"id":"EY","en":"Ring","zh-Hant":"戒指"},{"id":"EZ","en":"Rip","zh-Hant":"撕裂"},{"id":"F0","en":"River","zh-Hant":"河"},{"id":"F1","en":"Road","zh-Hant":"路"},{"id":"F2","en":"Robot","zh-Hant":"機器人"},{"id":"F3","en":"Rock","zh-Hant":"岩石"},{"id":"F4","en":"Roll","zh-Hant":"滾"},{"id":"F5","en":"Rome","zh-Hant":"羅馬"},{"id":"F6","en":"Root","zh-Hant":"根"},{"id":"F7","en":"Rope","zh-Hant":"繩索"},{"id":"F8","en":"Rose","zh-Hant":"玫瑰"},{"id":"F9","en":"Round","zh-Hant":"圓"},{"id":"FA","en":"Row","zh-Hant":"一排"},{"id":"FB","en":"Rubber","zh-Hant":"橡膠"},{"id":"FC","en":"Ruler","zh-Hant":"尺"},{"id":"FD","en":"Russia","zh-Hant":"俄羅斯"},{"id":"FE","en":"Rust","zh-Hant":"鏽"},{"id":"FF","en":"Sack","zh-Hant":"麻袋"},{"id":"FG","en":"Saddle","zh-Hant":"馬鞍"},{"id":"FH","en":"Sahara","zh-Hant":"撒哈拉"},{"id":"FI","en":"Sail","zh-Hant":"帆"},{"id":"FJ","en":"Salad","zh-Hant":"沙拉"},{"id":"FK","en":"Saloon","zh-Hant":"西部酒館"},{"id":"FL","en":"Salt","zh-Hant":"鹽"},{"id":"FM","en":"Sand","zh-Hant":"沙"},{"id":"FN","en":"Santa","zh-Hant":"聖誕老人"},{"id":"FO","en":"Satellite","zh-Hant":"衛星"},{"id":"FP","en":"Saturn","zh-Hant":"土星"},{"id":"FQ","en":"Saw","zh-Hant":"鋸子"},{"id":"FR","en":"Scale","zh-Hant":"刻度"},{"id":"FS","en":"Scarecrow","zh-Hant":"稻草人"},{"id":"FT","en":"School","zh-Hant":"學校"},{"id":"FU","en":"Scientist","zh-Hant":"科學家"},{"id":"FV","en":"Scorpion","zh-Hant":"蠍子"},{"id":"FW","en":"Scratch","zh-Hant":"劃痕"},{"id":"FX","en":"Screen","zh-Hant":"螢幕"},{"id":"FY","en":"Scroll","zh-Hant":"卷軸"},{"id":"FZ","en":"Scuba diver","zh-Hant":"潛水員"},{"id":"G0","en":"Seal","zh-Hant":"密封"},{"id":"G1","en":"Second","zh-Hant":"第二"},{"id":"G2","en":"Server","zh-Hant":"伺服器"},{"id":"G3","en":"Shadow","zh-Hant":"影子"},{"id":"G4","en":"Shakespeare","zh-Hant":"莎士比亞"},{"id":"G5","en":"Shampoo","zh-Hant":"洗髮精"},{"id":"G6","en":"Shark","zh-Hant":"鯊魚"},{"id":"G7","en":"Shed","zh-Hant":"棚"},{"id":"G8","en":"Sheet","zh-Hant":"床單"},{"id":"G9","en":"Shell","zh-Hant":"貝殼"},{"id":"GA","en":"Sherlock","zh-Hant":"夏洛克"},{"id":"GB","en":"Ship","zh-Hant":"船"},{"id":"GC","en":"Shoe","zh-Hant":"鞋"},{"id":"GD","en":"Shoot","zh-Hant":"拍攝"},{"id":"GE","en":"Shop","zh-Hant":"購物"},{"id":"GF","en":"Shorts","zh-Hant":"短褲"},{"id":"GG","en":"Shot","zh-Hant":"鏡頭"},{"id":"GH","en":"Shoulder","zh-Hant":"肩部"},{"id":"GI","en":"Shower","zh-Hant":"淋浴"},{"id":"GJ","en":"Sign","zh-Hant":"標誌"},{"id":"GK","en":"Silk","zh-Hant":"絲綢"},{"id":"GL","en":"Sink","zh-Hant":"水槽"},{"id":"GM","en":"Sister","zh-Hant":"姐姐"},{"id":"GN","en":"Skates","zh-Hant":"溜冰鞋"},{"id":"GO","en":"Ski","zh-Hant":"滑雪板"},{"id":"GP","en":"Skull","zh-Hant":"骷髏"},{"id":"GQ","en":"Skyscraper","zh-Hant":"摩天大樓"},{"id":"GR","en":"Sled","zh-Hant":"雪橇"},{"id":"GS","en":"Sleep","zh-Hant":"睡眠"},{"id":"GT","en":"Sling","zh-Hant":"吊索"},{"id":"GU","en":"Slip","zh-Hant":"滑"},{"id":"GV","en":"Slipper","zh-Hant":"拖鞋"},{"id":"GW","en":"Sloth","zh-Hant":"樹懶"},{"id":"GX","en":"Slug","zh-Hant":"蛞蝓"},{"id":"GY","en":"Smell","zh-Hant":"聞"},{"id":"GZ","en":"Smoke","zh-Hant":"煙"},{"id":"H0","en":"Smuggler","zh-Hant":"走私者"},{"id":"H1","en":"Snake","zh-Hant":"蛇"},{"id":"H2","en":"Snow","zh-Hant":"雪"},{"id":"H3","en":"Snowman","zh-Hant":"雪人"},{"id":"H4","en":"Soap","zh-Hant":"肥皂"},{"id":"H5","en":"Sock","zh-Hant":"襪子"},{"id":"H6","en":"Soldier","zh-Hant":"戰士"},{"id":"H7","en":"Soul","zh-Hant":"靈魂"},{"id":"H8","en":"Sound","zh-Hant":"聲音"},{"id":"H9","en":"Soup","zh-Hant":"湯"},{"id":"HA","en":"Space","zh-Hant":"空間"},{"id":"HB","en":"Spell","zh-Hant":"咒語"},{"id":"HC","en":"Sphinx","zh-Hant":"獅身人面像"},{"id":"HD","en":"Spider","zh-Hant":"蜘蛛"},{"id":"HE","en":"Spike","zh-Hant":"尖刺"},{"id":"HF","en":"Spine","zh-Hant":"脊椎"},{"id":"HG","en":"Spirit","zh-Hant":"精神"},{"id":"HH","en":"Spoon","zh-Hant":"湯匙"},{"id":"HI","en":"Spot","zh-Hant":"斑點"},{"id":"HJ","en":"Spray","zh-Hant":"噴霧"},{"id":"HK","en":"Spring","zh-Hant":"春天"},{"id":"HL","en":"Spy","zh-Hant":"間諜"},{"id":"HM","en":"Square","zh-Hant":"方形"},{"id":"HN","en":"Squash","zh-Hant":"壁球"},{"id":"HO","en":"Squirrel","zh-Hant":"松鼠"},{"id":"HP","en":"Stable","zh-Hant":"穩定"},{"id":"HQ","en":"Stadium","zh-Hant":"體育場"},{"id":"HR","en":"Staff","zh-Hant":"工作人員"},{"id":"HS","en":"Stamp","zh-Hant":"郵票"},{"id":"HT","en":"Star","zh-Hant":"星"},{"id":"HU","en":"State","zh-Hant":"狀態"},{"id":"HV","en":"Steam","zh-Hant":"蒸氣"},{"id":"HW","en":"Steel","zh-Hant":"鋼鐵"},{"id":"HX","en":"Step","zh-Hant":"階梯"},{"id":"HY","en":"Stethoscope","zh-Hant":"聽診器"},{"id":"HZ","en":"Stick","zh-Hant":"棍子"},{"id":"I0","en":"Sticker","zh-Hant":"貼紙"},{"id":"I1","en":"Stock","zh-Hant":"股票"},{"id":"I2","en":"Storm","zh-Hant":"風暴"},{"id":"I3","en":"Story","zh-Hant":"故事"},{"id":"I4","en":"Straw","zh-Hant":"稻草"},{"id":"I5","en":"Stream","zh-Hant":"溪流"},{"id":"I6","en":"Street","zh-Hant":"街道"},{"id":"I7","en":"Strike","zh-Hant":"罷工"},{"id":"I8","en":"String","zh-Hant":"細繩"},{"id":"I9","en":"Sub","zh-Hant":"潛水艇"},{"id":"IA","en":"Sugar","zh-Hant":"糖"},{"id":"IB","en":"Suit","zh-Hant":"西裝"},{"id":"IC","en":"Sumo","zh-Hant":"相撲"},{"id":"ID","en":"Sun","zh-Hant":"太陽"},{"id":"IE","en":"Superhero","zh-Hant":"超級英雄"},{"id":"IF","en":"Swamp","zh-Hant":"沼澤"},{"id":"IG","en":"Sweat","zh-Hant":"汗水"},{"id":"IH","en":"Swing","zh-Hant":"搖擺"},{"id":"II","en":"Switch","zh-Hant":"開關"},{"id":"IJ","en":"Sword","zh-Hant":"劍"},{"id":"IK","en":"Table","zh-Hant":"桌子"},{"id":"IL","en":"Tablet","zh-Hant":"平板"},{"id":"IM","en":"Tag","zh-Hant":"標籤"},{"id":"IN","en":"Tail","zh-Hant":"尾巴"},{"id":"IO","en":"Tank","zh-Hant":"戰車"},{"id":"IP","en":"Tap","zh-Hant":"水龍頭"},{"id":"IQ","en":"Taste","zh-Hant":"味道"},{"id":"IR","en":"Tattoo","zh-Hant":"刺青"},{"id":"IS","en":"Tea","zh-Hant":"茶"},{"id":"IT","en":"Teacher","zh-Hant":"教師"},{"id":"IU","en":"Team","zh-Hant":"團隊"},{"id":"IW","en":"Telescope","zh-Hant":"望遠鏡"},{"id":"IX","en":"Temple","zh-Hant":"寺廟"},{"id":"IY","en":"Theater","zh-Hant":"劇院"},{"id":"IZ","en":"Thief","zh-Hant":"小偷"},{"id":"J0","en":"Thumb","zh-Hant":"拇指"},{"id":"J1","en":"Thunder","zh-Hant":"雷"},{"id":"J2","en":"Tie","zh-Hant":"領帶"},{"id":"J3","en":"Tiger","zh-Hant":"虎"},{"id":"J4","en":"Time","zh-Hant":"時間"},{"id":"J5","en":"Tin","zh-Hant":"罐頭"},{"id":"J6","en":"Tip","zh-Hant":"小費"},{"id":"J7","en":"Toast","zh-Hant":"吐司"},{"id":"J8","en":"Tokyo","zh-Hant":"東京"},{"id":"J9","en":"Tooth","zh-Hant":"牙"},{"id":"JA","en":"Torch","zh-Hant":"火炬"},{"id":"JB","en":"Tornado","zh-Hant":"龍捲風"},{"id":"JC","en":"Tower","zh-Hant":"塔"},{"id":"JD","en":"Track","zh-Hant":"軌道"},{"id":"JE","en":"Train","zh-Hant":"火車"},{"id":"JF","en":"Triangle","zh-Hant":"三角形"},{"id":"JG","en":"Trick","zh-Hant":"詭計"},{"id":"JH","en":"Trip","zh-Hant":"旅行"},{"id":"JI","en":"Troll","zh-Hant":"巨魔"},{"id":"JJ","en":"Trunk","zh-Hant":"後車廂"},{"id":"JK","en":"Tube","zh-Hant":"管"},{"id":"JL","en":"Tunnel","zh-Hant":"隧道"},{"id":"JM","en":"Turkey","zh-Hant":"火雞"},{"id":"JN","en":"Turtle","zh-Hant":"烏龜"},{"id":"JO","en":"Undertaker","zh-Hant":"殯葬業者"},{"id":"JP","en":"Unicorn","zh-Hant":"獨角獸"},{"id":"JQ","en":"University","zh-Hant":"大學"},{"id":"JR","en":"Vacuum","zh-Hant":"真空"},{"id":"JS","en":"Valentine","zh-Hant":"情人節"},{"id":"JT","en":"Vampire","zh-Hant":"吸血鬼"},{"id":"JU","en":"Van","zh-Hant":"廂型車"},{"id":"JV","en":"Venus","zh-Hant":"金星"},{"id":"JW","en":"Vet","zh-Hant":"獸醫"},{"id":"JX","en":"Viking","zh-Hant":"維京人"},{"id":"JY","en":"Violet","zh-Hant":"紫羅蘭"},{"id":"JZ","en":"Virus","zh-Hant":"病毒"},{"id":"K0","en":"Volcano","zh-Hant":"火山"},{"id":"K1","en":"Volume","zh-Hant":"體積"},{"id":"K2","en":"Wagon","zh-Hant":"馬車"},{"id":"K3","en":"Waitress","zh-Hant":"女服務員"},{"id":"K4","en":"Wake","zh-Hant":"喚醒"},{"id":"K5","en":"Wall","zh-Hant":"牆"},{"id":"K6","en":"Walrus","zh-Hant":"海象"},{"id":"K7","en":"War","zh-Hant":"戰爭"},{"id":"K8","en":"Washer","zh-Hant":"洗衣機"},{"id":"K9","en":"Washington","zh-Hant":"華盛頓"},{"id":"KA","en":"Watch","zh-Hant":"手錶"},{"id":"KB","en":"Water","zh-Hant":"水"},{"id":"KC","en":"Wave","zh-Hant":"波浪"},{"id":"KD","en":"Web","zh-Hant":"網路"},{"id":"KE","en":"Wedding","zh-Hant":"婚禮"},{"id":"KF","en":"Well","zh-Hant":"井"},{"id":"KG","en":"Werewolf","zh-Hant":"狼人"},{"id":"KH","en":"Whale","zh-Hant":"鯨魚"},{"id":"KI","en":"Wheel","zh-Hant":"輪子"},{"id":"KJ","en":"Wheelchair","zh-Hant":"輪椅"},{"id":"KK","en":"Whip","zh-Hant":"鞭子"},{"id":"KL","en":"Whistle","zh-Hant":"哨子"},{"id":"KM","en":"Wind","zh-Hant":"風"},{"id":"KN","en":"Window","zh-Hant":"窗"},{"id":"KO","en":"Wing","zh-Hant":"翼"},{"id":"KP","en":"Wish","zh-Hant":"願望"},{"id":"KQ","en":"Witch","zh-Hant":"女巫"},{"id":"KR","en":"Wizard","zh-Hant":"巫師"},{"id":"KS","en":"Wonderland","zh-Hant":"仙境"},{"id":"KT","en":"Wood","zh-Hant":"木頭"},{"id":"KU","en":"Wool","zh-Hant":"羊毛"},{"id":"KV","en":"Worm","zh-Hant":"蠕蟲"},{"id":"KW","en":"Yard","zh-Hant":"庭院"},{"id":"KX","en":"Zombie","zh-Hant":"殭屍"},{"id":"KY","en":"Settle accounts","zh-Hant":"算帳"},{"id":"KZ","en":"Bundle","zh-Hant":"包袱"},{"id":"L0","en":"Smuggled goods","zh-Hant":"水貨"}];
 const LIBRARY_VERSION = "a40ec5181bcd";
-const SOURCE_REVISION = "7dbde1f740aa8ace6237ef6674bd3c32969144b2";
+const SOURCE_REVISION = "d584f5bfd5b6a93c452040e04bb1be486e8c14e3";
 
 const QRCode = (() => {
   const modules = {'./QR8bitByte': function(module, require) {
@@ -1940,6 +2039,16 @@ function createGameLibrary(cards, version, random = Math.random) {
   const sessionKey = 'word-relay-' + LIBRARY_VERSION;
   const clueKey = sessionKey + '-clue';
   const landscape = window.matchMedia('(orientation: landscape)');
+  const viewport = window.visualViewport;
+  function fitViewport() {
+    const height = viewport?.scale === 1 ? viewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--viewport-height', Math.floor(height) + 'px');
+    document.documentElement.classList.toggle('short-viewport', height <= 480);
+  }
+  fitViewport();
+  window.addEventListener('resize', fitViewport);
+  window.addEventListener('pageshow', fitViewport);
+  viewport?.addEventListener('resize', fitViewport);
   const routes = { home: '#/', clue: '#/clue', share: '#/room', scan: '#/join', ready: '#/ready', board: '#/cards' };
   let deal = null;
   let visible = false;
@@ -2177,13 +2286,19 @@ function createGameLibrary(cards, version, random = Math.random) {
   }
 
   function showHost() {
-    render('share', `<section class="screen">
-      ${backButton}
-      <div class="screen-head"><h1>${bilingual('房間 QR 碼', 'Room QR')}</h1></div>
-      <div class="panel stack">
-        <p>${bilingual('請讓對方隊伍掃描這個 QR 碼，再各自在手機上點選「開始」。', 'Let the other team scan this QR, then tap Start on each phone.')}</p>
-        ${deal.reset ? `<p>${bilingual('牌庫已重新洗牌。', 'The card library has been refreshed.')}</p>` : ''}
+    render('share', `<section class="screen setup-screen">
+      <div class="setup-heading">
+        ${backButton}
+        <div class="screen-head"><h1>${bilingual('房間 QR 碼', 'Room QR')}</h1></div>
+      </div>
+      <div class="setup-preview">
         <canvas class="qr" id="qr" role="img" aria-label="房間 QR 碼 / Room QR code"></canvas>
+      </div>
+      <div class="setup-side">
+        <div class="setup-note">
+          ${bilingual('請讓對方掃描 QR 碼，再各自點選「開始」。', 'Let the other team scan the QR, then tap Start on each phone.')}
+          ${deal.reset ? bilingual('牌庫已重新洗牌。', 'The deck has been reshuffled.') : ''}
+        </div>
         <div class="row split-controls">
           <button class="control white" id="download">${bilingual('儲存 QR 碼圖片', 'Save QR image')}</button>
           <button class="control primary" id="start">${bilingual('開始', 'Start')}</button>
@@ -2221,22 +2336,26 @@ function createGameLibrary(cards, version, random = Math.random) {
   }
 
   function scanner(previous = null) {
-    render('scan', `<section class="screen">
-      ${backButton}
-      <div class="screen-head"><h1>${bilingual('掃描房間 QR 碼', 'Scan room QR')}</h1></div>
-      <div class="panel stack">
+    render('scan', `<section class="screen setup-screen">
+      <div class="setup-heading">
+        ${backButton}
+        <div class="screen-head"><h1>${bilingual('掃描房間 QR 碼', 'Scan room QR')}</h1></div>
+      </div>
+      <div class="setup-preview">
         <div class="camera-frame">
           <video class="camera-source" id="camera" muted playsinline autoplay aria-hidden="true"></video>
           <canvas class="camera-preview" id="camera-preview" width="640" height="640"
             role="img" aria-label="相機預覽 / Camera preview"></canvas>
         </div>
+      </div>
+      <div class="setup-side">
+        <div class="setup-note"><div id="scan-message" class="error" role="status"></div></div>
         <div class="row split-controls">
-          <button id="scan-camera" class="control primary">${bilingual('開啟相機', 'Open camera')}</button>
+          <button id="scan-camera" class="control primary">${stableLabel([['開啟相機', 'Open camera'], ['重試', 'Retry']])}</button>
           <label class="control secondary file-label">
             ${bilingual('從照片掃描', 'Scan from photo')} <input id="photo" class="file-input" type="file" accept="image/*">
           </label>
         </div>
-        <div id="scan-message" class="error" role="status"></div>
       </div>
     </section>`);
     const message = document.querySelector('#scan-message');
@@ -2249,7 +2368,7 @@ function createGameLibrary(cards, version, random = Math.random) {
       chinese.textContent = zh;
       message.replaceChildren(chinese, english);
     }
-    function accept(wire) {
+    function accept(wire, fromPhoto = false) {
       try {
         if (deal?.role === 'joiner' && deal.wire === wire) {
           navigate(roomPage());
@@ -2260,7 +2379,9 @@ function createGameLibrary(cards, version, random = Math.random) {
         navigate('ready');
         return true;
       } catch (error) {
-        announce(error.zh ?? '無法讀取房間 QR 碼。', error.zh ? error.message : 'Could not read the room QR.');
+        if (fromPhoto) {
+          announce(error.zh ?? '無法讀取房間 QR 碼。', error.zh ? error.message : 'Could not read the room QR.');
+        }
         return false;
       }
     }
@@ -2268,6 +2389,11 @@ function createGameLibrary(cards, version, random = Math.random) {
     const preview = document.querySelector('#camera-preview');
     const context = preview.getContext('2d', { willReadFrequently: true });
     const cameraButton = document.querySelector('#scan-camera');
+    const cameraLabel = cameraButton.querySelector('.stable-label > .localized');
+    function showRetry() {
+      cameraLabel.firstElementChild.textContent = '重試';
+      cameraLabel.lastElementChild.textContent = 'Retry';
+    }
 
     function closePreview() {
       stopCamera();
@@ -2277,17 +2403,17 @@ function createGameLibrary(cards, version, random = Math.random) {
       cameraButton.disabled = false;
     }
 
-    function scanError(generation) {
+    function retryCamera(generation) {
       if (generation !== scanGeneration) return;
       closePreview();
-      announce('相機無法讀取 QR 碼，請試試「從照片掃描」。', 'The camera could not read the QR. Try Scan from photo.');
+      showRetry();
     }
 
     async function startCamera() {
       if (cameraButton.disabled) return;
       message.replaceChildren();
       if (!navigator.mediaDevices?.getUserMedia) {
-        announce('無法開啟相機，請改用「從照片掃描」。', 'Camera access is unavailable here. Use Scan from photo.');
+        showRetry();
         return;
       }
       cameraButton.disabled = true;
@@ -2305,18 +2431,10 @@ function createGameLibrary(cards, version, random = Math.random) {
         if (generation !== scanGeneration) return;
         cameraButton.classList.add('camera-open');
         camera.getVideoTracks()[0]?.addEventListener('ended', () => {
-          if (generation === scanGeneration) closePreview();
+          retryCamera(generation);
         }, { once: true });
-      } catch (error) {
-        if (generation !== scanGeneration) return;
-        closePreview();
-        if (error.name === 'NotAllowedError') {
-          announce('相機權限未開啟。請點選「開啟相機」重試，或在 Safari 網站設定中允許相機。',
-            'Camera permission is off. Tap Open camera to retry, or allow it in Safari’s website settings.');
-        } else {
-          announce('無法啟動相機，請重試或改用「從照片掃描」。',
-            'Could not start the camera. Try again or use Scan from photo.');
-        }
+      } catch {
+        retryCamera(generation);
         return;
       }
 
@@ -2337,13 +2455,13 @@ function createGameLibrary(cards, version, random = Math.random) {
               const image = context.getImageData(0, 0, preview.width, preview.height);
               readQr(image)
                 .then(wire => { if (generation === scanGeneration && wire) accept(wire); })
-                .catch(() => scanError(generation))
+                .catch(() => retryCamera(generation))
                 .finally(() => { reading = false; });
             }
           }
           frame = requestAnimationFrame(scan);
         } catch {
-          scanError(generation);
+          retryCamera(generation);
         }
       }
       frame = requestAnimationFrame(scan);
@@ -2373,7 +2491,7 @@ function createGameLibrary(cards, version, random = Math.random) {
         photoContext.drawImage(image, 0, 0, photo.width, photo.height);
         const wire = await readQr(photoContext.getImageData(0, 0, photo.width, photo.height));
         if (generation !== scanGeneration) return;
-        if (wire) accept(wire);
+        if (wire) accept(wire, true);
         else announce('找不到 QR 碼，請選擇完整且清晰的 QR 碼圖片。', 'No QR found. Try a clear image of the entire code.');
       } catch {
         if (generation === scanGeneration) announce('無法讀取照片，請換一張圖片。', 'Could not read that photo. Try another image.');
@@ -2490,7 +2608,7 @@ function createGameLibrary(cards, version, random = Math.random) {
   landscape.addEventListener('change', () => { lastPlayTap = null; });
 
   function ready() {
-    render('ready', `<section class="screen">
+    render('ready', `<section class="screen ready-screen">
       ${backButton}
       <div class="screen-head"><h1>${bilingual('已加入房間', 'Room joined')}</h1></div>
       <div class="panel stack">
