@@ -116,7 +116,9 @@
 
   function home() {
     render('home', `<section class="home"><div class="home-start">
-      <div class="home-heading"><h1>密語接力</h1><p class="subtitle" lang="en">Word Relay</p></div>
+      <div class="home-heading">
+        <div><h1>密語接力</h1><p class="subtitle" lang="en">Word Relay</p></div>
+      </div>
       <div class="actions">
       ${action('create', '建立房間', 'Create a room')}
       ${action('join', '加入房間', 'Join a room')}
@@ -132,6 +134,7 @@
         </div>
       </div></section>
       <footer class="home-credit" lang="en">Made by <a href="https://github.com/tszyaul6" target="_blank" rel="noopener">@tszyaul6</a></footer>`);
+    app.querySelector('.home-heading').prepend(brand.querySelector('.brand-mark').cloneNode(true));
     listen('create', () => {
       const series = [...crypto.getRandomValues(new Uint8Array(8))].map(n => n.toString(16).padStart(2, '0')).join('');
       setDeal(game.create(series));
