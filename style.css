@@ -123,7 +123,8 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .word strong { display: block; font-size: clamp(.95rem, 3vw, 1.4rem); line-height: 1.16; }
 .word [lang="en"] { display: block; font-size: clamp(.95rem, 3.5vw, 1.7rem); font-weight: 730; line-height: 1.16; margin-top: .3em; }
 .mask { letter-spacing: .24em; }
-.room-controls { margin-top: 18px; }
+.room-controls { margin-top: 18px; justify-content: flex-end; }
+.clue-controls #clue-visibility { margin-inline-start: auto; }
 .menu { position: relative; flex: none; }
 .menu summary { cursor: pointer; display: grid; place-items: center; width: 46px; height: 44px; background: var(--cream); border: 2px solid var(--ink); border-radius: 9px; font-weight: 900; list-style: none; }
 .menu summary::-webkit-details-marker { display: none; }

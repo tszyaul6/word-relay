@@ -146,30 +146,46 @@
       clueVisible = true;
       navigate('clue');
     });
-    const resetLabel = document.querySelector('#reset .localized');
-    resetLabel.setAttribute('aria-live', 'polite');
-    let resetState = 'idle';
-    const showResetLabel = (zh, en) => {
-      resetLabel.firstElementChild.textContent = zh;
-      resetLabel.lastElementChild.textContent = en;
-    };
-    listen('reset', () => {
-      if (resetState === 'idle') {
-        resetState = 'confirm';
-        showResetLabel('確認清除？', 'Confirm reset?');
-      } else if (resetState === 'confirm') {
-        setDeal(null);
-        resetState = 'cleared';
-        showResetLabel('已清除！', 'Cleared!');
-        timer = setTimeout(() => {
-          resetState = 'idle';
-          showResetLabel('清除遊戲記錄', 'Reset game history');
-        }, 1300);
-      }
-    });
+    confirmButton('reset', ['確認清除？', 'Confirm reset?'], () => setDeal(null), ['已清除！', 'Cleared!']);
   }
 
   function listen(id, callback) { document.getElementById(id).addEventListener('click', callback); }
+
+  function confirmButton(id, prompt, action, success) {
+    const label = document.querySelector(`#${id} .localized`);
+    label.setAttribute('aria-live', 'polite');
+    const original = [label.firstElementChild.textContent, label.lastElementChild.textContent];
+    const setLabel = ([zh, en]) => {
+      label.firstElementChild.textContent = zh;
+      label.lastElementChild.textContent = en;
+    };
+    let deadline = 0;
+    let showingSuccess = false;
+    const restore = () => {
+      deadline = 0;
+      showingSuccess = false;
+      setLabel(original);
+    };
+    listen(id, () => {
+      if (showingSuccess) return;
+      const now = Date.now();
+      clearTimeout(timer);
+      if (now < deadline) {
+        action();
+        if (success) {
+          showingSuccess = true;
+          setLabel(success);
+          timer = setTimeout(restore, 1300);
+        } else {
+          restore();
+        }
+        return;
+      }
+      deadline = now + 3000;
+      setLabel(prompt);
+      timer = setTimeout(restore, 3000);
+    });
+  }
 
   function showClue() {
     clueDigits ??= game.clue();
@@ -206,14 +222,7 @@
       </div>
     </section>`);
     showClue();
-    const drawLabel = document.querySelector('#draw .localized');
-    drawLabel.setAttribute('aria-live', 'polite');
-    let confirmRedraw = false;
-    listen('draw', () => {
-      confirmRedraw = !confirmRedraw;
-      drawLabel.firstElementChild.textContent = confirmRedraw ? '確認重抽？' : '再抽一次';
-      drawLabel.lastElementChild.textContent = confirmRedraw ? 'Confirm redraw?' : 'Draw again';
-      if (confirmRedraw) return;
+    confirmButton('draw', ['確認重抽？', 'Confirm redraw?'], () => {
       clueDigits = game.clue();
       showClue();
     });
