@@ -7,6 +7,8 @@
 <title>密語接力 — Word Relay</title>
 <style>:root {
   color-scheme: light;
+  touch-action: manipulation;
+  touch-action: pan-x pan-y;
   --paper: #f7f1e3;
   --ink: #20241d;
   --green: #244237;
@@ -26,7 +28,7 @@ button, input { font: inherit; }
 button { cursor: pointer; color: inherit; }
 button:focus-visible, label:focus-within, summary:focus-visible, a:focus-visible { outline: 3px solid #236792; outline-offset: 4px; }
 button:disabled { cursor: wait; opacity: .7; }
-.topbar, .footer { display: flex; align-items: center; justify-content: space-between; margin-inline: clamp(20px, 5vw, 76px); }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-inline: clamp(20px, 5vw, 76px); }
 .topbar { height: 76px; border-bottom: 1px solid var(--line); }
 .localized { display: grid; gap: .12em; line-height: 1.22; }
 .localized > [lang="en"] { font-size: .8em; }
@@ -37,7 +39,6 @@ button:disabled { cursor: wait; opacity: .7; }
 .brand-mark i:nth-child(2) { background: var(--coral); }
 .brand-mark i:nth-child(3) { background: var(--blue); }
 .brand-mark i:nth-child(4) { background: var(--mint); }
-.footer { justify-content: flex-end; font-size: .76rem; font-weight: 750; min-height: 54px; border-top: 1px solid var(--line); margin-top: auto; color: #64695e; }
 main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); outline: none; }
 .home { display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 8vw, 118px); }
 .home h1, .screen h1 { margin: 0; font-weight: 950; letter-spacing: -.045em; line-height: 1.05; }
@@ -47,6 +48,7 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .action { border: 2px solid var(--ink); width: 100%; min-height: 65px; border-radius: 12px; padding: 10px 16px; display: flex; text-align: left; align-items: center; gap: 13px; background: var(--mint); box-shadow: 0 3px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
 .action:nth-child(2) { background: var(--coral); }
 .action:nth-child(3) { background: var(--yellow); }
+.action:nth-child(4) { background: var(--blue); }
 .action:hover, .primary:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink); }
 .action:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .action svg { width: 23px; height: 23px; flex: none; }
@@ -75,10 +77,8 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .screen p { margin: 0 0 12px; line-height: 1.5; }
 .screen p .localized { gap: .32em; line-height: 1.45; }
 .screen-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.back, .text-button { background: transparent; border: 0; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; min-height: 44px; font-weight: 750; }
+.back { background: transparent; border: 0; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; min-height: 44px; font-weight: 750; }
 .back { margin-bottom: 14px; display: inline-flex; align-items: center; gap: .4em; }
-.reset { margin-top: 14px; }
-.reset-status { font-size: .9rem; }
 .panel { padding: clamp(16px, 4vw, 27px); border: 2px solid var(--ink); border-radius: 18px; background: var(--cream); }
 .stack { display: grid; gap: 12px; }
 .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
@@ -132,9 +132,7 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .menu-panel button:hover { background: var(--yellow); }
 .digits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
 .digits strong { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 12px; background: var(--slot-color); font-size: clamp(2.5rem, 11vw, 5rem); }
-body.playing .footer,
-body[data-view="countdown"] .topbar,
-body[data-view="countdown"] .footer { display: none; }
+body[data-view="countdown"] .topbar { display: none; }
 body[data-view="countdown"] #app {
   display: grid;
   min-height: 100dvh;
@@ -199,6 +197,8 @@ body[data-view="countdown"] #app {
   .playing .room-controls,
   .playing .slot { display: none; }
   .playing #app {
+    -webkit-user-select: none;
+    user-select: none;
     display: grid;
     align-items: center;
     min-height: 100dvh;
@@ -230,7 +230,6 @@ body[data-view="countdown"] #app {
 @media (orientation: landscape) and (max-height: 530px) {
   .topbar { height: 51px; }
   main { padding-block: 19px; }
-  .footer { min-height: 39px; }
   .home h1 { font-size: clamp(2.4rem, 6vw, 5.3rem); }
   .subtitle { margin: 7px 0 14px; }
   .art { aspect-ratio: 1.3; }
@@ -251,7 +250,6 @@ body[data-view="countdown"] #app {
   </button>
 </header>
 <main id="app" tabindex="-1"></main>
-<footer class="footer">@tszyaul6</footer>
 <script>/*
 # Third-party notices
 
@@ -1868,6 +1866,7 @@ function createGameLibrary(cards, version, random = Math.random) {
   const brand = document.querySelector('#brand');
   const game = createGameLibrary(CARDS, LIBRARY_VERSION);
   const sessionKey = 'word-relay-' + LIBRARY_VERSION;
+  const landscape = window.matchMedia('(orientation: landscape)');
   const routes = { home: '#/', clue: '#/clue', share: '#/room', scan: '#/join', ready: '#/ready', board: '#/cards' };
   let deal = null;
   let visible = false;
@@ -1875,6 +1874,7 @@ function createGameLibrary(cards, version, random = Math.random) {
   let revealAt = 0;
   let clueDigits = null;
   let timer;
+  let lastBoardTap = null;
   let stream;
   let frame;
   let view = '';
@@ -1883,12 +1883,13 @@ function createGameLibrary(cards, version, random = Math.random) {
   const icons = {
     create: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',
     join: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10"/><circle cx="12" cy="12" r="3"/>',
-    clue: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M12 12h.01M16 16h.01" stroke-width="3"/>'
+    clue: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M12 12h.01M16 16h.01" stroke-width="3"/>',
+    reset: '<path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/>'
   };
 
   function save() {
     try {
-      if (deal) sessionStorage.setItem(sessionKey, JSON.stringify({ deal, unlocked, revealAt }));
+      if (deal) sessionStorage.setItem(sessionKey, JSON.stringify({ deal, unlocked, visible, revealAt }));
       else sessionStorage.removeItem(sessionKey);
     } catch { /* Storage is optional for local files. */ }
   }
@@ -1903,6 +1904,7 @@ function createGameLibrary(cards, version, random = Math.random) {
   function render(name, content) {
     stopCamera();
     clearTimeout(timer);
+    lastBoardTap = null;
     view = name;
     document.body.dataset.view = name;
     document.body.classList.toggle('playing', name === 'board');
@@ -1978,9 +1980,8 @@ function createGameLibrary(cards, version, random = Math.random) {
       ${action('create', '建立房間', 'Create a room')}
       ${action('join', '加入房間', 'Join a room')}
       ${action('clue', '抽取提示密碼', 'Draw clue code')}
+      ${action('reset', '清除遊戲記錄', 'Reset game history')}
       </div>
-      <button class="text-button reset" id="reset" type="button">${bilingual('清除遊戲紀錄', 'Reset game history')}</button>
-      <div class="reset-status localized" id="reset-status" role="status"></div>
       </div>
       <div class="art" aria-hidden="true">
         <span class="orbit"></span><span class="orbit"></span><span class="orbit"></span>
@@ -1999,12 +2000,26 @@ function createGameLibrary(cards, version, random = Math.random) {
       clueDigits = null;
       navigate('clue');
     });
+    const resetLabel = document.querySelector('#reset .localized');
+    resetLabel.setAttribute('aria-live', 'polite');
+    let resetState = 'idle';
+    const showResetLabel = (zh, en) => {
+      resetLabel.firstElementChild.textContent = zh;
+      resetLabel.lastElementChild.textContent = en;
+    };
     listen('reset', () => {
-      setDeal(null);
-      document.querySelector('#reset-status').innerHTML = bilingual(
-        '這支手機的房間與用牌紀錄已清除。',
-        'The saved room and used-card history on this phone have been cleared.'
-      );
+      if (resetState === 'idle') {
+        resetState = 'confirm';
+        showResetLabel('確認清除？', 'Confirm reset?');
+      } else if (resetState === 'confirm') {
+        setDeal(null);
+        resetState = 'cleared';
+        showResetLabel('已清除！', 'Cleared!');
+        timer = setTimeout(() => {
+          resetState = 'idle';
+          showResetLabel('清除遊戲記錄', 'Reset game history');
+        }, 1300);
+      }
     });
   }
 
@@ -2251,11 +2266,10 @@ function createGameLibrary(cards, version, random = Math.random) {
     });
 
     listen('visibility', () => {
-      visible = !visible;
-      boardView();
+      toggleCards();
+      document.querySelector('#visibility').focus({ preventScroll: true });
     });
     const advance = () => {
-      visible = false;
       if (deal.role === 'joiner') {
         setDeal(game.create(deal.series, deal));
         navigate('share');
@@ -2267,10 +2281,24 @@ function createGameLibrary(cards, version, random = Math.random) {
     listen('end', end);
   }
 
-  function boardView() {
+  function toggleCards() {
+    visible = !visible;
+    save();
     board();
-    document.querySelector('#visibility').focus({ preventScroll: true });
   }
+
+  app.addEventListener('click', event => {
+    if (view !== 'board' || !landscape.matches || event.detail === 0) return;
+    const tap = { time: performance.now(), x: event.clientX, y: event.clientY };
+    if (lastBoardTap && tap.time - lastBoardTap.time <= 400 &&
+        Math.hypot(tap.x - lastBoardTap.x, tap.y - lastBoardTap.y) <= 48) {
+      toggleCards();
+      return;
+    }
+    lastBoardTap = tap;
+  });
+
+  landscape.addEventListener('change', () => { lastBoardTap = null; });
 
   function ready() {
     render('ready', `<section class="screen">
@@ -2335,6 +2363,7 @@ function createGameLibrary(cards, version, random = Math.random) {
     if (saved?.deal) {
       deal = saved.deal;
       unlocked = saved.unlocked;
+      visible = unlocked && saved.visible === true;
       revealAt = saved.revealAt ?? 0;
     }
   } catch { /* Local file storage may be unavailable. */ }

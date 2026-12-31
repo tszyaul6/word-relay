@@ -3,6 +3,7 @@
   const brand = document.querySelector('#brand');
   const game = createGameLibrary(CARDS, LIBRARY_VERSION);
   const sessionKey = 'word-relay-' + LIBRARY_VERSION;
+  const landscape = window.matchMedia('(orientation: landscape)');
   const routes = { home: '#/', clue: '#/clue', share: '#/room', scan: '#/join', ready: '#/ready', board: '#/cards' };
   let deal = null;
   let visible = false;
@@ -10,6 +11,7 @@
   let revealAt = 0;
   let clueDigits = null;
   let timer;
+  let lastBoardTap = null;
   let stream;
   let frame;
   let view = '';
@@ -18,12 +20,13 @@
   const icons = {
     create: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/>',
     join: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10"/><circle cx="12" cy="12" r="3"/>',
-    clue: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M12 12h.01M16 16h.01" stroke-width="3"/>'
+    clue: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M12 12h.01M16 16h.01" stroke-width="3"/>',
+    reset: '<path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/>'
   };
 
   function save() {
     try {
-      if (deal) sessionStorage.setItem(sessionKey, JSON.stringify({ deal, unlocked, revealAt }));
+      if (deal) sessionStorage.setItem(sessionKey, JSON.stringify({ deal, unlocked, visible, revealAt }));
       else sessionStorage.removeItem(sessionKey);
     } catch { /* Storage is optional for local files. */ }
   }
@@ -38,6 +41,7 @@
   function render(name, content) {
     stopCamera();
     clearTimeout(timer);
+    lastBoardTap = null;
     view = name;
     document.body.dataset.view = name;
     document.body.classList.toggle('playing', name === 'board');
@@ -113,9 +117,8 @@
       ${action('create', '建立房間', 'Create a room')}
       ${action('join', '加入房間', 'Join a room')}
       ${action('clue', '抽取提示密碼', 'Draw clue code')}
+      ${action('reset', '清除遊戲記錄', 'Reset game history')}
       </div>
-      <button class="text-button reset" id="reset" type="button">${bilingual('清除遊戲紀錄', 'Reset game history')}</button>
-      <div class="reset-status localized" id="reset-status" role="status"></div>
       </div>
       <div class="art" aria-hidden="true">
         <span class="orbit"></span><span class="orbit"></span><span class="orbit"></span>
@@ -134,12 +137,26 @@
       clueDigits = null;
       navigate('clue');
     });
+    const resetLabel = document.querySelector('#reset .localized');
+    resetLabel.setAttribute('aria-live', 'polite');
+    let resetState = 'idle';
+    const showResetLabel = (zh, en) => {
+      resetLabel.firstElementChild.textContent = zh;
+      resetLabel.lastElementChild.textContent = en;
+    };
     listen('reset', () => {
-      setDeal(null);
-      document.querySelector('#reset-status').innerHTML = bilingual(
-        '這支手機的房間與用牌紀錄已清除。',
-        'The saved room and used-card history on this phone have been cleared.'
-      );
+      if (resetState === 'idle') {
+        resetState = 'confirm';
+        showResetLabel('確認清除？', 'Confirm reset?');
+      } else if (resetState === 'confirm') {
+        setDeal(null);
+        resetState = 'cleared';
+        showResetLabel('已清除！', 'Cleared!');
+        timer = setTimeout(() => {
+          resetState = 'idle';
+          showResetLabel('清除遊戲記錄', 'Reset game history');
+        }, 1300);
+      }
     });
   }
 
@@ -386,11 +403,10 @@
     });
 
     listen('visibility', () => {
-      visible = !visible;
-      boardView();
+      toggleCards();
+      document.querySelector('#visibility').focus({ preventScroll: true });
     });
     const advance = () => {
-      visible = false;
       if (deal.role === 'joiner') {
         setDeal(game.create(deal.series, deal));
         navigate('share');
@@ -402,10 +418,24 @@
     listen('end', end);
   }
 
-  function boardView() {
+  function toggleCards() {
+    visible = !visible;
+    save();
     board();
-    document.querySelector('#visibility').focus({ preventScroll: true });
   }
+
+  app.addEventListener('click', event => {
+    if (view !== 'board' || !landscape.matches || event.detail === 0) return;
+    const tap = { time: performance.now(), x: event.clientX, y: event.clientY };
+    if (lastBoardTap && tap.time - lastBoardTap.time <= 400 &&
+        Math.hypot(tap.x - lastBoardTap.x, tap.y - lastBoardTap.y) <= 48) {
+      toggleCards();
+      return;
+    }
+    lastBoardTap = tap;
+  });
+
+  landscape.addEventListener('change', () => { lastBoardTap = null; });
 
   function ready() {
     render('ready', `<section class="screen">
@@ -470,6 +500,7 @@
     if (saved?.deal) {
       deal = saved.deal;
       unlocked = saved.unlocked;
+      visible = unlocked && saved.visible === true;
       revealAt = saved.revealAt ?? 0;
     }
   } catch { /* Local file storage may be unavailable. */ }
