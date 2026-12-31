@@ -227,7 +227,7 @@
       <div class="screen-head"><h1>${bilingual('提示密碼', 'Clue code')}</h1></div>
       <p>${bilingual('請依照畫面上的編號順序給提示。', 'Give clues for these slots in order.')}</p>
       <div id="digits" class="digits" role="status"></div>
-      <div class="row clue-controls">
+      <div class="row split-controls clue-controls">
         <button class="control primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
         <button class="control white" id="clue-visibility"></button>
       </div>
@@ -249,7 +249,7 @@
         <p>${bilingual('請讓對方隊伍掃描這個 QR 碼，再各自在手機上點選「開始」。', 'Let the other team scan this QR, then tap Start on each phone.')}</p>
         ${deal.reset ? `<p>${bilingual('牌庫已重新洗牌。', 'The card library has been refreshed.')}</p>` : ''}
         <canvas class="qr" id="qr" role="img" aria-label="房間 QR 碼 / Room QR code"></canvas>
-        <div class="row">
+        <div class="row split-controls">
           <button class="control primary" id="start">${bilingual('開始', 'Start')}</button>
           <button class="control white" id="download">${bilingual('儲存 QR 碼圖片', 'Save QR image')}</button>
         </div>
