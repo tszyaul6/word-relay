@@ -76,7 +76,9 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .screen p .localized { gap: .32em; line-height: 1.45; }
 .screen-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .back, .text-button { background: transparent; border: 0; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; min-height: 44px; font-weight: 750; }
-.back { margin-bottom: 14px; }
+.back { margin-bottom: 14px; display: inline-flex; align-items: center; gap: .4em; }
+.reset { margin-top: 14px; }
+.reset-status { font-size: .9rem; }
 .panel { padding: clamp(16px, 4vw, 27px); border: 2px solid var(--ink); border-radius: 18px; background: var(--cream); }
 .stack { display: grid; gap: 12px; }
 .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
@@ -84,15 +86,33 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .primary { box-shadow: 0 3px 0 var(--ink); }
 .secondary { background: var(--cream); }
 .qr { display: block; width: min(100%, 260px); height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; }
-.camera-preview { width: min(100%, 60dvh, 410px); aspect-ratio: 1; margin-inline: auto; overflow: hidden; border: 2px solid var(--green); border-radius: 12px; background: var(--green); }
-.camera-preview video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.camera-preview {
+  position: relative;
+  width: min(100%, 56dvh, 360px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 2px solid var(--green);
+  border-radius: 12px;
+  background: var(--green);
+}
+.camera-preview video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  visibility: hidden;
+}
+.camera-preview.live video { visibility: visible; }
 .error > span { display: block; }
 .error > [lang="en"] { font-size: .8em; }
 .error:empty { display: none; }
 .error { color: #8a321e; font-weight: 750; min-height: 1.4em; overflow-wrap: anywhere; }
 .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .file-label { cursor: pointer; display: inline-grid; place-items: center; }
-.board-case > .art-top { display: none; }
 .board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 20px); background: var(--green); padding: clamp(8px, 2vw, 20px); border: 2px solid var(--ink); border-radius: 18px; }
 .word { min-height: clamp(115px, 27vw, 185px); background: var(--slot-color); display: flex; flex-direction: column; justify-content: space-between; border: 2px solid var(--ink); box-shadow: inset 0 0 0 4px #fff3, 0 3px #152c21; border-radius: 10px; padding: clamp(9px, 2vw, 20px); min-width: 0; overflow-wrap: anywhere; }
 [data-slot="1"] { --slot-color: var(--mint); }
@@ -112,8 +132,57 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .menu-panel button:hover { background: var(--yellow); }
 .digits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
 .digits strong { display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 12px; background: var(--slot-color); font-size: clamp(2.5rem, 11vw, 5rem); }
-.countdown-screen { display: grid; justify-items: center; gap: clamp(14px, 3vmin, 30px); text-align: center; }
-.countdown-circle { display: grid; place-items: center; inline-size: clamp(126px, 47vmin, 270px); aspect-ratio: 1; border: 4px solid var(--green); border-radius: 50%; background: var(--yellow); box-shadow: 0 6px 0 var(--green), inset 0 0 0 7px var(--cream); font-size: clamp(4.4rem, 28vmin, 9.4rem); line-height: 1; font-weight: 950; font-variant-numeric: tabular-nums; }
+body.playing .footer,
+body[data-view="countdown"] .topbar,
+body[data-view="countdown"] .footer { display: none; }
+body[data-view="countdown"] #app {
+  display: grid;
+  min-height: 100dvh;
+  padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+.countdown-screen {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  gap: clamp(8px, 3vmin, 26px);
+  text-align: center;
+}
+.countdown-screen h1 { align-self: end; font-size: clamp(1.4rem, 5vmin, 2.5rem); }
+.countdown-screen p { align-self: start; }
+.countdown-circle {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(130px, 48vmin, 280px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 3px solid var(--green);
+  border-radius: 50%;
+  background: var(--yellow);
+  font-size: clamp(4.4rem, 28vmin, 9.4rem);
+  line-height: 1;
+  font-weight: 950;
+  font-variant-numeric: tabular-nums;
+}
+@property --sweep-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.countdown-circle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(transparent calc(50% - 1px), #19302336 50%, transparent calc(50% + 1px)),
+    linear-gradient(90deg, transparent calc(50% - 1px), #19302336 50%, transparent calc(50% + 1px)),
+    conic-gradient(#d7a64b 0 var(--sweep-angle), var(--yellow) var(--sweep-angle) 360deg);
+  animation: countdown-sweep 1s linear var(--sweep-offset, 0ms) infinite;
+}
+@keyframes countdown-sweep { to { --sweep-angle: 360deg; } }
 [hidden] { display: none !important; }
 @media (max-width: 620px) and (orientation: portrait) {
   .topbar { height: 62px; }
@@ -123,8 +192,9 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
   .art-keys b { font-size: 1.5rem; }
 }
 @media (orientation: landscape) {
+  :root:has(body.playing) { background: var(--green); }
+  .playing { background: var(--green); }
   .playing .topbar,
-  .playing .footer,
   .playing .screen-head,
   .playing .room-controls,
   .playing .slot { display: none; }
@@ -132,51 +202,29 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
     display: grid;
     align-items: center;
     min-height: 100dvh;
-    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
-      max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
   }
   .playing .screen { width: 100%; }
-  .board-display {
-    display: grid;
-    place-items: center;
-    min-height: 72dvh;
-    padding: clamp(12px, 3.6vw, 48px);
-    border: 2px solid var(--ink);
-    border-radius: clamp(18px, 4vw, 42px);
-    background:
-      repeating-radial-gradient(circle at center, transparent 0 69px, #895f2033 70px 71px),
-      radial-gradient(#75501638 1px, transparent 1.6px) 0 0 / 12px 12px,
-      #ebbd58;
-  }
-  .board-case {
-    width: 100%;
-    background: var(--green);
-    border: 2px solid var(--ink);
-    border-radius: clamp(14px, 3vw, 32px);
-    padding: clamp(10px, 2vw, 24px);
-    box-shadow: 6px 9px 0 #593e1c66, inset 0 1px #fff5;
-  }
-  .board-case > .art-top { display: flex; margin: 0 4px clamp(9px, 2dvh, 22px); }
-  .board-case .art-top span { width: 18%; }
   .board {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(5px, 1.3vw, 16px);
+    gap: clamp(7px, 1.8vw, 22px);
     padding: 0;
     border: 0;
   }
   .word {
-    display: grid;
-    place-items: center;
+    justify-content: center;
     container-type: inline-size;
-    min-height: max(98px, 41dvh);
-    padding: clamp(4px, 1vw, 12px);
+    min-height: max(100px, 47dvh);
+    padding: clamp(6px, 1.3vw, 16px);
     text-align: center;
     border-radius: clamp(8px, 1.5vw, 16px);
     box-shadow: inset 0 0 0 2px #fff3, 0 5px #152c21;
   }
-  .word strong { font-size: clamp(1.36rem, 4.55vw, 3.25rem); }
+  .word > div { align-self: stretch; text-align: center; }
+  .word strong { font-size: clamp(1.15rem, 3.6vw, 2.45rem); }
   .word [lang="en"] {
-    font-size: clamp(1rem, min(3vw, calc(155cqw / var(--token-length, 1))), 2.3rem);
+    font-size: clamp(.9rem, min(2.35vw, calc(150cqw / var(--token-length, 1))), 1.75rem);
   }
 }
 @media (orientation: landscape) and (max-height: 530px) {
@@ -189,7 +237,10 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
   .action { min-height: 47px; padding-block: 5px; }
   .screen h1 { font-size: 2.4rem; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .countdown-circle::before { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -1817,9 +1868,12 @@ function createGameLibrary(cards, version, random = Math.random) {
   const brand = document.querySelector('#brand');
   const game = createGameLibrary(CARDS, LIBRARY_VERSION);
   const sessionKey = 'word-relay-' + LIBRARY_VERSION;
+  const routes = { home: '#/', clue: '#/clue', share: '#/room', scan: '#/join', ready: '#/ready', board: '#/cards' };
   let deal = null;
   let visible = false;
   let unlocked = false;
+  let revealAt = 0;
+  let clueDigits = null;
   let timer;
   let stream;
   let frame;
@@ -1833,7 +1887,10 @@ function createGameLibrary(cards, version, random = Math.random) {
   };
 
   function save() {
-    try { sessionStorage.setItem(sessionKey, JSON.stringify({ deal, unlocked })); } catch { /* Storage is optional for local files. */ }
+    try {
+      if (deal) sessionStorage.setItem(sessionKey, JSON.stringify({ deal, unlocked, revealAt }));
+      else sessionStorage.removeItem(sessionKey);
+    } catch { /* Storage is optional for local files. */ }
   }
 
   function stopCamera() {
@@ -1847,13 +1904,63 @@ function createGameLibrary(cards, version, random = Math.random) {
     stopCamera();
     clearTimeout(timer);
     view = name;
+    document.body.dataset.view = name;
     document.body.classList.toggle('playing', name === 'board');
     app.innerHTML = content;
-    brand.disabled = Boolean(deal);
+    brand.disabled = !['home', 'clue'].includes(name);
     app.focus({ preventScroll: true });
   }
 
-  const backButton = '<button class="back" id="back" type="button" lang="en">Back</button>';
+  const backButton = '<button class="back" id="back" type="button" lang="en"><span aria-hidden="true">←</span> Back</button>';
+
+  const dealKey = room => room && `${room.series}:${room.round}:${room.role}`;
+
+  function navigate(page, { replace = false, next = null } = {}) {
+    const hash = routes[page];
+    if (location.hash !== hash || (history.state?.next ?? null) !== next) {
+      if (replace || location.hash === hash) history.replaceState({ next }, '', hash);
+      else history.pushState({ next }, '', hash);
+    }
+    showRoute();
+  }
+
+  function showRoute() {
+    switch (location.hash) {
+      case routes.home: home(); return;
+      case routes.clue: clue(); return;
+      case routes.scan: {
+        const next = history.state?.next;
+        if (!next) { scanner(); return; }
+        if (deal?.role === 'host' && dealKey(deal) === next && unlocked) { scanner(deal); return; }
+        break;
+      }
+      case routes.share:
+        if (deal?.role === 'host') { showHost(); return; }
+        break;
+      case routes.ready:
+        if (deal?.role === 'joiner') { ready(); return; }
+        break;
+      case routes.board:
+        if (deal && unlocked) { board(); return; }
+        if (deal && revealAt) { countdown(); return; }
+        break;
+    }
+    navigate(roomPage(), { replace: true });
+  }
+
+  function roomPage() {
+    if (!deal) return 'home';
+    if (unlocked || revealAt) return 'board';
+    return deal.role === 'host' ? 'share' : 'ready';
+  }
+
+  function setDeal(next) {
+    deal = next;
+    unlocked = false;
+    visible = false;
+    revealAt = 0;
+    save();
+  }
 
   const bilingual = (zh, en) => `<span class="localized"><span>${zh}</span><span lang="en">${en}</span></span>`;
 
@@ -1871,7 +1978,10 @@ function createGameLibrary(cards, version, random = Math.random) {
       ${action('create', '建立房間', 'Create a room')}
       ${action('join', '加入房間', 'Join a room')}
       ${action('clue', '抽取提示密碼', 'Draw clue code')}
-      </div></div>
+      </div>
+      <button class="text-button reset" id="reset" type="button">${bilingual('清除遊戲紀錄', 'Reset game history')}</button>
+      <div class="reset-status localized" id="reset-status" role="status"></div>
+      </div>
       <div class="art" aria-hidden="true">
         <span class="orbit"></span><span class="orbit"></span><span class="orbit"></span>
         <span class="spark one">✦</span><span class="spark two">✧</span>
@@ -1881,10 +1991,21 @@ function createGameLibrary(cards, version, random = Math.random) {
       </div></section>`);
     listen('create', () => {
       const series = [...crypto.getRandomValues(new Uint8Array(8))].map(n => n.toString(16).padStart(2, '0')).join('');
-      showHost(game.create(series));
+      setDeal(game.create(series));
+      navigate('share');
     });
-    listen('join', () => scanner());
-    listen('clue', clue);
+    listen('join', () => navigate('scan'));
+    listen('clue', () => {
+      clueDigits = null;
+      navigate('clue');
+    });
+    listen('reset', () => {
+      setDeal(null);
+      document.querySelector('#reset-status').innerHTML = bilingual(
+        '這支手機的房間與用牌紀錄已清除。',
+        'The saved room and used-card history on this phone have been cleared.'
+      );
+    });
   }
 
   function listen(id, callback) { document.getElementById(id).addEventListener('click', callback); }
@@ -1897,25 +2018,25 @@ function createGameLibrary(cards, version, random = Math.random) {
       <div id="digits" class="digits" aria-live="polite"></div>
       <button class="primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
     </section>`);
-    const draw = () => {
-      document.querySelector('#digits').innerHTML = game.clue().map(digit => `<strong data-slot="${digit}">${digit}</strong>`).join('');
+    const showDigits = () => {
+      clueDigits ??= game.clue();
+      document.querySelector('#digits').innerHTML = clueDigits.map(digit => `<strong data-slot="${digit}">${digit}</strong>`).join('');
     };
-    draw();
-    listen('draw', draw);
-    listen('back', home);
+    showDigits();
+    listen('draw', () => {
+      clueDigits = game.clue();
+      showDigits();
+    });
+    listen('back', () => navigate('home'));
   }
 
-  function showHost(next, restore = false) {
-    deal = next;
-    visible = false;
-    unlocked = false;
-    save();
+  function showHost() {
     render('share', `<section class="screen">
       ${backButton}
       <div class="screen-head"><h1>${bilingual('房間 QR 碼', 'Room QR')}</h1></div>
       <div class="panel stack">
         <p>${bilingual('請讓對方隊伍掃描這個 QR 碼，再各自在手機上點選「開始」。', 'Let the other team scan this QR, then tap Start on each phone.')}</p>
-        ${next.reset ? `<p>${bilingual('牌庫已重新洗牌。', 'The card library has been refreshed.')}</p>` : ''}
+        ${deal.reset ? `<p>${bilingual('牌庫已重新洗牌。', 'The card library has been refreshed.')}</p>` : ''}
         <canvas class="qr" id="qr" role="img" aria-label="房間 QR 碼 / Room QR code"></canvas>
         <div class="row">
           <button class="primary" id="start">${bilingual('開始', 'Start')}</button>
@@ -1924,8 +2045,8 @@ function createGameLibrary(cards, version, random = Math.random) {
       </div>
     </section>`);
     const canvas = document.querySelector('#qr');
-    paintQr(canvas, next.wire);
-    listen('back', end);
+    paintQr(canvas, deal.wire);
+    listen('back', () => navigate('home'));
     listen('start', startCountdown);
     listen('download', () => {
       const link = document.createElement('a');
@@ -1933,7 +2054,6 @@ function createGameLibrary(cards, version, random = Math.random) {
       link.download = 'word-relay-room.png';
       link.click();
     });
-    if (!restore) document.querySelector('#start').focus({ preventScroll: true });
   }
 
   function paintQr(canvas, wire) {
@@ -1959,7 +2079,7 @@ function createGameLibrary(cards, version, random = Math.random) {
       ${backButton}
       <div class="screen-head"><h1>${bilingual('掃描房間 QR 碼', 'Scan room QR')}</h1></div>
       <div class="panel stack">
-        <div class="camera-preview" id="camera-preview" hidden><video id="camera" muted playsinline></video></div>
+        <div class="camera-preview" id="camera-preview"><video id="camera" muted playsinline></video></div>
         <div class="row">
           <button id="scan-camera" class="primary">${bilingual('開啟相機', 'Open camera')}</button>
           <label class="secondary file-label">
@@ -1980,13 +2100,13 @@ function createGameLibrary(cards, version, random = Math.random) {
     }
     function accept(wire) {
       try {
+        if (deal?.role === 'joiner' && deal.wire === wire) {
+          navigate(roomPage());
+          return true;
+        }
         const joined = game.join(wire, previous);
-        if (joined !== deal) unlocked = false;
-        deal = joined;
-        visible = false;
-        save();
-        if (unlocked) board();
-        else ready();
+        setDeal(joined);
+        navigate('ready');
         return true;
       } catch (error) {
         announce(error.zh ?? '無法讀取房間 QR 碼。', error.zh ? error.message : 'Could not read the room QR.');
@@ -2009,7 +2129,7 @@ function createGameLibrary(cards, version, random = Math.random) {
       return readQr(context.getImageData(0, 0, canvas.width, canvas.height));
     }
 
-    listen('back', () => previous ? board() : home());
+    listen('back', () => navigate(previous ? 'board' : 'home'));
     listen('scan-camera', async event => {
       if (!navigator.mediaDevices?.getUserMedia) {
         announce('無法開啟相機，請改用「從照片掃描」。', 'Camera access is unavailable here. Use Scan from photo.');
@@ -2026,14 +2146,14 @@ function createGameLibrary(cards, version, random = Math.random) {
         }
         stream = camera;
         video.srcObject = stream;
-        preview.hidden = false;
         await video.play();
         if (generation !== scanGeneration) return;
         let last = 0;
         async function scan(now) {
           if (generation !== scanGeneration) return;
           try {
-            if (video.videoWidth && video.videoHeight && now - last >= 160) {
+            if (video.readyState >= 2 && video.videoWidth && video.videoHeight && now - last >= 160) {
+              preview.classList.add('live');
               last = now;
               const wire = await readImage(video, video.videoWidth, video.videoHeight, 850, true);
               if (generation !== scanGeneration) return;
@@ -2043,7 +2163,7 @@ function createGameLibrary(cards, version, random = Math.random) {
           } catch {
             if (generation !== scanGeneration) return;
             stopCamera();
-            preview.hidden = true;
+            preview.classList.remove('live');
             button.disabled = false;
             announce('相機無法讀取 QR 碼，請試試「從照片掃描」。', 'The camera could not read the QR. Try Scan from photo.');
           }
@@ -2052,7 +2172,7 @@ function createGameLibrary(cards, version, random = Math.random) {
       } catch {
         if (generation !== scanGeneration) return;
         stopCamera();
-        preview.hidden = true;
+        preview.classList.remove('live');
         button.disabled = false;
         announce('無法開啟相機，請改用「從照片掃描」。', 'Camera access is unavailable. Use Scan from photo.');
       }
@@ -2064,7 +2184,7 @@ function createGameLibrary(cards, version, random = Math.random) {
       input.value = '';
       if (!file) return;
       stopCamera();
-      preview.hidden = true;
+      preview.classList.remove('live');
       document.querySelector('#scan-camera').disabled = false;
       const generation = scanGeneration;
       const url = URL.createObjectURL(file);
@@ -2095,12 +2215,7 @@ function createGameLibrary(cards, version, random = Math.random) {
           </div>
         </details>
       </div>
-      <div class="board-display">
-        <div class="board-case">
-          <div class="art-top" aria-hidden="true"><span></span><i></i></div>
-          <div class="board" id="words"></div>
-        </div>
-      </div>
+      <div class="board" id="words"></div>
       <div class="room-controls row">
         <button class="primary" id="visibility">${visible ? bilingual('隱藏卡片', 'Hide cards') : bilingual('顯示卡片', 'Reveal cards')}</button>
       </div>
@@ -2141,8 +2256,12 @@ function createGameLibrary(cards, version, random = Math.random) {
     });
     const advance = () => {
       visible = false;
-      if (deal.role === 'joiner') showHost(game.create(deal.series, deal));
-      else scanner(deal);
+      if (deal.role === 'joiner') {
+        setDeal(game.create(deal.series, deal));
+        navigate('share');
+      } else {
+        navigate('scan', { next: dealKey(deal) });
+      }
     };
     listen('next', advance);
     listen('end', end);
@@ -2162,53 +2281,65 @@ function createGameLibrary(cards, version, random = Math.random) {
         <div class="row"><button class="primary" id="start">${bilingual('開始', 'Start')}</button></div>
       </div>
     </section>`);
-    listen('back', end);
+    listen('back', () => navigate('home'));
     listen('start', startCountdown);
   }
 
   function startCountdown() {
+    if (!unlocked && !revealAt) {
+      revealAt = Date.now() + 3000;
+      save();
+    }
+    navigate('board');
+  }
+
+  function countdown() {
     render('countdown', `<section class="screen countdown-screen">
       <h1>${bilingual('準備開牌', 'Get ready')}</h1>
-      <div class="countdown-circle" id="countdown" role="status" aria-live="polite"></div>
+      <div class="countdown-circle">
+        <span id="countdown" role="status" aria-live="polite"></span>
+      </div>
       <p>${bilingual('請將手機轉向自己的隊伍。', 'Turn the phone toward your team.')}</p>
     </section>`);
     const counter = document.querySelector('#countdown');
-    let remaining = 3;
+    const elapsed = Math.max(0, 3000 - (revealAt - Date.now()));
+    counter.parentElement.style.setProperty('--sweep-offset', `-${elapsed}ms`);
     const tick = () => {
-      if (remaining === 0) {
+      const remaining = revealAt - Date.now();
+      if (remaining <= 0) {
         unlocked = true;
         visible = true;
+        revealAt = 0;
         save();
         board();
         return;
       }
-      counter.textContent = remaining--;
-      timer = setTimeout(tick, 1000);
+      const digit = Math.ceil(remaining / 1000);
+      counter.textContent = digit;
+      timer = setTimeout(tick, remaining - (digit - 1) * 1000);
     };
     tick();
   }
 
   function end() {
-    deal = null;
-    visible = false;
-    unlocked = false;
-    save();
-    home();
+    setDeal(null);
+    navigate('home');
   }
 
-  brand.addEventListener('click', () => { if (!deal) home(); });
+  brand.addEventListener('click', () => navigate('home'));
   window.addEventListener('pagehide', stopCamera);
+  window.addEventListener('popstate', showRoute);
+  window.addEventListener('pageshow', event => { if (event.persisted) showRoute(); });
   try {
     const saved = JSON.parse(sessionStorage.getItem(sessionKey));
     if (saved?.deal) {
       deal = saved.deal;
       unlocked = saved.unlocked;
+      revealAt = saved.revealAt ?? 0;
     }
   } catch { /* Local file storage may be unavailable. */ }
-  if (deal && deal.role === 'host' && !unlocked) showHost(deal, true);
-  else if (deal && unlocked) board();
-  else if (deal) ready();
-  else home();
+  if (location.hash) showRoute();
+  else navigate(roomPage(), { replace: true });
 })();
 </script>
 </body>

@@ -3,9 +3,12 @@
   const brand = document.querySelector('#brand');
   const game = createGameLibrary(CARDS, LIBRARY_VERSION);
   const sessionKey = 'word-relay-' + LIBRARY_VERSION;
+  const routes = { home: '#/', clue: '#/clue', share: '#/room', scan: '#/join', ready: '#/ready', board: '#/cards' };
   let deal = null;
   let visible = false;
   let unlocked = false;
+  let revealAt = 0;
+  let clueDigits = null;
   let timer;
   let stream;
   let frame;
@@ -19,7 +22,10 @@
   };
 
   function save() {
-    try { sessionStorage.setItem(sessionKey, JSON.stringify({ deal, unlocked })); } catch { /* Storage is optional for local files. */ }
+    try {
+      if (deal) sessionStorage.setItem(sessionKey, JSON.stringify({ deal, unlocked, revealAt }));
+      else sessionStorage.removeItem(sessionKey);
+    } catch { /* Storage is optional for local files. */ }
   }
 
   function stopCamera() {
@@ -33,13 +39,63 @@
     stopCamera();
     clearTimeout(timer);
     view = name;
+    document.body.dataset.view = name;
     document.body.classList.toggle('playing', name === 'board');
     app.innerHTML = content;
-    brand.disabled = Boolean(deal);
+    brand.disabled = !['home', 'clue'].includes(name);
     app.focus({ preventScroll: true });
   }
 
-  const backButton = '<button class="back" id="back" type="button" lang="en">Back</button>';
+  const backButton = '<button class="back" id="back" type="button" lang="en"><span aria-hidden="true">←</span> Back</button>';
+
+  const dealKey = room => room && `${room.series}:${room.round}:${room.role}`;
+
+  function navigate(page, { replace = false, next = null } = {}) {
+    const hash = routes[page];
+    if (location.hash !== hash || (history.state?.next ?? null) !== next) {
+      if (replace || location.hash === hash) history.replaceState({ next }, '', hash);
+      else history.pushState({ next }, '', hash);
+    }
+    showRoute();
+  }
+
+  function showRoute() {
+    switch (location.hash) {
+      case routes.home: home(); return;
+      case routes.clue: clue(); return;
+      case routes.scan: {
+        const next = history.state?.next;
+        if (!next) { scanner(); return; }
+        if (deal?.role === 'host' && dealKey(deal) === next && unlocked) { scanner(deal); return; }
+        break;
+      }
+      case routes.share:
+        if (deal?.role === 'host') { showHost(); return; }
+        break;
+      case routes.ready:
+        if (deal?.role === 'joiner') { ready(); return; }
+        break;
+      case routes.board:
+        if (deal && unlocked) { board(); return; }
+        if (deal && revealAt) { countdown(); return; }
+        break;
+    }
+    navigate(roomPage(), { replace: true });
+  }
+
+  function roomPage() {
+    if (!deal) return 'home';
+    if (unlocked || revealAt) return 'board';
+    return deal.role === 'host' ? 'share' : 'ready';
+  }
+
+  function setDeal(next) {
+    deal = next;
+    unlocked = false;
+    visible = false;
+    revealAt = 0;
+    save();
+  }
 
   const bilingual = (zh, en) => `<span class="localized"><span>${zh}</span><span lang="en">${en}</span></span>`;
 
@@ -57,7 +113,10 @@
       ${action('create', '建立房間', 'Create a room')}
       ${action('join', '加入房間', 'Join a room')}
       ${action('clue', '抽取提示密碼', 'Draw clue code')}
-      </div></div>
+      </div>
+      <button class="text-button reset" id="reset" type="button">${bilingual('清除遊戲紀錄', 'Reset game history')}</button>
+      <div class="reset-status localized" id="reset-status" role="status"></div>
+      </div>
       <div class="art" aria-hidden="true">
         <span class="orbit"></span><span class="orbit"></span><span class="orbit"></span>
         <span class="spark one">✦</span><span class="spark two">✧</span>
@@ -67,10 +126,21 @@
       </div></section>`);
     listen('create', () => {
       const series = [...crypto.getRandomValues(new Uint8Array(8))].map(n => n.toString(16).padStart(2, '0')).join('');
-      showHost(game.create(series));
+      setDeal(game.create(series));
+      navigate('share');
     });
-    listen('join', () => scanner());
-    listen('clue', clue);
+    listen('join', () => navigate('scan'));
+    listen('clue', () => {
+      clueDigits = null;
+      navigate('clue');
+    });
+    listen('reset', () => {
+      setDeal(null);
+      document.querySelector('#reset-status').innerHTML = bilingual(
+        '這支手機的房間與用牌紀錄已清除。',
+        'The saved room and used-card history on this phone have been cleared.'
+      );
+    });
   }
 
   function listen(id, callback) { document.getElementById(id).addEventListener('click', callback); }
@@ -83,25 +153,25 @@
       <div id="digits" class="digits" aria-live="polite"></div>
       <button class="primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
     </section>`);
-    const draw = () => {
-      document.querySelector('#digits').innerHTML = game.clue().map(digit => `<strong data-slot="${digit}">${digit}</strong>`).join('');
+    const showDigits = () => {
+      clueDigits ??= game.clue();
+      document.querySelector('#digits').innerHTML = clueDigits.map(digit => `<strong data-slot="${digit}">${digit}</strong>`).join('');
     };
-    draw();
-    listen('draw', draw);
-    listen('back', home);
+    showDigits();
+    listen('draw', () => {
+      clueDigits = game.clue();
+      showDigits();
+    });
+    listen('back', () => navigate('home'));
   }
 
-  function showHost(next, restore = false) {
-    deal = next;
-    visible = false;
-    unlocked = false;
-    save();
+  function showHost() {
     render('share', `<section class="screen">
       ${backButton}
       <div class="screen-head"><h1>${bilingual('房間 QR 碼', 'Room QR')}</h1></div>
       <div class="panel stack">
         <p>${bilingual('請讓對方隊伍掃描這個 QR 碼，再各自在手機上點選「開始」。', 'Let the other team scan this QR, then tap Start on each phone.')}</p>
-        ${next.reset ? `<p>${bilingual('牌庫已重新洗牌。', 'The card library has been refreshed.')}</p>` : ''}
+        ${deal.reset ? `<p>${bilingual('牌庫已重新洗牌。', 'The card library has been refreshed.')}</p>` : ''}
         <canvas class="qr" id="qr" role="img" aria-label="房間 QR 碼 / Room QR code"></canvas>
         <div class="row">
           <button class="primary" id="start">${bilingual('開始', 'Start')}</button>
@@ -110,8 +180,8 @@
       </div>
     </section>`);
     const canvas = document.querySelector('#qr');
-    paintQr(canvas, next.wire);
-    listen('back', end);
+    paintQr(canvas, deal.wire);
+    listen('back', () => navigate('home'));
     listen('start', startCountdown);
     listen('download', () => {
       const link = document.createElement('a');
@@ -119,7 +189,6 @@
       link.download = 'word-relay-room.png';
       link.click();
     });
-    if (!restore) document.querySelector('#start').focus({ preventScroll: true });
   }
 
   function paintQr(canvas, wire) {
@@ -145,7 +214,7 @@
       ${backButton}
       <div class="screen-head"><h1>${bilingual('掃描房間 QR 碼', 'Scan room QR')}</h1></div>
       <div class="panel stack">
-        <div class="camera-preview" id="camera-preview" hidden><video id="camera" muted playsinline></video></div>
+        <div class="camera-preview" id="camera-preview"><video id="camera" muted playsinline></video></div>
         <div class="row">
           <button id="scan-camera" class="primary">${bilingual('開啟相機', 'Open camera')}</button>
           <label class="secondary file-label">
@@ -166,13 +235,13 @@
     }
     function accept(wire) {
       try {
+        if (deal?.role === 'joiner' && deal.wire === wire) {
+          navigate(roomPage());
+          return true;
+        }
         const joined = game.join(wire, previous);
-        if (joined !== deal) unlocked = false;
-        deal = joined;
-        visible = false;
-        save();
-        if (unlocked) board();
-        else ready();
+        setDeal(joined);
+        navigate('ready');
         return true;
       } catch (error) {
         announce(error.zh ?? '無法讀取房間 QR 碼。', error.zh ? error.message : 'Could not read the room QR.');
@@ -195,7 +264,7 @@
       return readQr(context.getImageData(0, 0, canvas.width, canvas.height));
     }
 
-    listen('back', () => previous ? board() : home());
+    listen('back', () => navigate(previous ? 'board' : 'home'));
     listen('scan-camera', async event => {
       if (!navigator.mediaDevices?.getUserMedia) {
         announce('無法開啟相機，請改用「從照片掃描」。', 'Camera access is unavailable here. Use Scan from photo.');
@@ -212,14 +281,14 @@
         }
         stream = camera;
         video.srcObject = stream;
-        preview.hidden = false;
         await video.play();
         if (generation !== scanGeneration) return;
         let last = 0;
         async function scan(now) {
           if (generation !== scanGeneration) return;
           try {
-            if (video.videoWidth && video.videoHeight && now - last >= 160) {
+            if (video.readyState >= 2 && video.videoWidth && video.videoHeight && now - last >= 160) {
+              preview.classList.add('live');
               last = now;
               const wire = await readImage(video, video.videoWidth, video.videoHeight, 850, true);
               if (generation !== scanGeneration) return;
@@ -229,7 +298,7 @@
           } catch {
             if (generation !== scanGeneration) return;
             stopCamera();
-            preview.hidden = true;
+            preview.classList.remove('live');
             button.disabled = false;
             announce('相機無法讀取 QR 碼，請試試「從照片掃描」。', 'The camera could not read the QR. Try Scan from photo.');
           }
@@ -238,7 +307,7 @@
       } catch {
         if (generation !== scanGeneration) return;
         stopCamera();
-        preview.hidden = true;
+        preview.classList.remove('live');
         button.disabled = false;
         announce('無法開啟相機，請改用「從照片掃描」。', 'Camera access is unavailable. Use Scan from photo.');
       }
@@ -250,7 +319,7 @@
       input.value = '';
       if (!file) return;
       stopCamera();
-      preview.hidden = true;
+      preview.classList.remove('live');
       document.querySelector('#scan-camera').disabled = false;
       const generation = scanGeneration;
       const url = URL.createObjectURL(file);
@@ -281,12 +350,7 @@
           </div>
         </details>
       </div>
-      <div class="board-display">
-        <div class="board-case">
-          <div class="art-top" aria-hidden="true"><span></span><i></i></div>
-          <div class="board" id="words"></div>
-        </div>
-      </div>
+      <div class="board" id="words"></div>
       <div class="room-controls row">
         <button class="primary" id="visibility">${visible ? bilingual('隱藏卡片', 'Hide cards') : bilingual('顯示卡片', 'Reveal cards')}</button>
       </div>
@@ -327,8 +391,12 @@
     });
     const advance = () => {
       visible = false;
-      if (deal.role === 'joiner') showHost(game.create(deal.series, deal));
-      else scanner(deal);
+      if (deal.role === 'joiner') {
+        setDeal(game.create(deal.series, deal));
+        navigate('share');
+      } else {
+        navigate('scan', { next: dealKey(deal) });
+      }
     };
     listen('next', advance);
     listen('end', end);
@@ -348,51 +416,63 @@
         <div class="row"><button class="primary" id="start">${bilingual('開始', 'Start')}</button></div>
       </div>
     </section>`);
-    listen('back', end);
+    listen('back', () => navigate('home'));
     listen('start', startCountdown);
   }
 
   function startCountdown() {
+    if (!unlocked && !revealAt) {
+      revealAt = Date.now() + 3000;
+      save();
+    }
+    navigate('board');
+  }
+
+  function countdown() {
     render('countdown', `<section class="screen countdown-screen">
       <h1>${bilingual('準備開牌', 'Get ready')}</h1>
-      <div class="countdown-circle" id="countdown" role="status" aria-live="polite"></div>
+      <div class="countdown-circle">
+        <span id="countdown" role="status" aria-live="polite"></span>
+      </div>
       <p>${bilingual('請將手機轉向自己的隊伍。', 'Turn the phone toward your team.')}</p>
     </section>`);
     const counter = document.querySelector('#countdown');
-    let remaining = 3;
+    const elapsed = Math.max(0, 3000 - (revealAt - Date.now()));
+    counter.parentElement.style.setProperty('--sweep-offset', `-${elapsed}ms`);
     const tick = () => {
-      if (remaining === 0) {
+      const remaining = revealAt - Date.now();
+      if (remaining <= 0) {
         unlocked = true;
         visible = true;
+        revealAt = 0;
         save();
         board();
         return;
       }
-      counter.textContent = remaining--;
-      timer = setTimeout(tick, 1000);
+      const digit = Math.ceil(remaining / 1000);
+      counter.textContent = digit;
+      timer = setTimeout(tick, remaining - (digit - 1) * 1000);
     };
     tick();
   }
 
   function end() {
-    deal = null;
-    visible = false;
-    unlocked = false;
-    save();
-    home();
+    setDeal(null);
+    navigate('home');
   }
 
-  brand.addEventListener('click', () => { if (!deal) home(); });
+  brand.addEventListener('click', () => navigate('home'));
   window.addEventListener('pagehide', stopCamera);
+  window.addEventListener('popstate', showRoute);
+  window.addEventListener('pageshow', event => { if (event.persisted) showRoute(); });
   try {
     const saved = JSON.parse(sessionStorage.getItem(sessionKey));
     if (saved?.deal) {
       deal = saved.deal;
       unlocked = saved.unlocked;
+      revealAt = saved.revealAt ?? 0;
     }
   } catch { /* Local file storage may be unavailable. */ }
-  if (deal && deal.role === 'host' && !unlocked) showHost(deal, true);
-  else if (deal && unlocked) board();
-  else if (deal) ready();
-  else home();
+  if (location.hash) showRoute();
+  else navigate(roomPage(), { replace: true });
 })();
