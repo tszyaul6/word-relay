@@ -129,8 +129,6 @@ body[data-view="home"] main { grid-template-rows: minmax(0, 1fr) auto; gap: clam
 .screen-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: clamp(8px, calc(var(--vh) * 2.5), 20px); }
 .back { display: grid; place-items: center; flex: none; width: 46px; height: 46px; padding: 0; }
 .back svg { width: 22px; height: 22px; }
-.panel { padding: clamp(16px, 4vw, 27px); border: 2px solid var(--ink); border-radius: 18px; background: var(--cream); }
-.stack { display: grid; gap: 12px; }
 .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .primary { background: var(--yellow); }
 .secondary { background: var(--cream); }
@@ -215,10 +213,9 @@ body[data-view="board"] .screen-head { margin: 0; }
 .board { grid-template-rows: repeat(2, minmax(0, 1fr)); }
 .word { min-height: 0; }
 .clue-screen { display: flex; flex-direction: column; align-items: flex-start; }
-.ready-screen { --panel-padding: clamp(16px, 4vw, 27px); display: flex; flex-direction: column; }
-.ready-screen .panel { padding: var(--panel-padding); }
+.ready-screen { display: flex; flex-direction: column; }
+.ready-screen .setup-note { margin-bottom: clamp(8px, calc(var(--vh) * 2), 18px); }
 .clue-screen .back, .ready-screen .back { align-self: flex-end; margin-top: auto; }
-.ready-screen .back { margin-inline-end: calc(var(--panel-padding) + 2px); }
 .clue-screen .digits { width: 100%; min-height: 0; }
 .clue-screen .digits strong { max-height: calc(var(--vh) * 28); }
 .clue-controls { width: 100%; }
@@ -348,8 +345,6 @@ body[data-view="countdown"] #app {
   }
   body[data-view="scan"] .setup-side { grid-template-areas: "controls" "note"; }
   .setup-side .split-controls { grid-template-columns: minmax(0, 1fr); }
-  .ready-screen { --panel-padding: clamp(12px, calc(var(--vh) * 5), 24px); }
-  .ready-screen .panel p { margin: 0; }
   .qr, .camera-frame { width: min(100%, calc(var(--vh) * 55), 340px); width: min(100%, 100cqh, 340px); }
   .home-start { display: contents; }
   .home-heading { grid-area: heading; display: flex; align-items: flex-start; gap: clamp(10px, 2vw, 20px); }

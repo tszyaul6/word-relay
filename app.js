@@ -580,10 +580,8 @@
   function ready() {
     render('ready', `<section class="screen ready-screen">
       <div class="screen-head"><h1>${bilingual('已加入房間', 'Room joined')}</h1></div>
-      <div class="panel stack">
-        <p>${bilingual('點選「開始」後，請將手機轉向自己的隊伍。', 'Tap Start, then turn the phone toward your team.')}</p>
-        <button class="control primary" id="start">${bilingual('開始', 'Start')}</button>
-      </div>
+      <div class="setup-note">${bilingual('點選「開始」後，請將手機轉向自己的隊伍。', 'Tap Start, then turn the phone toward your team.')}</div>
+      <button class="control primary" id="start">${bilingual('開始', 'Start')}</button>
       ${backButton}
     </section>`);
     listen('back', () => navigate('home'));
