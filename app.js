@@ -5,6 +5,16 @@
   const sessionKey = 'word-relay-' + LIBRARY_VERSION;
   const clueKey = sessionKey + '-clue';
   const landscape = window.matchMedia('(orientation: landscape)');
+  const viewport = window.visualViewport;
+  function fitViewport() {
+    const height = viewport?.scale === 1 ? viewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--viewport-height', Math.floor(height) + 'px');
+    document.documentElement.classList.toggle('short-viewport', height <= 480);
+  }
+  fitViewport();
+  window.addEventListener('resize', fitViewport);
+  window.addEventListener('pageshow', fitViewport);
+  viewport?.addEventListener('resize', fitViewport);
   const routes = { home: '#/', clue: '#/clue', share: '#/room', scan: '#/join', ready: '#/ready', board: '#/cards' };
   let deal = null;
   let visible = false;
@@ -242,13 +252,19 @@
   }
 
   function showHost() {
-    render('share', `<section class="screen">
-      ${backButton}
-      <div class="screen-head"><h1>${bilingual('房間 QR 碼', 'Room QR')}</h1></div>
-      <div class="panel stack">
-        <p>${bilingual('請讓對方隊伍掃描這個 QR 碼，再各自在手機上點選「開始」。', 'Let the other team scan this QR, then tap Start on each phone.')}</p>
-        ${deal.reset ? `<p>${bilingual('牌庫已重新洗牌。', 'The card library has been refreshed.')}</p>` : ''}
+    render('share', `<section class="screen setup-screen">
+      <div class="setup-heading">
+        ${backButton}
+        <div class="screen-head"><h1>${bilingual('房間 QR 碼', 'Room QR')}</h1></div>
+      </div>
+      <div class="setup-preview">
         <canvas class="qr" id="qr" role="img" aria-label="房間 QR 碼 / Room QR code"></canvas>
+      </div>
+      <div class="setup-side">
+        <div class="setup-note">
+          ${bilingual('請讓對方掃描 QR 碼，再各自點選「開始」。', 'Let the other team scan the QR, then tap Start on each phone.')}
+          ${deal.reset ? bilingual('牌庫已重新洗牌。', 'The deck has been reshuffled.') : ''}
+        </div>
         <div class="row split-controls">
           <button class="control white" id="download">${bilingual('儲存 QR 碼圖片', 'Save QR image')}</button>
           <button class="control primary" id="start">${bilingual('開始', 'Start')}</button>
@@ -286,22 +302,26 @@
   }
 
   function scanner(previous = null) {
-    render('scan', `<section class="screen">
-      ${backButton}
-      <div class="screen-head"><h1>${bilingual('掃描房間 QR 碼', 'Scan room QR')}</h1></div>
-      <div class="panel stack">
+    render('scan', `<section class="screen setup-screen">
+      <div class="setup-heading">
+        ${backButton}
+        <div class="screen-head"><h1>${bilingual('掃描房間 QR 碼', 'Scan room QR')}</h1></div>
+      </div>
+      <div class="setup-preview">
         <div class="camera-frame">
           <video class="camera-source" id="camera" muted playsinline autoplay aria-hidden="true"></video>
           <canvas class="camera-preview" id="camera-preview" width="640" height="640"
             role="img" aria-label="相機預覽 / Camera preview"></canvas>
         </div>
+      </div>
+      <div class="setup-side">
+        <div class="setup-note"><div id="scan-message" class="error" role="status"></div></div>
         <div class="row split-controls">
-          <button id="scan-camera" class="control primary">${bilingual('開啟相機', 'Open camera')}</button>
+          <button id="scan-camera" class="control primary">${stableLabel([['開啟相機', 'Open camera'], ['重試', 'Retry']])}</button>
           <label class="control secondary file-label">
             ${bilingual('從照片掃描', 'Scan from photo')} <input id="photo" class="file-input" type="file" accept="image/*">
           </label>
         </div>
-        <div id="scan-message" class="error" role="status"></div>
       </div>
     </section>`);
     const message = document.querySelector('#scan-message');
@@ -314,7 +334,7 @@
       chinese.textContent = zh;
       message.replaceChildren(chinese, english);
     }
-    function accept(wire) {
+    function accept(wire, fromPhoto = false) {
       try {
         if (deal?.role === 'joiner' && deal.wire === wire) {
           navigate(roomPage());
@@ -325,7 +345,9 @@
         navigate('ready');
         return true;
       } catch (error) {
-        announce(error.zh ?? '無法讀取房間 QR 碼。', error.zh ? error.message : 'Could not read the room QR.');
+        if (fromPhoto) {
+          announce(error.zh ?? '無法讀取房間 QR 碼。', error.zh ? error.message : 'Could not read the room QR.');
+        }
         return false;
       }
     }
@@ -333,6 +355,11 @@
     const preview = document.querySelector('#camera-preview');
     const context = preview.getContext('2d', { willReadFrequently: true });
     const cameraButton = document.querySelector('#scan-camera');
+    const cameraLabel = cameraButton.querySelector('.stable-label > .localized');
+    function showRetry() {
+      cameraLabel.firstElementChild.textContent = '重試';
+      cameraLabel.lastElementChild.textContent = 'Retry';
+    }
 
     function closePreview() {
       stopCamera();
@@ -342,17 +369,17 @@
       cameraButton.disabled = false;
     }
 
-    function scanError(generation) {
+    function retryCamera(generation) {
       if (generation !== scanGeneration) return;
       closePreview();
-      announce('相機無法讀取 QR 碼，請試試「從照片掃描」。', 'The camera could not read the QR. Try Scan from photo.');
+      showRetry();
     }
 
     async function startCamera() {
       if (cameraButton.disabled) return;
       message.replaceChildren();
       if (!navigator.mediaDevices?.getUserMedia) {
-        announce('無法開啟相機，請改用「從照片掃描」。', 'Camera access is unavailable here. Use Scan from photo.');
+        showRetry();
         return;
       }
       cameraButton.disabled = true;
@@ -370,18 +397,10 @@
         if (generation !== scanGeneration) return;
         cameraButton.classList.add('camera-open');
         camera.getVideoTracks()[0]?.addEventListener('ended', () => {
-          if (generation === scanGeneration) closePreview();
+          retryCamera(generation);
         }, { once: true });
-      } catch (error) {
-        if (generation !== scanGeneration) return;
-        closePreview();
-        if (error.name === 'NotAllowedError') {
-          announce('相機權限未開啟。請點選「開啟相機」重試，或在 Safari 網站設定中允許相機。',
-            'Camera permission is off. Tap Open camera to retry, or allow it in Safari’s website settings.');
-        } else {
-          announce('無法啟動相機，請重試或改用「從照片掃描」。',
-            'Could not start the camera. Try again or use Scan from photo.');
-        }
+      } catch {
+        retryCamera(generation);
         return;
       }
 
@@ -402,13 +421,13 @@
               const image = context.getImageData(0, 0, preview.width, preview.height);
               readQr(image)
                 .then(wire => { if (generation === scanGeneration && wire) accept(wire); })
-                .catch(() => scanError(generation))
+                .catch(() => retryCamera(generation))
                 .finally(() => { reading = false; });
             }
           }
           frame = requestAnimationFrame(scan);
         } catch {
-          scanError(generation);
+          retryCamera(generation);
         }
       }
       frame = requestAnimationFrame(scan);
@@ -438,7 +457,7 @@
         photoContext.drawImage(image, 0, 0, photo.width, photo.height);
         const wire = await readQr(photoContext.getImageData(0, 0, photo.width, photo.height));
         if (generation !== scanGeneration) return;
-        if (wire) accept(wire);
+        if (wire) accept(wire, true);
         else announce('找不到 QR 碼，請選擇完整且清晰的 QR 碼圖片。', 'No QR found. Try a clear image of the entire code.');
       } catch {
         if (generation === scanGeneration) announce('無法讀取照片，請換一張圖片。', 'Could not read that photo. Try another image.');
@@ -555,7 +574,7 @@
   landscape.addEventListener('change', () => { lastPlayTap = null; });
 
   function ready() {
-    render('ready', `<section class="screen">
+    render('ready', `<section class="screen ready-screen">
       ${backButton}
       <div class="screen-head"><h1>${bilingual('已加入房間', 'Room joined')}</h1></div>
       <div class="panel stack">
