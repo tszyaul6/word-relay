@@ -2103,7 +2103,14 @@ function createGameLibrary(cards, version, random = Math.random) {
       </div>
     </section>`);
     showClue();
+    const drawLabel = document.querySelector('#draw .localized');
+    drawLabel.setAttribute('aria-live', 'polite');
+    let confirmRedraw = false;
     listen('draw', () => {
+      confirmRedraw = !confirmRedraw;
+      drawLabel.firstElementChild.textContent = confirmRedraw ? '確認重抽？' : '再抽一次';
+      drawLabel.lastElementChild.textContent = confirmRedraw ? 'Confirm redraw?' : 'Draw again';
+      if (confirmRedraw) return;
       clueDigits = game.clue();
       showClue();
     });
