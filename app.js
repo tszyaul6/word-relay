@@ -3,6 +3,7 @@
   const brand = document.querySelector('#brand');
   const game = createGameLibrary(CARDS, LIBRARY_VERSION);
   const sessionKey = 'word-relay-' + LIBRARY_VERSION;
+  const clueKey = sessionKey + '-clue';
   const landscape = window.matchMedia('(orientation: landscape)');
   const routes = { home: '#/', clue: '#/clue', share: '#/room', scan: '#/join', ready: '#/ready', board: '#/cards' };
   let deal = null;
@@ -10,8 +11,9 @@
   let unlocked = false;
   let revealAt = 0;
   let clueDigits = null;
+  let clueVisible = true;
   let timer;
-  let lastBoardTap = null;
+  let lastPlayTap = null;
   let lastHeaderTap = null;
   let stream;
   let frame;
@@ -42,11 +44,11 @@
   function render(name, content) {
     stopCamera();
     clearTimeout(timer);
-    lastBoardTap = null;
+    lastPlayTap = null;
     lastHeaderTap = null;
     view = name;
     document.body.dataset.view = name;
-    document.body.classList.toggle('playing', name === 'board');
+    document.body.classList.toggle('playing', name === 'board' || name === 'clue');
     app.innerHTML = content;
     brand.disabled = !['home', 'clue'].includes(name);
     app.focus({ preventScroll: true });
@@ -113,8 +115,8 @@
     </button>`;
 
   function home() {
-    render('home', `<section class="home"><div>
-      <h1>密語接力</h1><p class="subtitle" lang="en">Word Relay</p>
+    render('home', `<section class="home"><div class="home-start">
+      <div class="home-heading"><h1>密語接力</h1><p class="subtitle" lang="en">Word Relay</p></div>
       <div class="actions">
       ${action('create', '建立房間', 'Create a room')}
       ${action('join', '加入房間', 'Join a room')}
@@ -138,6 +140,7 @@
     listen('join', () => navigate('scan'));
     listen('clue', () => {
       clueDigits = null;
+      clueVisible = true;
       navigate('clue');
     });
     const resetLabel = document.querySelector('#reset .localized');
@@ -165,23 +168,46 @@
 
   function listen(id, callback) { document.getElementById(id).addEventListener('click', callback); }
 
+  function showClue() {
+    clueDigits ??= game.clue();
+    const digits = document.querySelector('#digits');
+    if (clueVisible) {
+      digits.removeAttribute('aria-label');
+      digits.innerHTML = clueDigits.map(digit => `<strong data-slot="${digit}">${digit}</strong>`).join('');
+    } else {
+      digits.setAttribute('aria-label', '提示密碼已隱藏 / Clue code hidden');
+      const mask = '<strong aria-hidden="true">•</strong>';
+      digits.innerHTML = mask.repeat(3);
+    }
+    document.querySelector('#clue-visibility').innerHTML = clueVisible
+      ? bilingual('隱藏密碼', 'Hide code') : bilingual('顯示密碼', 'Reveal code');
+    try {
+      sessionStorage.setItem(clueKey, JSON.stringify({ digits: clueDigits, visible: clueVisible }));
+    } catch { /* Storage is optional for local files. */ }
+  }
+
+  function toggleClue() {
+    clueVisible = !clueVisible;
+    showClue();
+  }
+
   function clue() {
-    render('clue', `<section class="screen">
+    render('clue', `<section class="screen clue-screen">
       ${backButton}
       <div class="screen-head"><h1>${bilingual('提示密碼', 'Clue code')}</h1></div>
       <p>${bilingual('請依照畫面上的編號順序給提示。', 'Give clues for these slots in order.')}</p>
-      <div id="digits" class="digits" aria-live="polite"></div>
-      <button class="primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
+      <div id="digits" class="digits" role="status"></div>
+      <div class="row clue-controls">
+        <button class="primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
+        <button class="secondary" id="clue-visibility"></button>
+      </div>
     </section>`);
-    const showDigits = () => {
-      clueDigits ??= game.clue();
-      document.querySelector('#digits').innerHTML = clueDigits.map(digit => `<strong data-slot="${digit}">${digit}</strong>`).join('');
-    };
-    showDigits();
+    showClue();
     listen('draw', () => {
       clueDigits = game.clue();
-      showDigits();
+      showClue();
     });
+    listen('clue-visibility', toggleClue);
     listen('back', () => navigate('home'));
   }
 
@@ -474,17 +500,19 @@
   }, { passive: false });
 
   app.addEventListener('click', event => {
-    if (view !== 'board' || !landscape.matches || event.detail === 0) return;
+    if (!landscape.matches || event.detail === 0 || (view !== 'board' && view !== 'clue')) return;
     const tap = { time: performance.now(), x: event.clientX, y: event.clientY };
-    if (lastBoardTap && tap.time - lastBoardTap.time <= 400 &&
-        Math.hypot(tap.x - lastBoardTap.x, tap.y - lastBoardTap.y) <= 48) {
-      toggleCards();
+    if (lastPlayTap && tap.time - lastPlayTap.time <= 400 &&
+        Math.hypot(tap.x - lastPlayTap.x, tap.y - lastPlayTap.y) <= 48) {
+      lastPlayTap = null;
+      if (view === 'clue') toggleClue();
+      else toggleCards();
       return;
     }
-    lastBoardTap = tap;
+    lastPlayTap = tap;
   });
 
-  landscape.addEventListener('change', () => { lastBoardTap = null; });
+  landscape.addEventListener('change', () => { lastPlayTap = null; });
 
   function ready() {
     render('ready', `<section class="screen">
@@ -553,6 +581,15 @@
       revealAt = saved.revealAt ?? 0;
     }
   } catch { /* Local file storage may be unavailable. */ }
+  try {
+    const savedClue = JSON.parse(sessionStorage.getItem(clueKey));
+    const digits = savedClue?.digits;
+    if (Array.isArray(digits) && digits.length === 3 && new Set(digits).size === 3 &&
+        digits.every(digit => [1, 2, 3, 4].includes(digit))) {
+      clueDigits = digits;
+      clueVisible = savedClue.visible !== false;
+    }
+  } catch { /* Storage is optional for local files. */ }
   if (location.hash) showRoute();
   else navigate(roomPage(), { replace: true });
 })();
