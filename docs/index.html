@@ -26,7 +26,12 @@
   color: var(--ink);
   background: var(--paper);
 }
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 body { margin: 0 auto; max-width: 1500px; min-height: 100dvh; display: flex; flex-direction: column; }
 button, input { font: inherit; }
 button { cursor: pointer; color: inherit; }
@@ -203,8 +208,6 @@ body[data-view="countdown"] #app {
   .playing .room-controls,
   .playing .slot { display: none; }
   .playing #app {
-    -webkit-user-select: none;
-    user-select: none;
     display: grid;
     align-items: center;
     min-height: 100dvh;
