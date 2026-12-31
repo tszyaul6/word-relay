@@ -133,6 +133,7 @@ body[data-view="home"] main { grid-template-rows: minmax(0, 1fr) auto; gap: clam
 .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .primary { background: var(--yellow); }
 .secondary { background: var(--cream); }
+.danger { background: #ee8b83; }
 .control.white { background: #fff; }
 .setup-screen {
   display: grid;
@@ -217,7 +218,7 @@ body[data-view="board"] .screen-head { margin: 0; }
 .room-controls #visibility { width: 100%; }
 .split-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .split-controls .control { overflow-wrap: anywhere; }
-#scan-camera.camera-open { visibility: hidden; }
+.file-label:has(+ #scan-camera[hidden]) { grid-column: 1 / -1; }
 .menu { position: relative; flex: none; }
 .menu summary { cursor: pointer; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; list-style: none; }
 .menu[open] > summary.control { background: var(--yellow); }
@@ -310,15 +311,16 @@ body[data-view="countdown"] #app {
   .home .art { max-height: none; }
   .setup-screen, body[data-view="scan"] .setup-screen {
     max-width: 940px;
-    grid-template: "heading side" auto "preview side" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+    grid-template: "heading heading" auto "preview side" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
     column-gap: clamp(16px, 5vw, 70px);
     padding-bottom: 0;
   }
+  .setup-preview { align-items: start; }
   .setup-side {
     display: grid;
     grid-area: side;
     grid-template-areas: "note" "controls";
-    align-self: center;
+    align-self: start;
     min-width: 0;
     gap: clamp(6px, calc(var(--vh) * 1.6), 12px);
   }
@@ -394,6 +396,12 @@ body[data-view="countdown"] #app {
   .action { min-height: 44px; padding-block: 4px; }
   .action .localized { font-size: .97rem; }
   .screen h1 { font-size: clamp(1.4rem, calc(var(--vh) * 8), 2.4rem); }
+}
+@media (orientation: landscape) and (max-height: 360px) {
+  .setup-heading { display: flex; align-items: center; gap: 14px; }
+  .setup-heading .back { margin-bottom: 0; }
+  .setup-side .control { padding-block: 6px; }
+  .setup-side .split-controls { gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }

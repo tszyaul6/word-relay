@@ -238,8 +238,8 @@
       <p>${bilingual('請依照畫面上的編號順序給提示。', 'Give clues for these slots in order.')}</p>
       <div id="digits" class="digits" role="status"></div>
       <div class="row split-controls clue-controls">
-        <button class="control primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
         <button class="control white" id="clue-visibility"></button>
+        <button class="control primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
       </div>
     </section>`);
     showClue();
@@ -317,10 +317,10 @@
       <div class="setup-side">
         <div class="setup-note"><div id="scan-message" class="error" role="status"></div></div>
         <div class="row split-controls">
-          <button id="scan-camera" class="control primary">${stableLabel([['開啟相機', 'Open camera'], ['重試', 'Retry']])}</button>
           <label class="control secondary file-label">
             ${bilingual('從照片掃描', 'Scan from photo')} <input id="photo" class="file-input" type="file" accept="image/*">
           </label>
+          <button id="scan-camera" class="control primary">${stableLabel([['開啟相機', 'Open camera'], ['重試', 'Retry']])}</button>
         </div>
       </div>
     </section>`);
@@ -365,7 +365,7 @@
       stopCamera();
       video.srcObject = null;
       context.clearRect(0, 0, preview.width, preview.height);
-      cameraButton.classList.remove('camera-open');
+      cameraButton.hidden = false;
       cameraButton.disabled = false;
     }
 
@@ -395,7 +395,7 @@
         video.srcObject = stream;
         await video.play();
         if (generation !== scanGeneration) return;
-        cameraButton.classList.add('camera-open');
+        cameraButton.hidden = true;
         camera.getVideoTracks()[0]?.addEventListener('ended', () => {
           retryCamera(generation);
         }, { once: true });
@@ -475,7 +475,7 @@
           <summary class="control white" aria-label="房間選項 / Room options">⋯</summary>
           <div class="menu-panel">
             <button class="control primary" id="next">${bilingual('下一局', 'Next game')}</button>
-            <button class="control secondary" id="end">${bilingual('結束遊戲', 'End game')}</button>
+            <button class="control danger" id="end">${bilingual('結束遊戲', 'End game')}</button>
           </div>
         </details>
       </div>
