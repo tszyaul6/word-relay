@@ -129,7 +129,7 @@
           <div class="art-keys"><b>1</b><b>2</b><b>3</b><b>4</b></div>
         </div>
       </div></section>
-      <footer class="home-credit" lang="en">Made by @tszyaul6</footer>`);
+      <footer class="home-credit" lang="en">Made by <a href="https://github.com/tszyaul6" target="_blank" rel="noopener">@tszyaul6</a></footer>`);
     listen('create', () => {
       const series = [...crypto.getRandomValues(new Uint8Array(8))].map(n => n.toString(16).padStart(2, '0')).join('');
       setDeal(game.create(series));
