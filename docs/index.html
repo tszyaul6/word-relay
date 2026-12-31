@@ -51,6 +51,7 @@ button:disabled { cursor: wait; opacity: .7; }
 .brand-mark i:nth-child(4) { background: var(--mint); }
 main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); outline: none; }
 .home { display: grid; grid-template-columns: minmax(0, .97fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 8vw, 118px); }
+.home-credit { margin-top: 24px; text-align: center; color: #64695e; font-size: .8rem; }
 .home h1, .screen h1 { margin: 0; font-weight: 950; letter-spacing: -.045em; line-height: 1.05; }
 .home h1 { font-size: clamp(3.1rem, 7.1vw, 7.3rem); }
 .subtitle { margin: 13px 0 26px; font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-weight: 800; letter-spacing: .03em; }
@@ -2000,7 +2001,8 @@ function createGameLibrary(cards, version, random = Math.random) {
         <div class="art-board"><div class="art-top"><span></span><i></i></div>
           <div class="art-keys"><b>1</b><b>2</b><b>3</b><b>4</b></div>
         </div>
-      </div></section>`);
+      </div></section>
+      <footer class="home-credit" lang="en">Made by @tszyaul6</footer>`);
     listen('create', () => {
       const series = [...crypto.getRandomValues(new Uint8Array(8))].map(n => n.toString(16).padStart(2, '0')).join('');
       setDeal(game.create(series));
