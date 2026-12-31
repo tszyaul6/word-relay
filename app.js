@@ -33,10 +33,13 @@
     stopCamera();
     clearTimeout(timer);
     view = name;
+    document.body.classList.toggle('playing', name === 'board');
     app.innerHTML = content;
     brand.disabled = Boolean(deal);
     app.focus({ preventScroll: true });
   }
+
+  const backButton = '<button class="back" id="back" type="button" lang="en">Back</button>';
 
   const bilingual = (zh, en) => `<span class="localized"><span>${zh}</span><span lang="en">${en}</span></span>`;
 
@@ -74,7 +77,7 @@
 
   function clue() {
     render('clue', `<section class="screen">
-      <button class="back" id="back">${bilingual('← 首頁', '← Home')}</button>
+      ${backButton}
       <div class="screen-head"><h1>${bilingual('提示密碼', 'Clue code')}</h1></div>
       <p>${bilingual('請依照畫面上的編號順序給提示。', 'Give clues for these slots in order.')}</p>
       <div id="digits" class="digits" aria-live="polite"></div>
@@ -94,6 +97,7 @@
     unlocked = false;
     save();
     render('share', `<section class="screen">
+      ${backButton}
       <div class="screen-head"><h1>${bilingual('房間 QR 碼', 'Room QR')}</h1></div>
       <div class="panel stack">
         <p>${bilingual('請讓對方隊伍掃描這個 QR 碼，再各自在手機上點選「開始」。', 'Let the other team scan this QR, then tap Start on each phone.')}</p>
@@ -107,6 +111,7 @@
     </section>`);
     const canvas = document.querySelector('#qr');
     paintQr(canvas, next.wire);
+    listen('back', end);
     listen('start', startCountdown);
     listen('download', () => {
       const link = document.createElement('a');
@@ -137,7 +142,7 @@
 
   function scanner(previous = null) {
     render('scan', `<section class="screen">
-      <button class="back" id="back">${previous ? bilingual('← 返回隊伍卡片', '← Back to cards') : bilingual('← 首頁', '← Home')}</button>
+      ${backButton}
       <div class="screen-head"><h1>${bilingual('掃描房間 QR 碼', 'Scan room QR')}</h1></div>
       <div class="panel stack">
         <div class="camera-preview" id="camera-preview" hidden><video id="camera" muted playsinline></video></div>
@@ -276,7 +281,12 @@
           </div>
         </details>
       </div>
-      <div class="board" id="words"></div>
+      <div class="board-display">
+        <div class="board-case">
+          <div class="art-top" aria-hidden="true"><span></span><i></i></div>
+          <div class="board" id="words"></div>
+        </div>
+      </div>
       <div class="room-controls row">
         <button class="primary" id="visibility">${visible ? bilingual('隱藏卡片', 'Hide cards') : bilingual('顯示卡片', 'Reveal cards')}</button>
       </div>
@@ -295,6 +305,9 @@
         const english = document.createElement('span');
         english.lang = 'en';
         english.textContent = CARDS[index].en;
+        const tokens = english.textContent.split(/[\s-]+/);
+        const longestToken = Math.max(...tokens.map(token => token.length));
+        english.style.setProperty('--token-length', longestToken);
         const chinese = document.createElement('strong');
         chinese.lang = 'zh-Hant';
         chinese.textContent = CARDS[index]['zh-Hant'];
@@ -328,12 +341,14 @@
 
   function ready() {
     render('ready', `<section class="screen">
+      ${backButton}
       <div class="screen-head"><h1>${bilingual('已加入房間', 'Room joined')}</h1></div>
       <div class="panel stack">
         <p>${bilingual('點選「開始」後，請將手機轉向自己的隊伍。', 'Tap Start, then turn the phone toward your team.')}</p>
         <div class="row"><button class="primary" id="start">${bilingual('開始', 'Start')}</button></div>
       </div>
     </section>`);
+    listen('back', end);
     listen('start', startCountdown);
   }
 
