@@ -64,7 +64,11 @@
     app.focus({ preventScroll: true });
   }
 
-  const backButton = '<button class="control secondary back" id="back" type="button" lang="en"><span aria-hidden="true">←</span> Back</button>';
+  const backButton = `<button class="control white back" id="back" type="button" lang="en" aria-label="Back">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M11 6l-6 6 6 6"/>
+    </svg>
+  </button>`;
 
   const dealKey = room => room && `${room.series}:${room.round}:${room.role}`;
 
@@ -233,7 +237,6 @@
 
   function clue() {
     render('clue', `<section class="screen clue-screen">
-      ${backButton}
       <div class="screen-head"><h1>${bilingual('提示密碼', 'Clue code')}</h1></div>
       <p>${bilingual('請依照畫面上的編號順序給提示。', 'Give clues for these slots in order.')}</p>
       <div id="digits" class="digits" role="status"></div>
@@ -241,6 +244,7 @@
         <button class="control white" id="clue-visibility"></button>
         <button class="control primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
       </div>
+      ${backButton}
     </section>`);
     showClue();
     confirmButton('draw', ['確認重抽？', 'Confirm redraw?'], () => {
@@ -254,8 +258,8 @@
   function showHost() {
     render('share', `<section class="screen setup-screen">
       <div class="setup-heading">
-        ${backButton}
         <div class="screen-head"><h1>${bilingual('房間 QR 碼', 'Room QR')}</h1></div>
+        ${deal.reset ? `<div class="setup-reshuffled">${bilingual('牌庫已重新洗牌。', 'The deck has been reshuffled.')}</div>` : ''}
       </div>
       <div class="setup-preview">
         <canvas class="qr" id="qr" role="img" aria-label="房間 QR 碼 / Room QR code"></canvas>
@@ -263,13 +267,13 @@
       <div class="setup-side">
         <div class="setup-note">
           ${bilingual('請讓對方掃描 QR 碼，再各自點選「開始」。', 'Let the other team scan the QR, then tap Start on each phone.')}
-          ${deal.reset ? bilingual('牌庫已重新洗牌。', 'The deck has been reshuffled.') : ''}
         </div>
         <div class="row split-controls">
           <button class="control white" id="download">${bilingual('儲存 QR 碼圖片', 'Save QR image')}</button>
           <button class="control primary" id="start">${bilingual('開始', 'Start')}</button>
         </div>
       </div>
+      ${backButton}
     </section>`);
     const canvas = document.querySelector('#qr');
     paintQr(canvas, deal.wire);
@@ -304,7 +308,6 @@
   function scanner(previous = null) {
     render('scan', `<section class="screen setup-screen">
       <div class="setup-heading">
-        ${backButton}
         <div class="screen-head"><h1>${bilingual('掃描房間 QR 碼', 'Scan room QR')}</h1></div>
       </div>
       <div class="setup-preview">
@@ -323,6 +326,7 @@
           <button id="scan-camera" class="control primary">${stableLabel([['開啟相機', 'Open camera'], ['重試', 'Retry']])}</button>
         </div>
       </div>
+      ${backButton}
     </section>`);
     const message = document.querySelector('#scan-message');
     function announce(zh, en) {
@@ -575,12 +579,12 @@
 
   function ready() {
     render('ready', `<section class="screen ready-screen">
-      ${backButton}
       <div class="screen-head"><h1>${bilingual('已加入房間', 'Room joined')}</h1></div>
       <div class="panel stack">
         <p>${bilingual('點選「開始」後，請將手機轉向自己的隊伍。', 'Tap Start, then turn the phone toward your team.')}</p>
         <div class="row"><button class="control primary" id="start">${bilingual('開始', 'Start')}</button></div>
       </div>
+      ${backButton}
     </section>`);
     listen('back', () => navigate('home'));
     listen('start', startCountdown);
