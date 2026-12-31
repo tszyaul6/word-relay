@@ -27,6 +27,7 @@ button:disabled { cursor: wait; opacity: .7; }
 .localized > [lang="en"] { font-size: .8em; }
 .brand .localized { text-align: left; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: -.04em; border: 0; background: none; padding: 0; }
+.brand:disabled { opacity: 1; cursor: default; }
 .brand-mark { width: 27px; height: 27px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; padding: 3px; background: var(--green); border-radius: 5px; }
 .brand-mark i { background: var(--yellow); border-radius: 2px; }
 .brand-mark i:nth-child(2) { background: var(--coral); }
@@ -79,27 +80,28 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .primary { box-shadow: 0 3px 0 var(--ink); }
 .secondary { background: var(--cream); }
 .qr { display: block; width: min(100%, 260px); height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; }
-.camera-preview {
+.camera-frame {
   position: relative;
   width: min(100%, 56dvh, 360px);
-  aspect-ratio: 1;
   margin-inline: auto;
-  overflow: hidden;
+}
+.camera-source {
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.camera-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   border: 2px solid var(--green);
   border-radius: 12px;
   background: var(--green);
 }
-.camera-preview video {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  visibility: hidden;
-}
-.camera-preview.live video { visibility: visible; }
 .error > span { display: block; }
 .error > [lang="en"] { font-size: .8em; }
 .error:empty { display: none; }

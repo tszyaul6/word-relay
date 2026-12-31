@@ -10,7 +10,7 @@ If the phone opens HTML in a file preview that cannot run scripts, use a browser
 
 ## Play
 
-1. On one phone, choose **Create a room**. Scan its QR using **Join a room** on the second phone.
+1. On one phone, choose **Create a room**. Choose **Join a room** on the second phone to open the camera and scan the QR. Use **Open camera** to retry permission or **Scan from photo** to use a saved QR image.
 2. Tap **Start** on each phone. Turn each phone toward its team during the three-second countdown. The cards appear automatically.
 3. In landscape, double-tap the board to show or hide the words. Rotate to portrait for slot numbers and room controls. The last visibility choice survives a refresh. Use **Draw clue code** independently, for example on a third device. Both teams use their own board for the whole game. Give clues and track guesses and scores at the table.
 4. Open **⋯** for **Next Game** or **End Game**. End Game returns that phone to the home screen. The phone that joined the latest deal shows the QR for the new deal. The other phone scans it, or a replacement phone scans it through **Join a room**. Keep the phone with the complete history in play.

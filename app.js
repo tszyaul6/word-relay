@@ -231,7 +231,11 @@
       ${backButton}
       <div class="screen-head"><h1>${bilingual('掃描房間 QR 碼', 'Scan room QR')}</h1></div>
       <div class="panel stack">
-        <div class="camera-preview" id="camera-preview"><video id="camera" muted playsinline></video></div>
+        <div class="camera-frame">
+          <video class="camera-source" id="camera" muted playsinline autoplay aria-hidden="true"></video>
+          <canvas class="camera-preview" id="camera-preview" width="640" height="640"
+            role="img" aria-label="相機預覽 / Camera preview"></canvas>
+        </div>
         <div class="row">
           <button id="scan-camera" class="primary">${bilingual('開啟相機', 'Open camera')}</button>
           <label class="secondary file-label">
@@ -243,6 +247,7 @@
     </section>`);
     const message = document.querySelector('#scan-message');
     function announce(zh, en) {
+      if (message.firstElementChild?.textContent === zh && message.lastElementChild?.textContent === en) return;
       const english = document.createElement('span');
       english.lang = 'en';
       english.textContent = en;
@@ -267,28 +272,30 @@
     }
     const video = document.querySelector('#camera');
     const preview = document.querySelector('#camera-preview');
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d', { willReadFrequently: true });
+    const context = preview.getContext('2d', { willReadFrequently: true });
+    const cameraButton = document.querySelector('#scan-camera');
 
-    async function readImage(image, width, height, limit, square = false) {
-      const cropWidth = square ? Math.min(width, height) : width;
-      const cropHeight = square ? cropWidth : height;
-      const ratio = Math.min(1, limit / Math.max(cropWidth, cropHeight));
-      canvas.width = Math.max(1, Math.round(cropWidth * ratio));
-      canvas.height = Math.max(1, Math.round(cropHeight * ratio));
-      context.drawImage(image, (width - cropWidth) / 2, (height - cropHeight) / 2,
-        cropWidth, cropHeight, 0, 0, canvas.width, canvas.height);
-      return readQr(context.getImageData(0, 0, canvas.width, canvas.height));
+    function closePreview() {
+      stopCamera();
+      video.srcObject = null;
+      context.clearRect(0, 0, preview.width, preview.height);
+      cameraButton.disabled = false;
     }
 
-    listen('back', () => navigate(previous ? 'board' : 'home'));
-    listen('scan-camera', async event => {
+    function scanError(generation) {
+      if (generation !== scanGeneration) return;
+      closePreview();
+      announce('相機無法讀取 QR 碼，請試試「從照片掃描」。', 'The camera could not read the QR. Try Scan from photo.');
+    }
+
+    async function startCamera() {
+      if (cameraButton.disabled) return;
+      message.replaceChildren();
       if (!navigator.mediaDevices?.getUserMedia) {
         announce('無法開啟相機，請改用「從照片掃描」。', 'Camera access is unavailable here. Use Scan from photo.');
         return;
       }
-      const button = event.currentTarget;
-      button.disabled = true;
+      cameraButton.disabled = true;
       const generation = scanGeneration;
       try {
         const camera = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' } } });
@@ -297,55 +304,76 @@
           return;
         }
         stream = camera;
+        video.muted = true;
         video.srcObject = stream;
         await video.play();
         if (generation !== scanGeneration) return;
-        let last = 0;
-        async function scan(now) {
-          if (generation !== scanGeneration) return;
-          try {
-            if (video.readyState >= 2 && video.videoWidth && video.videoHeight && now - last >= 160) {
-              preview.classList.add('live');
-              last = now;
-              const wire = await readImage(video, video.videoWidth, video.videoHeight, 850, true);
-              if (generation !== scanGeneration) return;
-              if (wire && accept(wire)) return;
-            }
-            frame = requestAnimationFrame(scan);
-          } catch {
-            if (generation !== scanGeneration) return;
-            stopCamera();
-            preview.classList.remove('live');
-            button.disabled = false;
-            announce('相機無法讀取 QR 碼，請試試「從照片掃描」。', 'The camera could not read the QR. Try Scan from photo.');
-          }
-        }
-        frame = requestAnimationFrame(scan);
-      } catch {
+      } catch (error) {
         if (generation !== scanGeneration) return;
-        stopCamera();
-        preview.classList.remove('live');
-        button.disabled = false;
-        announce('無法開啟相機，請改用「從照片掃描」。', 'Camera access is unavailable. Use Scan from photo.');
+        closePreview();
+        if (error.name === 'NotAllowedError') {
+          announce('相機權限未開啟。請點選「開啟相機」重試，或在 Safari 網站設定中允許相機。',
+            'Camera permission is off. Tap Open camera to retry, or allow it in Safari’s website settings.');
+        } else {
+          announce('無法啟動相機，請重試或改用「從照片掃描」。',
+            'Could not start the camera. Try again or use Scan from photo.');
+        }
+        return;
       }
-    });
 
+      let lastRead = -Infinity;
+      let reading = false;
+      function scan(now) {
+        if (generation !== scanGeneration) return;
+        try {
+          const { videoWidth: width, videoHeight: height } = video;
+          if (video.readyState >= 2 && width && height) {
+            const size = Math.min(width, height);
+            context.drawImage(video, (width - size) / 2, (height - size) / 2, size, size,
+              0, 0, preview.width, preview.height);
+            if (!reading && now - lastRead >= 160) {
+              lastRead = now;
+              reading = true;
+              // Decode the exact canvas frame shown to the player.
+              const image = context.getImageData(0, 0, preview.width, preview.height);
+              readQr(image)
+                .then(wire => { if (generation === scanGeneration && wire) accept(wire); })
+                .catch(() => scanError(generation))
+                .finally(() => { reading = false; });
+            }
+          }
+          frame = requestAnimationFrame(scan);
+        } catch {
+          scanError(generation);
+        }
+      }
+      frame = requestAnimationFrame(scan);
+    }
+
+    listen('back', () => navigate(previous ? 'board' : 'home'));
+    listen('scan-camera', startCamera);
     document.querySelector('#photo').addEventListener('change', async event => {
       const input = event.currentTarget;
       const file = input.files[0];
       input.value = '';
       if (!file) return;
-      stopCamera();
-      preview.classList.remove('live');
-      document.querySelector('#scan-camera').disabled = false;
+      closePreview();
+      message.replaceChildren();
       const generation = scanGeneration;
       const url = URL.createObjectURL(file);
       try {
         const image = new Image();
         image.src = url;
         await image.decode();
-        const wire = await readImage(image, image.naturalWidth, image.naturalHeight, 1800);
-        if (generation !== scanGeneration || view !== 'scan') return;
+        if (generation !== scanGeneration) return;
+        const photo = document.createElement('canvas');
+        const ratio = Math.min(1, 1800 / Math.max(image.naturalWidth, image.naturalHeight));
+        photo.width = Math.max(1, Math.round(image.naturalWidth * ratio));
+        photo.height = Math.max(1, Math.round(image.naturalHeight * ratio));
+        const photoContext = photo.getContext('2d');
+        photoContext.drawImage(image, 0, 0, photo.width, photo.height);
+        const wire = await readQr(photoContext.getImageData(0, 0, photo.width, photo.height));
+        if (generation !== scanGeneration) return;
         if (wire) accept(wire);
         else announce('找不到 QR 碼，請選擇完整且清晰的 QR 碼圖片。', 'No QR found. Try a clear image of the entire code.');
       } catch {
@@ -354,6 +382,7 @@
         URL.revokeObjectURL(url);
       }
     });
+    startCamera();
   }
 
   function board() {
