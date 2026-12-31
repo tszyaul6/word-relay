@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 
 const source = file => readFile(new URL(file, import.meta.url), 'utf8');
 const filenames = [
@@ -45,11 +46,23 @@ const readQr = (() => {
     return results.length === 1 && results[0].isValid ? results[0].text : null;
   };
 })();`;
+// Use the latest source revision, since a Pages build is committed separately.
+const resultFromGit = spawnSync('git', [
+  'log', '-1', '--format=%H%n%cs', '--',
+  'app.js', 'build.mjs', 'cards.json', 'game.js', 'page.html', 'style.css',
+  'THIRD_PARTY.md', 'vendor', 'docs/icons', 'docs/manifest.webmanifest'
+], { cwd: new URL('.', import.meta.url), encoding: 'utf8' });
+const [revision, date] = resultFromGit.stdout?.trim().split('\n') ?? [];
+const release = {
+  revision: /^[0-9a-f]{40}$/.test(revision) ? revision : null,
+  year: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date.slice(0, 4) : String(new Date().getUTCFullYear())
+};
 const notices = await source('THIRD_PARTY.md') + '\n' + await source('vendor/Apache-2.0.txt');
 const script = [
   '/*\n' + notices + '\n*/',
   'const CARDS = ' + json.replaceAll('<', '\\u003c') + ';',
   'const LIBRARY_VERSION = ' + JSON.stringify(version) + ';',
+  'const RELEASE = ' + JSON.stringify(release) + ';',
   encoder, reader, await source('game.js')
 ].join('\n').replace(/<\/script/gi, '<\\/script');
 const [template, css, app] = await Promise.all([source('page.html'), source('style.css'), source('app.js')]);

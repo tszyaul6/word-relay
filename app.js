@@ -54,7 +54,7 @@
     app.focus({ preventScroll: true });
   }
 
-  const backButton = '<button class="back" id="back" type="button" lang="en"><span aria-hidden="true">←</span> Back</button>';
+  const backButton = '<button class="control secondary back" id="back" type="button" lang="en"><span aria-hidden="true">←</span> Back</button>';
 
   const dealKey = room => room && `${room.series}:${room.round}:${room.role}`;
 
@@ -108,13 +108,16 @@
   const bilingual = (zh, en) => `<span class="localized"><span>${zh}</span><span lang="en">${en}</span></span>`;
 
   const action = (name, zh, en) => `
-    <button class="action" id="${name}" type="button">
+    <button class="control action" id="${name}" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${icons[name]}</svg>
       ${bilingual(zh, en)}
       <span class="arrow" aria-hidden="true">→</span>
     </button>`;
 
   function home() {
+    const commit = RELEASE.revision
+      ? ` · <a href="https://github.com/tszyaul6/word-relay/commit/${RELEASE.revision}" target="_blank" rel="noopener">${RELEASE.revision.slice(0, 7)}</a>`
+      : '';
     render('home', `<section class="home"><div class="home-start">
       <div class="home-heading">
         <div><h1>密語接力</h1><p class="subtitle" lang="en">Word Relay</p></div>
@@ -133,7 +136,7 @@
           <div class="art-keys"><b>1</b><b>2</b><b>3</b><b>4</b></div>
         </div>
       </div></section>
-      <footer class="home-credit" lang="en">Made by <a href="https://github.com/tszyaul6" target="_blank" rel="noopener">@tszyaul6</a></footer>`);
+      <footer class="home-credit" lang="en">Made by <a href="https://github.com/tszyaul6" target="_blank" rel="noopener">@tszyaul6</a> · Updated ${RELEASE.year}${commit}</footer>`);
     app.querySelector('.home-heading').prepend(brand.querySelector('.brand-mark').cloneNode(true));
     listen('create', () => {
       const series = [...crypto.getRandomValues(new Uint8Array(8))].map(n => n.toString(16).padStart(2, '0')).join('');
@@ -217,8 +220,8 @@
       <p>${bilingual('請依照畫面上的編號順序給提示。', 'Give clues for these slots in order.')}</p>
       <div id="digits" class="digits" role="status"></div>
       <div class="row clue-controls">
-        <button class="primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
-        <button class="secondary" id="clue-visibility"></button>
+        <button class="control primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
+        <button class="control primary" id="clue-visibility"></button>
       </div>
     </section>`);
     showClue();
@@ -239,8 +242,8 @@
         ${deal.reset ? `<p>${bilingual('牌庫已重新洗牌。', 'The card library has been refreshed.')}</p>` : ''}
         <canvas class="qr" id="qr" role="img" aria-label="房間 QR 碼 / Room QR code"></canvas>
         <div class="row">
-          <button class="primary" id="start">${bilingual('開始', 'Start')}</button>
-          <button class="secondary" id="download">${bilingual('儲存 QR 碼圖片', 'Save QR image')}</button>
+          <button class="control primary" id="start">${bilingual('開始', 'Start')}</button>
+          <button class="control secondary" id="download">${bilingual('儲存 QR 碼圖片', 'Save QR image')}</button>
         </div>
       </div>
     </section>`);
@@ -285,8 +288,8 @@
             role="img" aria-label="相機預覽 / Camera preview"></canvas>
         </div>
         <div class="row">
-          <button id="scan-camera" class="primary">${bilingual('開啟相機', 'Open camera')}</button>
-          <label class="secondary file-label">
+          <button id="scan-camera" class="control primary">${bilingual('開啟相機', 'Open camera')}</button>
+          <label class="control secondary file-label">
             ${bilingual('從照片掃描', 'Scan from photo')} <input id="photo" class="file-input" type="file" accept="image/*">
           </label>
         </div>
@@ -437,16 +440,16 @@
     render('board', `<section class="screen wide">
       <div class="screen-head"><h1>${bilingual('隊伍卡片', 'Team cards')}</h1>
         <details class="menu">
-          <summary aria-label="房間選項 / Room options">⋯</summary>
+          <summary class="control primary" aria-label="房間選項 / Room options">⋯</summary>
           <div class="menu-panel">
-            <button id="next">${bilingual('下一局', 'Next game')}</button>
-            <button id="end">${bilingual('結束遊戲', 'End game')}</button>
+            <button class="control primary" id="next">${bilingual('下一局', 'Next game')}</button>
+            <button class="control secondary" id="end">${bilingual('結束遊戲', 'End game')}</button>
           </div>
         </details>
       </div>
       <div class="board" id="words"></div>
       <div class="room-controls row">
-        <button class="primary" id="visibility">${visible ? bilingual('隱藏卡片', 'Hide cards') : bilingual('顯示卡片', 'Reveal cards')}</button>
+        <button class="control primary" id="visibility">${visible ? bilingual('隱藏卡片', 'Hide cards') : bilingual('顯示卡片', 'Reveal cards')}</button>
       </div>
     </section>`);
     const board = document.querySelector('#words');
@@ -539,7 +542,7 @@
       <div class="screen-head"><h1>${bilingual('已加入房間', 'Room joined')}</h1></div>
       <div class="panel stack">
         <p>${bilingual('點選「開始」後，請將手機轉向自己的隊伍。', 'Tap Start, then turn the phone toward your team.')}</p>
-        <div class="row"><button class="primary" id="start">${bilingual('開始', 'Start')}</button></div>
+        <div class="row"><button class="control primary" id="start">${bilingual('開始', 'Start')}</button></div>
       </div>
     </section>`);
     listen('back', () => navigate('home'));
