@@ -143,6 +143,7 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .room-controls #visibility { width: 100%; }
 .split-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .split-controls .control { overflow-wrap: anywhere; }
+#scan-camera.camera-open { visibility: hidden; }
 .menu { position: relative; flex: none; }
 .menu summary { cursor: pointer; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; list-style: none; }
 .menu[open] > summary.control { background: var(--yellow); }

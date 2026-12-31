@@ -295,7 +295,7 @@
           <canvas class="camera-preview" id="camera-preview" width="640" height="640"
             role="img" aria-label="相機預覽 / Camera preview"></canvas>
         </div>
-        <div class="row">
+        <div class="row split-controls">
           <button id="scan-camera" class="control primary">${bilingual('開啟相機', 'Open camera')}</button>
           <label class="control secondary file-label">
             ${bilingual('從照片掃描', 'Scan from photo')} <input id="photo" class="file-input" type="file" accept="image/*">
@@ -338,6 +338,7 @@
       stopCamera();
       video.srcObject = null;
       context.clearRect(0, 0, preview.width, preview.height);
+      cameraButton.classList.remove('camera-open');
       cameraButton.disabled = false;
     }
 
@@ -367,6 +368,10 @@
         video.srcObject = stream;
         await video.play();
         if (generation !== scanGeneration) return;
+        cameraButton.classList.add('camera-open');
+        camera.getVideoTracks()[0]?.addEventListener('ended', () => {
+          if (generation === scanGeneration) closePreview();
+        }, { once: true });
       } catch (error) {
         if (generation !== scanGeneration) return;
         closePreview();
