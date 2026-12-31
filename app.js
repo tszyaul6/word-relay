@@ -107,6 +107,11 @@
 
   const bilingual = (zh, en) => `<span class="localized"><span>${zh}</span><span lang="en">${en}</span></span>`;
 
+  function stableLabel(labels, active = 0) {
+    const sizes = labels.map(label => `<span class="label-sizer" aria-hidden="true">${bilingual(...label)}</span>`).join('');
+    return `<span class="stable-label">${bilingual(...labels[active])}${sizes}</span>`;
+  }
+
   const action = (name, zh, en) => `
     <button class="control action" id="${name}" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${icons[name]}</svg>
@@ -155,9 +160,11 @@
   function listen(id, callback) { document.getElementById(id).addEventListener('click', callback); }
 
   function confirmButton(id, prompt, action, success) {
-    const label = document.querySelector(`#${id} .localized`);
+    const initialLabel = document.querySelector(`#${id} .localized`);
+    const original = [initialLabel.firstElementChild.textContent, initialLabel.lastElementChild.textContent];
+    initialLabel.outerHTML = stableLabel(success ? [original, prompt, success] : [original, prompt]);
+    const label = document.querySelector(`#${id} .stable-label > .localized`);
     label.setAttribute('aria-live', 'polite');
-    const original = [label.firstElementChild.textContent, label.lastElementChild.textContent];
     const setLabel = ([zh, en]) => {
       label.firstElementChild.textContent = zh;
       label.lastElementChild.textContent = en;
@@ -201,8 +208,9 @@
       const mask = '<strong aria-hidden="true">•</strong>';
       digits.innerHTML = mask.repeat(3);
     }
-    document.querySelector('#clue-visibility').innerHTML = clueVisible
-      ? bilingual('隱藏密碼', 'Hide code') : bilingual('顯示密碼', 'Reveal code');
+    document.querySelector('#clue-visibility').innerHTML = stableLabel(
+      [['隱藏密碼', 'Hide code'], ['顯示密碼', 'Reveal code']], clueVisible ? 0 : 1
+    );
     try {
       sessionStorage.setItem(clueKey, JSON.stringify({ digits: clueDigits, visible: clueVisible }));
     } catch { /* Storage is optional for local files. */ }
@@ -449,7 +457,7 @@
       </div>
       <div class="board" id="words"></div>
       <div class="room-controls row">
-        <button class="control primary" id="visibility">${visible ? bilingual('隱藏卡片', 'Hide cards') : bilingual('顯示卡片', 'Reveal cards')}</button>
+        <button class="control primary" id="visibility">${stableLabel([['隱藏卡片', 'Hide cards'], ['顯示卡片', 'Reveal cards']], visible ? 0 : 1)}</button>
       </div>
     </section>`);
     const board = document.querySelector('#words');

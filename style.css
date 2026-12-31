@@ -30,6 +30,9 @@ button:disabled { cursor: wait; opacity: .7; }
 .topbar { height: 76px; border-bottom: 1px solid var(--line); touch-action: manipulation; }
 .localized { display: grid; gap: .12em; line-height: 1.22; }
 .localized > [lang="en"] { font-size: .8em; }
+.stable-label { display: grid; }
+.stable-label > span { grid-area: 1 / 1; }
+.label-sizer { visibility: hidden; }
 .brand .localized { text-align: left; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: -.04em; border: 0; background: none; padding: 0; }
 .brand:disabled { opacity: 1; cursor: default; pointer-events: none; }
