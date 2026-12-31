@@ -229,7 +229,7 @@
       <div id="digits" class="digits" role="status"></div>
       <div class="row clue-controls">
         <button class="control primary" id="draw">${bilingual('再抽一次', 'Draw again')}</button>
-        <button class="control primary" id="clue-visibility"></button>
+        <button class="control white" id="clue-visibility"></button>
       </div>
     </section>`);
     showClue();
@@ -251,7 +251,7 @@
         <canvas class="qr" id="qr" role="img" aria-label="房間 QR 碼 / Room QR code"></canvas>
         <div class="row">
           <button class="control primary" id="start">${bilingual('開始', 'Start')}</button>
-          <button class="control secondary" id="download">${bilingual('儲存 QR 碼圖片', 'Save QR image')}</button>
+          <button class="control white" id="download">${bilingual('儲存 QR 碼圖片', 'Save QR image')}</button>
         </div>
       </div>
     </section>`);
@@ -448,7 +448,7 @@
     render('board', `<section class="screen wide">
       <div class="screen-head"><h1>${bilingual('隊伍卡片', 'Team cards')}</h1>
         <details class="menu">
-          <summary class="control primary" aria-label="房間選項 / Room options">⋯</summary>
+          <summary class="control white" aria-label="房間選項 / Room options">⋯</summary>
           <div class="menu-panel">
             <button class="control primary" id="next">${bilingual('下一局', 'Next game')}</button>
             <button class="control secondary" id="end">${bilingual('結束遊戲', 'End game')}</button>
@@ -457,7 +457,7 @@
       </div>
       <div class="board" id="words"></div>
       <div class="room-controls row">
-        <button class="control primary" id="visibility">${stableLabel([['隱藏卡片', 'Hide cards'], ['顯示卡片', 'Reveal cards']], visible ? 0 : 1)}</button>
+        <button class="control white" id="visibility">${stableLabel([['隱藏卡片', 'Hide cards'], ['顯示卡片', 'Reveal cards']], visible ? 0 : 1)}</button>
       </div>
     </section>`);
     const board = document.querySelector('#words');
@@ -528,6 +528,11 @@
     }
     lastHeaderTap = { time, x, y };
   }, { passive: false });
+
+  document.addEventListener('pointerdown', event => {
+    const openMenu = app.querySelector('.menu[open]');
+    if (openMenu && !openMenu.contains(event.target)) openMenu.open = false;
+  });
 
   app.addEventListener('click', event => {
     if (!landscape.matches || event.detail === 0 || (view !== 'board' && view !== 'clue')) return;
