@@ -250,8 +250,8 @@
         ${deal.reset ? `<p>${bilingual('牌庫已重新洗牌。', 'The card library has been refreshed.')}</p>` : ''}
         <canvas class="qr" id="qr" role="img" aria-label="房間 QR 碼 / Room QR code"></canvas>
         <div class="row split-controls">
-          <button class="control primary" id="start">${bilingual('開始', 'Start')}</button>
           <button class="control white" id="download">${bilingual('儲存 QR 碼圖片', 'Save QR image')}</button>
+          <button class="control primary" id="start">${bilingual('開始', 'Start')}</button>
         </div>
       </div>
     </section>`);
