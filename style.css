@@ -139,7 +139,7 @@ main { width: 100%; padding: clamp(28px, 6vw, 91px) clamp(20px, 7vw, 108px); out
 .word [lang="en"] { display: block; font-size: clamp(.95rem, 3.5vw, 1.7rem); font-weight: 730; line-height: 1.16; margin-top: .3em; }
 .mask { letter-spacing: .24em; }
 .room-controls { margin-top: 18px; justify-content: flex-end; }
-.clue-controls #clue-visibility { margin-inline-start: auto; }
+.clue-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .menu { position: relative; flex: none; }
 .menu summary { cursor: pointer; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; list-style: none; }
 .menu summary::-webkit-details-marker { display: none; }
