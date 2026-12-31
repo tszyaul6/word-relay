@@ -22,12 +22,12 @@ button { cursor: pointer; color: inherit; }
 button:focus-visible, label:focus-within, summary:focus-visible, a:focus-visible { outline: 3px solid #236792; outline-offset: 4px; }
 button:disabled { cursor: wait; opacity: .7; }
 .topbar { display: flex; align-items: center; justify-content: space-between; margin-inline: clamp(20px, 5vw, 76px); }
-.topbar { height: 76px; border-bottom: 1px solid var(--line); }
+.topbar { height: 76px; border-bottom: 1px solid var(--line); touch-action: manipulation; }
 .localized { display: grid; gap: .12em; line-height: 1.22; }
 .localized > [lang="en"] { font-size: .8em; }
 .brand .localized { text-align: left; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: -.04em; border: 0; background: none; padding: 0; }
-.brand:disabled { opacity: 1; cursor: default; }
+.brand:disabled { opacity: 1; cursor: default; pointer-events: none; }
 .brand-mark { width: 27px; height: 27px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; padding: 3px; background: var(--green); border-radius: 5px; }
 .brand-mark i { background: var(--yellow); border-radius: 2px; }
 .brand-mark i:nth-child(2) { background: var(--coral); }

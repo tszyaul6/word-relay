@@ -33,12 +33,12 @@ button { cursor: pointer; color: inherit; }
 button:focus-visible, label:focus-within, summary:focus-visible, a:focus-visible { outline: 3px solid #236792; outline-offset: 4px; }
 button:disabled { cursor: wait; opacity: .7; }
 .topbar { display: flex; align-items: center; justify-content: space-between; margin-inline: clamp(20px, 5vw, 76px); }
-.topbar { height: 76px; border-bottom: 1px solid var(--line); }
+.topbar { height: 76px; border-bottom: 1px solid var(--line); touch-action: manipulation; }
 .localized { display: grid; gap: .12em; line-height: 1.22; }
 .localized > [lang="en"] { font-size: .8em; }
 .brand .localized { text-align: left; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: -.04em; border: 0; background: none; padding: 0; }
-.brand:disabled { opacity: 1; cursor: default; }
+.brand:disabled { opacity: 1; cursor: default; pointer-events: none; }
 .brand-mark { width: 27px; height: 27px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; padding: 3px; background: var(--green); border-radius: 5px; }
 .brand-mark i { background: var(--yellow); border-radius: 2px; }
 .brand-mark i:nth-child(2) { background: var(--coral); }
@@ -1881,6 +1881,7 @@ function createGameLibrary(cards, version, random = Math.random) {
   let clueDigits = null;
   let timer;
   let lastBoardTap = null;
+  let lastHeaderTap = null;
   let stream;
   let frame;
   let view = '';
@@ -1911,6 +1912,7 @@ function createGameLibrary(cards, version, random = Math.random) {
     stopCamera();
     clearTimeout(timer);
     lastBoardTap = null;
+    lastHeaderTap = null;
     view = name;
     document.body.dataset.view = name;
     document.body.classList.toggle('playing', name === 'board');
@@ -2321,6 +2323,23 @@ function createGameLibrary(cards, version, random = Math.random) {
     save();
     board();
   }
+
+  // Safari can still smart-zoom on a double-tap over the inactive logo.
+  brand.closest('.topbar').addEventListener('touchend', event => {
+    if (!brand.disabled || event.touches.length || event.changedTouches.length !== 1) {
+      lastHeaderTap = null;
+      return;
+    }
+    const { clientX: x, clientY: y } = event.changedTouches[0];
+    const time = event.timeStamp;
+    if (lastHeaderTap && time - lastHeaderTap.time <= 400 &&
+        Math.hypot(x - lastHeaderTap.x, y - lastHeaderTap.y) <= 48) {
+      event.preventDefault();
+      lastHeaderTap = null;
+      return;
+    }
+    lastHeaderTap = { time, x, y };
+  }, { passive: false });
 
   app.addEventListener('click', event => {
     if (view !== 'board' || !landscape.matches || event.detail === 0) return;

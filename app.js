@@ -12,6 +12,7 @@
   let clueDigits = null;
   let timer;
   let lastBoardTap = null;
+  let lastHeaderTap = null;
   let stream;
   let frame;
   let view = '';
@@ -42,6 +43,7 @@
     stopCamera();
     clearTimeout(timer);
     lastBoardTap = null;
+    lastHeaderTap = null;
     view = name;
     document.body.dataset.view = name;
     document.body.classList.toggle('playing', name === 'board');
@@ -452,6 +454,23 @@
     save();
     board();
   }
+
+  // Safari can still smart-zoom on a double-tap over the inactive logo.
+  brand.closest('.topbar').addEventListener('touchend', event => {
+    if (!brand.disabled || event.touches.length || event.changedTouches.length !== 1) {
+      lastHeaderTap = null;
+      return;
+    }
+    const { clientX: x, clientY: y } = event.changedTouches[0];
+    const time = event.timeStamp;
+    if (lastHeaderTap && time - lastHeaderTap.time <= 400 &&
+        Math.hypot(x - lastHeaderTap.x, y - lastHeaderTap.y) <= 48) {
+      event.preventDefault();
+      lastHeaderTap = null;
+      return;
+    }
+    lastHeaderTap = { time, x, y };
+  }, { passive: false });
 
   app.addEventListener('click', event => {
     if (view !== 'board' || !landscape.matches || event.detail === 0) return;
