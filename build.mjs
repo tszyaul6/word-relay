@@ -48,21 +48,18 @@ const readQr = (() => {
 })();`;
 // Use the latest source revision, since a Pages build is committed separately.
 const resultFromGit = spawnSync('git', [
-  'log', '-1', '--format=%H%n%cs', '--',
+  'log', '-1', '--format=%H', '--',
   'app.js', 'build.mjs', 'cards.json', 'game.js', 'page.html', 'style.css',
   'THIRD_PARTY.md', 'vendor', 'docs/icons', 'docs/manifest.webmanifest'
 ], { cwd: new URL('.', import.meta.url), encoding: 'utf8' });
-const [revision, date] = resultFromGit.stdout?.trim().split('\n') ?? [];
-const release = {
-  revision: /^[0-9a-f]{40}$/.test(revision) ? revision : null,
-  year: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date.slice(0, 4) : String(new Date().getUTCFullYear())
-};
+const revision = resultFromGit.stdout?.trim();
+const sourceRevision = /^[0-9a-f]{40}$/.test(revision) ? revision : null;
 const notices = await source('THIRD_PARTY.md') + '\n' + await source('vendor/Apache-2.0.txt');
 const script = [
   '/*\n' + notices + '\n*/',
   'const CARDS = ' + json.replaceAll('<', '\\u003c') + ';',
   'const LIBRARY_VERSION = ' + JSON.stringify(version) + ';',
-  'const RELEASE = ' + JSON.stringify(release) + ';',
+  'const SOURCE_REVISION = ' + JSON.stringify(sourceRevision) + ';',
   encoder, reader, await source('game.js')
 ].join('\n').replace(/<\/script/gi, '<\\/script');
 const [template, css, app] = await Promise.all([source('page.html'), source('style.css'), source('app.js')]);

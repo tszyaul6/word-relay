@@ -120,8 +120,8 @@
     </button>`;
 
   function home() {
-    const commit = RELEASE.revision
-      ? ` · <a href="https://github.com/tszyaul6/word-relay/commit/${RELEASE.revision}" target="_blank" rel="noopener">${RELEASE.revision.slice(0, 7)}</a>`
+    const commit = SOURCE_REVISION
+      ? ` · <a href="https://github.com/tszyaul6/word-relay/commit/${SOURCE_REVISION}" target="_blank" rel="noopener">${SOURCE_REVISION.slice(0, 7)}</a>`
       : '';
     render('home', `<section class="home"><div class="home-start">
       <div class="home-heading">
@@ -141,7 +141,7 @@
           <div class="art-keys"><b>1</b><b>2</b><b>3</b><b>4</b></div>
         </div>
       </div></section>
-      <footer class="home-credit" lang="en">Made by <a href="https://github.com/tszyaul6" target="_blank" rel="noopener">@tszyaul6</a> · Updated ${RELEASE.year}${commit}</footer>`);
+      <footer class="home-credit" lang="en">Made by <a href="https://github.com/tszyaul6" target="_blank" rel="noopener">@tszyaul6</a>${commit}</footer>`);
     app.querySelector('.home-heading').prepend(brand.querySelector('.brand-mark').cloneNode(true));
     listen('create', () => {
       const series = [...crypto.getRandomValues(new Uint8Array(8))].map(n => n.toString(16).padStart(2, '0')).join('');
