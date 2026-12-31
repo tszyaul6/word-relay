@@ -341,7 +341,7 @@
   },
   {
     "id": "1W",
-    "en": "Blind",
+    "en": "Blind person",
     "zh-Hant": "盲人"
   },
   {
@@ -352,7 +352,7 @@
   {
     "id": "1Y",
     "en": "Block",
-    "zh-Hant": "塊"
+    "zh-Hant": "方塊"
   },
   {
     "id": "1Z",
@@ -567,7 +567,7 @@
   {
     "id": "35",
     "en": "Cane",
-    "zh-Hant": "甘蔗"
+    "zh-Hant": "手杖"
   },
   {
     "id": "36",
@@ -852,7 +852,7 @@
   {
     "id": "4Q",
     "en": "Cow",
-    "zh-Hant": "乳牛"
+    "zh-Hant": "母牛"
   },
   {
     "id": "4R",
@@ -1057,7 +1057,7 @@
   {
     "id": "5W",
     "en": "Drop",
-    "zh-Hant": "扔"
+    "zh-Hant": "掉落"
   },
   {
     "id": "5X",
@@ -1312,7 +1312,7 @@
   {
     "id": "7B",
     "en": "Gangster",
-    "zh-Hant": "歹徒"
+    "zh-Hant": "幫派分子"
   },
   {
     "id": "7C",
@@ -1537,7 +1537,7 @@
   {
     "id": "8K",
     "en": "Hood",
-    "zh-Hant": "連帽"
+    "zh-Hant": "兜帽"
   },
   {
     "id": "8L",
@@ -1737,7 +1737,7 @@
   {
     "id": "9O",
     "en": "Lap",
-    "zh-Hant": "圈"
+    "zh-Hant": "一圈"
   },
   {
     "id": "9P",
@@ -1746,7 +1746,7 @@
   },
   {
     "id": "9Q",
-    "en": "Laundry",
+    "en": "Laundry room",
     "zh-Hant": "洗衣房"
   },
   {
@@ -1782,7 +1782,7 @@
   {
     "id": "9X",
     "en": "Leprechaun",
-    "zh-Hant": "妖精"
+    "zh-Hant": "愛爾蘭小妖精"
   },
   {
     "id": "9Y",
@@ -1932,7 +1932,7 @@
   {
     "id": "AR",
     "en": "Mass",
-    "zh-Hant": "大量"
+    "zh-Hant": "質量"
   },
   {
     "id": "AS",
@@ -1977,7 +1977,7 @@
   {
     "id": "B0",
     "en": "Microwave",
-    "zh-Hant": "微波"
+    "zh-Hant": "微波爐"
   },
   {
     "id": "B1",
@@ -3222,7 +3222,7 @@
   {
     "id": "HX",
     "en": "Step",
-    "zh-Hant": "階梯"
+    "zh-Hant": "臺階"
   },
   {
     "id": "HY",
@@ -3551,7 +3551,7 @@
   },
   {
     "id": "JS",
-    "en": "Valentine",
+    "en": "Valentine’s Day",
     "zh-Hant": "情人節"
   },
   {
@@ -3761,8 +3761,8 @@
   },
   {
     "id": "KY",
-    "en": "Settle accounts",
-    "zh-Hant": "算帳"
+    "en": "Settle the bill",
+    "zh-Hant": "結帳"
   },
   {
     "id": "KZ",
@@ -3771,7 +3771,3797 @@
   },
   {
     "id": "L0",
-    "en": "Smuggled goods",
+    "en": "Parallel imports",
     "zh-Hant": "水貨"
+  },
+  {
+    "id": "L1",
+    "en": "Science",
+    "zh-Hant": "科學"
+  },
+  {
+    "id": "L2",
+    "en": "Apricot",
+    "zh-Hant": "杏桃"
+  },
+  {
+    "id": "L3",
+    "en": "Avocado",
+    "zh-Hant": "酪梨"
+  },
+  {
+    "id": "L4",
+    "en": "Coconut",
+    "zh-Hant": "椰子"
+  },
+  {
+    "id": "L5",
+    "en": "Dragon Fruit",
+    "zh-Hant": "火龍果"
+  },
+  {
+    "id": "L6",
+    "en": "Fig",
+    "zh-Hant": "無花果"
+  },
+  {
+    "id": "L7",
+    "en": "Grape",
+    "zh-Hant": "葡萄"
+  },
+  {
+    "id": "L8",
+    "en": "Guava",
+    "zh-Hant": "芭樂"
+  },
+  {
+    "id": "L9",
+    "en": "Lychee",
+    "zh-Hant": "荔枝"
+  },
+  {
+    "id": "LA",
+    "en": "Mango",
+    "zh-Hant": "芒果"
+  },
+  {
+    "id": "LB",
+    "en": "Mulberry",
+    "zh-Hant": "桑葚"
+  },
+  {
+    "id": "LC",
+    "en": "Pineapple",
+    "zh-Hant": "鳳梨"
+  },
+  {
+    "id": "LD",
+    "en": "Plum",
+    "zh-Hant": "李子"
+  },
+  {
+    "id": "LE",
+    "en": "Watermelon",
+    "zh-Hant": "西瓜"
+  },
+  {
+    "id": "LF",
+    "en": "Asparagus",
+    "zh-Hant": "蘆筍"
+  },
+  {
+    "id": "LG",
+    "en": "Bamboo Shoot",
+    "zh-Hant": "竹筍"
+  },
+  {
+    "id": "LH",
+    "en": "Broccoli",
+    "zh-Hant": "花椰菜"
+  },
+  {
+    "id": "LI",
+    "en": "Cabbage",
+    "zh-Hant": "高麗菜"
+  },
+  {
+    "id": "LJ",
+    "en": "Corn",
+    "zh-Hant": "玉米"
+  },
+  {
+    "id": "LK",
+    "en": "Cucumber",
+    "zh-Hant": "小黃瓜"
+  },
+  {
+    "id": "LL",
+    "en": "Eggplant",
+    "zh-Hant": "茄子"
+  },
+  {
+    "id": "LM",
+    "en": "Garlic",
+    "zh-Hant": "大蒜"
+  },
+  {
+    "id": "LN",
+    "en": "Ginger",
+    "zh-Hant": "薑"
+  },
+  {
+    "id": "LO",
+    "en": "Mushroom",
+    "zh-Hant": "蘑菇"
+  },
+  {
+    "id": "LP",
+    "en": "Okra",
+    "zh-Hant": "秋葵"
+  },
+  {
+    "id": "LQ",
+    "en": "Radish",
+    "zh-Hant": "蘿蔔"
+  },
+  {
+    "id": "LR",
+    "en": "Spinach",
+    "zh-Hant": "菠菜"
+  },
+  {
+    "id": "LS",
+    "en": "Sweet Potato",
+    "zh-Hant": "地瓜"
+  },
+  {
+    "id": "LT",
+    "en": "Taro",
+    "zh-Hant": "芋頭"
+  },
+  {
+    "id": "LU",
+    "en": "Tomato",
+    "zh-Hant": "番茄"
+  },
+  {
+    "id": "LV",
+    "en": "Water Chestnut",
+    "zh-Hant": "荸薺"
+  },
+  {
+    "id": "LW",
+    "en": "Bubble Tea",
+    "zh-Hant": "珍珠奶茶"
+  },
+  {
+    "id": "LX",
+    "en": "Caramel",
+    "zh-Hant": "焦糖"
+  },
+  {
+    "id": "LY",
+    "en": "Doughnut",
+    "zh-Hant": "甜甜圈"
+  },
+  {
+    "id": "LZ",
+    "en": "Dumpling",
+    "zh-Hant": "水餃"
+  },
+  {
+    "id": "M0",
+    "en": "Flour",
+    "zh-Hant": "麵粉"
+  },
+  {
+    "id": "M1",
+    "en": "Marshmallow",
+    "zh-Hant": "棉花糖"
+  },
+  {
+    "id": "M2",
+    "en": "Noodles",
+    "zh-Hant": "麵條"
+  },
+  {
+    "id": "M3",
+    "en": "Omelet",
+    "zh-Hant": "歐姆蛋"
+  },
+  {
+    "id": "M4",
+    "en": "Tofu",
+    "zh-Hant": "豆腐"
+  },
+  {
+    "id": "M5",
+    "en": "Beaver",
+    "zh-Hant": "河狸"
+  },
+  {
+    "id": "M6",
+    "en": "Beetle",
+    "zh-Hant": "甲蟲"
+  },
+  {
+    "id": "M7",
+    "en": "Camel",
+    "zh-Hant": "駱駝"
+  },
+  {
+    "id": "M8",
+    "en": "Capybara",
+    "zh-Hant": "水豚"
+  },
+  {
+    "id": "M9",
+    "en": "Chameleon",
+    "zh-Hant": "變色龍"
+  },
+  {
+    "id": "MA",
+    "en": "Cicada",
+    "zh-Hant": "蟬"
+  },
+  {
+    "id": "MB",
+    "en": "Crocodile",
+    "zh-Hant": "鱷魚"
+  },
+  {
+    "id": "MC",
+    "en": "Deer",
+    "zh-Hant": "鹿"
+  },
+  {
+    "id": "MD",
+    "en": "Dolphin",
+    "zh-Hant": "海豚"
+  },
+  {
+    "id": "ME",
+    "en": "Flamingo",
+    "zh-Hant": "紅鶴"
+  },
+  {
+    "id": "MF",
+    "en": "Fox",
+    "zh-Hant": "狐狸"
+  },
+  {
+    "id": "MG",
+    "en": "Giraffe",
+    "zh-Hant": "長頸鹿"
+  },
+  {
+    "id": "MH",
+    "en": "Goldfish",
+    "zh-Hant": "金魚"
+  },
+  {
+    "id": "MI",
+    "en": "Hedgehog",
+    "zh-Hant": "刺蝟"
+  },
+  {
+    "id": "MJ",
+    "en": "Hippopotamus",
+    "zh-Hant": "河馬"
+  },
+  {
+    "id": "MK",
+    "en": "Koala",
+    "zh-Hant": "無尾熊"
+  },
+  {
+    "id": "ML",
+    "en": "Leopard",
+    "zh-Hant": "豹"
+  },
+  {
+    "id": "MM",
+    "en": "Lobster",
+    "zh-Hant": "龍蝦"
+  },
+  {
+    "id": "MN",
+    "en": "Ostrich",
+    "zh-Hant": "鴕鳥"
+  },
+  {
+    "id": "MO",
+    "en": "Otter",
+    "zh-Hant": "水獺"
+  },
+  {
+    "id": "MP",
+    "en": "Owl",
+    "zh-Hant": "貓頭鷹"
+  },
+  {
+    "id": "MQ",
+    "en": "Panda",
+    "zh-Hant": "貓熊"
+  },
+  {
+    "id": "MR",
+    "en": "Peacock",
+    "zh-Hant": "孔雀"
+  },
+  {
+    "id": "MS",
+    "en": "Porcupine",
+    "zh-Hant": "豪豬"
+  },
+  {
+    "id": "MT",
+    "en": "Raccoon",
+    "zh-Hant": "浣熊"
+  },
+  {
+    "id": "MU",
+    "en": "Rhinoceros",
+    "zh-Hant": "犀牛"
+  },
+  {
+    "id": "MV",
+    "en": "Seahorse",
+    "zh-Hant": "海馬"
+  },
+  {
+    "id": "MW",
+    "en": "Snail",
+    "zh-Hant": "蝸牛"
+  },
+  {
+    "id": "MX",
+    "en": "Squid",
+    "zh-Hant": "魷魚"
+  },
+  {
+    "id": "MY",
+    "en": "Starfish",
+    "zh-Hant": "海星"
+  },
+  {
+    "id": "MZ",
+    "en": "Swan",
+    "zh-Hant": "天鵝"
+  },
+  {
+    "id": "N0",
+    "en": "Tortoise",
+    "zh-Hant": "陸龜"
+  },
+  {
+    "id": "N1",
+    "en": "Wolf",
+    "zh-Hant": "狼"
+  },
+  {
+    "id": "N2",
+    "en": "Woodpecker",
+    "zh-Hant": "啄木鳥"
+  },
+  {
+    "id": "N3",
+    "en": "Yak",
+    "zh-Hant": "犛牛"
+  },
+  {
+    "id": "N4",
+    "en": "Zebra",
+    "zh-Hant": "斑馬"
+  },
+  {
+    "id": "N5",
+    "en": "Firefly",
+    "zh-Hant": "螢火蟲"
+  },
+  {
+    "id": "N6",
+    "en": "Bamboo",
+    "zh-Hant": "竹子"
+  },
+  {
+    "id": "N7",
+    "en": "Cactus",
+    "zh-Hant": "仙人掌"
+  },
+  {
+    "id": "N8",
+    "en": "Canyon",
+    "zh-Hant": "峽谷"
+  },
+  {
+    "id": "N9",
+    "en": "Coral",
+    "zh-Hant": "珊瑚"
+  },
+  {
+    "id": "NA",
+    "en": "Desert",
+    "zh-Hant": "沙漠"
+  },
+  {
+    "id": "NB",
+    "en": "Dew",
+    "zh-Hant": "露水"
+  },
+  {
+    "id": "NC",
+    "en": "Eclipse",
+    "zh-Hant": "日蝕"
+  },
+  {
+    "id": "ND",
+    "en": "Fern",
+    "zh-Hant": "蕨類"
+  },
+  {
+    "id": "NE",
+    "en": "Fossil",
+    "zh-Hant": "化石"
+  },
+  {
+    "id": "NF",
+    "en": "Hail",
+    "zh-Hant": "冰雹"
+  },
+  {
+    "id": "NG",
+    "en": "Hot Spring",
+    "zh-Hant": "溫泉"
+  },
+  {
+    "id": "NH",
+    "en": "Island",
+    "zh-Hant": "島嶼"
+  },
+  {
+    "id": "NI",
+    "en": "Lagoon",
+    "zh-Hant": "潟湖"
+  },
+  {
+    "id": "NJ",
+    "en": "Lighthouse",
+    "zh-Hant": "燈塔"
+  },
+  {
+    "id": "NK",
+    "en": "Lotus",
+    "zh-Hant": "蓮花"
+  },
+  {
+    "id": "NL",
+    "en": "Meteor",
+    "zh-Hant": "流星"
+  },
+  {
+    "id": "NM",
+    "en": "Moss",
+    "zh-Hant": "苔蘚"
+  },
+  {
+    "id": "NN",
+    "en": "Mountain",
+    "zh-Hant": "山"
+  },
+  {
+    "id": "NO",
+    "en": "Orchid",
+    "zh-Hant": "蘭花"
+  },
+  {
+    "id": "NP",
+    "en": "Planet",
+    "zh-Hant": "行星"
+  },
+  {
+    "id": "NQ",
+    "en": "Reef",
+    "zh-Hant": "礁石"
+  },
+  {
+    "id": "NR",
+    "en": "Sand Dune",
+    "zh-Hant": "沙丘"
+  },
+  {
+    "id": "NS",
+    "en": "Seed",
+    "zh-Hant": "種子"
+  },
+  {
+    "id": "NT",
+    "en": "Snowflake",
+    "zh-Hant": "雪花"
+  },
+  {
+    "id": "NU",
+    "en": "Stalactite",
+    "zh-Hant": "鐘乳石"
+  },
+  {
+    "id": "NV",
+    "en": "Sunflower",
+    "zh-Hant": "向日葵"
+  },
+  {
+    "id": "NW",
+    "en": "Sunset",
+    "zh-Hant": "日落"
+  },
+  {
+    "id": "NX",
+    "en": "Tide",
+    "zh-Hant": "潮汐"
+  },
+  {
+    "id": "NY",
+    "en": "Typhoon",
+    "zh-Hant": "颱風"
+  },
+  {
+    "id": "NZ",
+    "en": "Valley",
+    "zh-Hant": "山谷"
+  },
+  {
+    "id": "O0",
+    "en": "Waterfall",
+    "zh-Hant": "瀑布"
+  },
+  {
+    "id": "O1",
+    "en": "Wildfire",
+    "zh-Hant": "野火"
+  },
+  {
+    "id": "O2",
+    "en": "Willow",
+    "zh-Hant": "柳樹"
+  },
+  {
+    "id": "O3",
+    "en": "Wisteria",
+    "zh-Hant": "紫藤"
+  },
+  {
+    "id": "O4",
+    "en": "Jungle",
+    "zh-Hant": "叢林"
+  },
+  {
+    "id": "O5",
+    "en": "Meadow",
+    "zh-Hant": "草地"
+  },
+  {
+    "id": "O6",
+    "en": "Mangrove",
+    "zh-Hant": "紅樹林"
+  },
+  {
+    "id": "O7",
+    "en": "Airport",
+    "zh-Hant": "機場"
+  },
+  {
+    "id": "O8",
+    "en": "Aquarium",
+    "zh-Hant": "水族館"
+  },
+  {
+    "id": "O9",
+    "en": "Arcade",
+    "zh-Hant": "電子遊樂場"
+  },
+  {
+    "id": "OA",
+    "en": "Bakery",
+    "zh-Hant": "麵包店"
+  },
+  {
+    "id": "OB",
+    "en": "Balcony",
+    "zh-Hant": "陽台"
+  },
+  {
+    "id": "OC",
+    "en": "Basement",
+    "zh-Hant": "地下室"
+  },
+  {
+    "id": "OD",
+    "en": "Bus Stop",
+    "zh-Hant": "公車站"
+  },
+  {
+    "id": "OE",
+    "en": "Campground",
+    "zh-Hant": "露營地"
+  },
+  {
+    "id": "OF",
+    "en": "Carnival",
+    "zh-Hant": "嘉年華"
+  },
+  {
+    "id": "OG",
+    "en": "Cinema",
+    "zh-Hant": "電影院"
+  },
+  {
+    "id": "OH",
+    "en": "Classroom",
+    "zh-Hant": "教室"
+  },
+  {
+    "id": "OI",
+    "en": "Factory",
+    "zh-Hant": "工廠"
+  },
+  {
+    "id": "OJ",
+    "en": "Fire Station",
+    "zh-Hant": "消防分隊"
+  },
+  {
+    "id": "OK",
+    "en": "Fountain",
+    "zh-Hant": "噴泉"
+  },
+  {
+    "id": "OL",
+    "en": "Garage",
+    "zh-Hant": "車庫"
+  },
+  {
+    "id": "OM",
+    "en": "Library",
+    "zh-Hant": "圖書館"
+  },
+  {
+    "id": "ON",
+    "en": "Market",
+    "zh-Hant": "市場"
+  },
+  {
+    "id": "OO",
+    "en": "Museum",
+    "zh-Hant": "博物館"
+  },
+  {
+    "id": "OP",
+    "en": "Night Market",
+    "zh-Hant": "夜市"
+  },
+  {
+    "id": "OQ",
+    "en": "Observatory",
+    "zh-Hant": "天文台"
+  },
+  {
+    "id": "OR",
+    "en": "Office",
+    "zh-Hant": "辦公室"
+  },
+  {
+    "id": "OS",
+    "en": "Opera House",
+    "zh-Hant": "歌劇院"
+  },
+  {
+    "id": "OT",
+    "en": "Orchard",
+    "zh-Hant": "果園"
+  },
+  {
+    "id": "OU",
+    "en": "Palace",
+    "zh-Hant": "宮殿"
+  },
+  {
+    "id": "OV",
+    "en": "Playground",
+    "zh-Hant": "遊樂場"
+  },
+  {
+    "id": "OW",
+    "en": "Post Office",
+    "zh-Hant": "郵局"
+  },
+  {
+    "id": "OX",
+    "en": "Quarry",
+    "zh-Hant": "採石場"
+  },
+  {
+    "id": "OY",
+    "en": "Restaurant",
+    "zh-Hant": "餐廳"
+  },
+  {
+    "id": "OZ",
+    "en": "Rooftop",
+    "zh-Hant": "屋頂"
+  },
+  {
+    "id": "P0",
+    "en": "Subway",
+    "zh-Hant": "捷運"
+  },
+  {
+    "id": "P1",
+    "en": "Tent",
+    "zh-Hant": "帳篷"
+  },
+  {
+    "id": "P2",
+    "en": "Train Station",
+    "zh-Hant": "火車站"
+  },
+  {
+    "id": "P3",
+    "en": "Warehouse",
+    "zh-Hant": "倉庫"
+  },
+  {
+    "id": "P4",
+    "en": "Zoo",
+    "zh-Hant": "動物園"
+  },
+  {
+    "id": "P5",
+    "en": "Alley",
+    "zh-Hant": "巷子"
+  },
+  {
+    "id": "P6",
+    "en": "Bookstore",
+    "zh-Hant": "書店"
+  },
+  {
+    "id": "P7",
+    "en": "Barbershop",
+    "zh-Hant": "理髮店"
+  },
+  {
+    "id": "P8",
+    "en": "Gym",
+    "zh-Hant": "健身房"
+  },
+  {
+    "id": "P9",
+    "en": "Pier",
+    "zh-Hant": "碼頭"
+  },
+  {
+    "id": "PA",
+    "en": "Plaza",
+    "zh-Hant": "廣場"
+  },
+  {
+    "id": "PB",
+    "en": "Rink",
+    "zh-Hant": "溜冰場"
+  },
+  {
+    "id": "PC",
+    "en": "Studio",
+    "zh-Hant": "工作室"
+  },
+  {
+    "id": "PD",
+    "en": "Treehouse",
+    "zh-Hant": "樹屋"
+  },
+  {
+    "id": "PE",
+    "en": "Backpack",
+    "zh-Hant": "背包"
+  },
+  {
+    "id": "PF",
+    "en": "Bandage",
+    "zh-Hant": "繃帶"
+  },
+  {
+    "id": "PG",
+    "en": "Binoculars",
+    "zh-Hant": "雙筒望遠鏡"
+  },
+  {
+    "id": "PH",
+    "en": "Blanket",
+    "zh-Hant": "毯子"
+  },
+  {
+    "id": "PI",
+    "en": "Bookmark",
+    "zh-Hant": "書籤"
+  },
+  {
+    "id": "PJ",
+    "en": "Broom",
+    "zh-Hant": "掃把"
+  },
+  {
+    "id": "PK",
+    "en": "Calculator",
+    "zh-Hant": "計算機"
+  },
+  {
+    "id": "PL",
+    "en": "Calendar",
+    "zh-Hant": "日曆"
+  },
+  {
+    "id": "PM",
+    "en": "Camera",
+    "zh-Hant": "相機"
+  },
+  {
+    "id": "PN",
+    "en": "Candle",
+    "zh-Hant": "蠟燭"
+  },
+  {
+    "id": "PO",
+    "en": "Canteen",
+    "zh-Hant": "軍用水壺"
+  },
+  {
+    "id": "PP",
+    "en": "Cassette",
+    "zh-Hant": "卡式錄音帶"
+  },
+  {
+    "id": "PQ",
+    "en": "Chopsticks",
+    "zh-Hant": "筷子"
+  },
+  {
+    "id": "PR",
+    "en": "Compass",
+    "zh-Hant": "指南針"
+  },
+  {
+    "id": "PS",
+    "en": "Cork",
+    "zh-Hant": "軟木塞"
+  },
+  {
+    "id": "PT",
+    "en": "Crayon",
+    "zh-Hant": "蠟筆"
+  },
+  {
+    "id": "PU",
+    "en": "Curtain",
+    "zh-Hant": "窗簾"
+  },
+  {
+    "id": "PV",
+    "en": "Dish Rack",
+    "zh-Hant": "碗盤架"
+  },
+  {
+    "id": "PW",
+    "en": "Doorbell",
+    "zh-Hant": "門鈴"
+  },
+  {
+    "id": "PX",
+    "en": "Drawer",
+    "zh-Hant": "抽屜"
+  },
+  {
+    "id": "PY",
+    "en": "Envelope",
+    "zh-Hant": "信封"
+  },
+  {
+    "id": "PZ",
+    "en": "Eraser",
+    "zh-Hant": "橡皮擦"
+  },
+  {
+    "id": "Q0",
+    "en": "Feather",
+    "zh-Hant": "羽毛"
+  },
+  {
+    "id": "Q1",
+    "en": "Flashlight",
+    "zh-Hant": "手電筒"
+  },
+  {
+    "id": "Q2",
+    "en": "Funnel",
+    "zh-Hant": "漏斗"
+  },
+  {
+    "id": "Q3",
+    "en": "Glue",
+    "zh-Hant": "膠水"
+  },
+  {
+    "id": "Q4",
+    "en": "Gong",
+    "zh-Hant": "鑼"
+  },
+  {
+    "id": "Q5",
+    "en": "Hammock",
+    "zh-Hant": "吊床"
+  },
+  {
+    "id": "Q6",
+    "en": "Hourglass",
+    "zh-Hant": "沙漏"
+  },
+  {
+    "id": "Q7",
+    "en": "Jar",
+    "zh-Hant": "罐子"
+  },
+  {
+    "id": "Q8",
+    "en": "Kettle",
+    "zh-Hant": "水壺"
+  },
+  {
+    "id": "Q9",
+    "en": "Lantern",
+    "zh-Hant": "燈籠"
+  },
+  {
+    "id": "QA",
+    "en": "Laundry Basket",
+    "zh-Hant": "洗衣籃"
+  },
+  {
+    "id": "QB",
+    "en": "Lens",
+    "zh-Hant": "鏡片"
+  },
+  {
+    "id": "QC",
+    "en": "Magnet",
+    "zh-Hant": "磁鐵"
+  },
+  {
+    "id": "QD",
+    "en": "Mask",
+    "zh-Hant": "面具"
+  },
+  {
+    "id": "QE",
+    "en": "Notebook",
+    "zh-Hant": "筆記本"
+  },
+  {
+    "id": "QF",
+    "en": "Oven",
+    "zh-Hant": "烤箱"
+  },
+  {
+    "id": "QG",
+    "en": "Paintbrush",
+    "zh-Hant": "畫筆"
+  },
+  {
+    "id": "QH",
+    "en": "Paper Clip",
+    "zh-Hant": "迴紋針"
+  },
+  {
+    "id": "QI",
+    "en": "Passport",
+    "zh-Hant": "護照"
+  },
+  {
+    "id": "QJ",
+    "en": "Pencil",
+    "zh-Hant": "鉛筆"
+  },
+  {
+    "id": "QK",
+    "en": "Pinwheel",
+    "zh-Hant": "風車"
+  },
+  {
+    "id": "QL",
+    "en": "Postcard",
+    "zh-Hant": "明信片"
+  },
+  {
+    "id": "QM",
+    "en": "Rake",
+    "zh-Hant": "耙子"
+  },
+  {
+    "id": "QN",
+    "en": "Remote Control",
+    "zh-Hant": "遙控器"
+  },
+  {
+    "id": "QO",
+    "en": "Ribbon",
+    "zh-Hant": "緞帶"
+  },
+  {
+    "id": "QP",
+    "en": "Scissors",
+    "zh-Hant": "剪刀"
+  },
+  {
+    "id": "QQ",
+    "en": "Screwdriver",
+    "zh-Hant": "螺絲起子"
+  },
+  {
+    "id": "QR",
+    "en": "Sewing Needle",
+    "zh-Hant": "縫衣針"
+  },
+  {
+    "id": "QS",
+    "en": "Shoelace",
+    "zh-Hant": "鞋帶"
+  },
+  {
+    "id": "QT",
+    "en": "Shovel",
+    "zh-Hant": "鏟子"
+  },
+  {
+    "id": "QU",
+    "en": "Sponge",
+    "zh-Hant": "海綿"
+  },
+  {
+    "id": "QV",
+    "en": "Stapler",
+    "zh-Hant": "釘書機"
+  },
+  {
+    "id": "QW",
+    "en": "Suitcase",
+    "zh-Hant": "行李箱"
+  },
+  {
+    "id": "QX",
+    "en": "Sunglasses",
+    "zh-Hant": "太陽眼鏡"
+  },
+  {
+    "id": "QY",
+    "en": "Teapot",
+    "zh-Hant": "茶壺"
+  },
+  {
+    "id": "QZ",
+    "en": "Thermometer",
+    "zh-Hant": "溫度計"
+  },
+  {
+    "id": "R0",
+    "en": "Thread",
+    "zh-Hant": "縫線"
+  },
+  {
+    "id": "R1",
+    "en": "Ticket",
+    "zh-Hant": "票券"
+  },
+  {
+    "id": "R2",
+    "en": "Toaster",
+    "zh-Hant": "烤麵包機"
+  },
+  {
+    "id": "R3",
+    "en": "Toothbrush",
+    "zh-Hant": "牙刷"
+  },
+  {
+    "id": "R4",
+    "en": "Towel",
+    "zh-Hant": "毛巾"
+  },
+  {
+    "id": "R5",
+    "en": "Trampoline",
+    "zh-Hant": "彈跳床"
+  },
+  {
+    "id": "R6",
+    "en": "Umbrella",
+    "zh-Hant": "雨傘"
+  },
+  {
+    "id": "R7",
+    "en": "Wrench",
+    "zh-Hant": "扳手"
+  },
+  {
+    "id": "R8",
+    "en": "Zipper",
+    "zh-Hant": "拉鍊"
+  },
+  {
+    "id": "R9",
+    "en": "Architect",
+    "zh-Hant": "建築師"
+  },
+  {
+    "id": "RA",
+    "en": "Baker",
+    "zh-Hant": "麵包師"
+  },
+  {
+    "id": "RB",
+    "en": "Barber",
+    "zh-Hant": "理髮師"
+  },
+  {
+    "id": "RC",
+    "en": "Carpenter",
+    "zh-Hant": "木匠"
+  },
+  {
+    "id": "RD",
+    "en": "Detective",
+    "zh-Hant": "偵探"
+  },
+  {
+    "id": "RE",
+    "en": "Farmer",
+    "zh-Hant": "農夫"
+  },
+  {
+    "id": "RF",
+    "en": "Firefighter",
+    "zh-Hant": "消防員"
+  },
+  {
+    "id": "RG",
+    "en": "Gardener",
+    "zh-Hant": "園丁"
+  },
+  {
+    "id": "RH",
+    "en": "Illustrator",
+    "zh-Hant": "插畫家"
+  },
+  {
+    "id": "RI",
+    "en": "Janitor",
+    "zh-Hant": "清潔工"
+  },
+  {
+    "id": "RJ",
+    "en": "Librarian",
+    "zh-Hant": "圖書館員"
+  },
+  {
+    "id": "RK",
+    "en": "Mechanic",
+    "zh-Hant": "技師"
+  },
+  {
+    "id": "RL",
+    "en": "Photographer",
+    "zh-Hant": "攝影師"
+  },
+  {
+    "id": "RM",
+    "en": "Plumber",
+    "zh-Hant": "水管工"
+  },
+  {
+    "id": "RN",
+    "en": "Poet",
+    "zh-Hant": "詩人"
+  },
+  {
+    "id": "RO",
+    "en": "Referee",
+    "zh-Hant": "裁判"
+  },
+  {
+    "id": "RP",
+    "en": "Sailor",
+    "zh-Hant": "水手"
+  },
+  {
+    "id": "RQ",
+    "en": "Sculptor",
+    "zh-Hant": "雕刻家"
+  },
+  {
+    "id": "RR",
+    "en": "Tailor",
+    "zh-Hant": "裁縫師"
+  },
+  {
+    "id": "RS",
+    "en": "Translator",
+    "zh-Hant": "譯者"
+  },
+  {
+    "id": "RT",
+    "en": "Cable Car",
+    "zh-Hant": "纜車"
+  },
+  {
+    "id": "RU",
+    "en": "Canoe",
+    "zh-Hant": "獨木舟"
+  },
+  {
+    "id": "RV",
+    "en": "Ferry",
+    "zh-Hant": "渡輪"
+  },
+  {
+    "id": "RW",
+    "en": "Hot Air Balloon",
+    "zh-Hant": "熱氣球"
+  },
+  {
+    "id": "RX",
+    "en": "Locomotive",
+    "zh-Hant": "火車頭"
+  },
+  {
+    "id": "RY",
+    "en": "Motorcycle",
+    "zh-Hant": "摩托車"
+  },
+  {
+    "id": "RZ",
+    "en": "Pickup Truck",
+    "zh-Hant": "皮卡車"
+  },
+  {
+    "id": "S0",
+    "en": "Raft",
+    "zh-Hant": "木筏"
+  },
+  {
+    "id": "S1",
+    "en": "Rocket",
+    "zh-Hant": "火箭"
+  },
+  {
+    "id": "S2",
+    "en": "Sailboat",
+    "zh-Hant": "帆船"
+  },
+  {
+    "id": "S3",
+    "en": "Scooter",
+    "zh-Hant": "滑板車"
+  },
+  {
+    "id": "S4",
+    "en": "Skateboard",
+    "zh-Hant": "滑板"
+  },
+  {
+    "id": "S5",
+    "en": "Taxi",
+    "zh-Hant": "計程車"
+  },
+  {
+    "id": "S6",
+    "en": "Accordion",
+    "zh-Hant": "手風琴"
+  },
+  {
+    "id": "S7",
+    "en": "Archery",
+    "zh-Hant": "射箭"
+  },
+  {
+    "id": "S8",
+    "en": "Badminton",
+    "zh-Hant": "羽球"
+  },
+  {
+    "id": "S9",
+    "en": "Ballet",
+    "zh-Hant": "芭蕾舞"
+  },
+  {
+    "id": "SA",
+    "en": "Bowling",
+    "zh-Hant": "保齡球"
+  },
+  {
+    "id": "SB",
+    "en": "Chess",
+    "zh-Hant": "西洋棋"
+  },
+  {
+    "id": "SC",
+    "en": "Climbing",
+    "zh-Hant": "攀岩"
+  },
+  {
+    "id": "SD",
+    "en": "Diving",
+    "zh-Hant": "跳水"
+  },
+  {
+    "id": "SE",
+    "en": "Harmonica",
+    "zh-Hant": "口琴"
+  },
+  {
+    "id": "SF",
+    "en": "Hiking",
+    "zh-Hant": "登山健行"
+  },
+  {
+    "id": "SG",
+    "en": "Jigsaw Puzzle",
+    "zh-Hant": "拼圖"
+  },
+  {
+    "id": "SH",
+    "en": "Karaoke",
+    "zh-Hant": "卡拉OK"
+  },
+  {
+    "id": "SI",
+    "en": "Kite",
+    "zh-Hant": "風箏"
+  },
+  {
+    "id": "SJ",
+    "en": "Origami",
+    "zh-Hant": "摺紙"
+  },
+  {
+    "id": "SK",
+    "en": "Pottery",
+    "zh-Hant": "陶藝"
+  },
+  {
+    "id": "SL",
+    "en": "Rugby",
+    "zh-Hant": "橄欖球"
+  },
+  {
+    "id": "SM",
+    "en": "Saxophone",
+    "zh-Hant": "薩克斯風"
+  },
+  {
+    "id": "SN",
+    "en": "Soccer",
+    "zh-Hant": "足球"
+  },
+  {
+    "id": "SO",
+    "en": "Surfing",
+    "zh-Hant": "衝浪"
+  },
+  {
+    "id": "SP",
+    "en": "Swimming",
+    "zh-Hant": "游泳"
+  },
+  {
+    "id": "SQ",
+    "en": "Table Tennis",
+    "zh-Hant": "桌球"
+  },
+  {
+    "id": "SR",
+    "en": "Tennis",
+    "zh-Hant": "網球"
+  },
+  {
+    "id": "SS",
+    "en": "Trumpet",
+    "zh-Hant": "小號"
+  },
+  {
+    "id": "ST",
+    "en": "Volleyball",
+    "zh-Hant": "排球"
+  },
+  {
+    "id": "SU",
+    "en": "Birthday",
+    "zh-Hant": "生日"
+  },
+  {
+    "id": "SV",
+    "en": "Breakfast",
+    "zh-Hant": "早餐"
+  },
+  {
+    "id": "SW",
+    "en": "Echo",
+    "zh-Hant": "回音"
+  },
+  {
+    "id": "SX",
+    "en": "Festival",
+    "zh-Hant": "節慶"
+  },
+  {
+    "id": "SY",
+    "en": "Fingerprint",
+    "zh-Hant": "指紋"
+  },
+  {
+    "id": "SZ",
+    "en": "Gravity",
+    "zh-Hant": "重力"
+  },
+  {
+    "id": "T0",
+    "en": "Holiday",
+    "zh-Hant": "假日"
+  },
+  {
+    "id": "T1",
+    "en": "Joke",
+    "zh-Hant": "笑話"
+  },
+  {
+    "id": "T2",
+    "en": "Maze",
+    "zh-Hant": "迷宮"
+  },
+  {
+    "id": "T3",
+    "en": "Midnight",
+    "zh-Hant": "午夜"
+  },
+  {
+    "id": "T4",
+    "en": "Mirage",
+    "zh-Hant": "海市蜃樓"
+  },
+  {
+    "id": "T5",
+    "en": "Music",
+    "zh-Hant": "音樂"
+  },
+  {
+    "id": "T6",
+    "en": "Perfume",
+    "zh-Hant": "香水"
+  },
+  {
+    "id": "T7",
+    "en": "Picnic",
+    "zh-Hant": "野餐"
+  },
+  {
+    "id": "T8",
+    "en": "Rain",
+    "zh-Hant": "雨"
+  },
+  {
+    "id": "T9",
+    "en": "Recipe",
+    "zh-Hant": "食譜"
+  },
+  {
+    "id": "TA",
+    "en": "Secret",
+    "zh-Hant": "秘密"
+  },
+  {
+    "id": "TB",
+    "en": "Silence",
+    "zh-Hant": "寂靜"
+  },
+  {
+    "id": "TC",
+    "en": "Speed",
+    "zh-Hant": "速度"
+  },
+  {
+    "id": "TD",
+    "en": "Treasure",
+    "zh-Hant": "寶藏"
+  },
+  {
+    "id": "TE",
+    "en": "Ability",
+    "zh-Hant": "能力"
+  },
+  {
+    "id": "TF",
+    "en": "Absence",
+    "zh-Hant": "缺席"
+  },
+  {
+    "id": "TG",
+    "en": "Account",
+    "zh-Hant": "帳戶"
+  },
+  {
+    "id": "TH",
+    "en": "Achievement",
+    "zh-Hant": "成就"
+  },
+  {
+    "id": "TI",
+    "en": "Action",
+    "zh-Hant": "行動"
+  },
+  {
+    "id": "TJ",
+    "en": "Addition",
+    "zh-Hant": "加法"
+  },
+  {
+    "id": "TK",
+    "en": "Advantage",
+    "zh-Hant": "優勢"
+  },
+  {
+    "id": "TL",
+    "en": "Advice",
+    "zh-Hant": "建議"
+  },
+  {
+    "id": "TM",
+    "en": "Afternoon",
+    "zh-Hant": "下午"
+  },
+  {
+    "id": "TN",
+    "en": "Agency",
+    "zh-Hant": "機構"
+  },
+  {
+    "id": "TO",
+    "en": "Agreement",
+    "zh-Hant": "協議"
+  },
+  {
+    "id": "TP",
+    "en": "Amount",
+    "zh-Hant": "數量"
+  },
+  {
+    "id": "TQ",
+    "en": "Analysis",
+    "zh-Hant": "分析"
+  },
+  {
+    "id": "TR",
+    "en": "Anode",
+    "zh-Hant": "陽極"
+  },
+  {
+    "id": "TS",
+    "en": "Answer",
+    "zh-Hant": "答案"
+  },
+  {
+    "id": "TT",
+    "en": "Appearance",
+    "zh-Hant": "外表"
+  },
+  {
+    "id": "TU",
+    "en": "Approach",
+    "zh-Hant": "方法"
+  },
+  {
+    "id": "TV",
+    "en": "Approval",
+    "zh-Hant": "核准"
+  },
+  {
+    "id": "TW",
+    "en": "Area",
+    "zh-Hant": "區域"
+  },
+  {
+    "id": "TX",
+    "en": "Argument",
+    "zh-Hant": "爭論"
+  },
+  {
+    "id": "TY",
+    "en": "Arrow",
+    "zh-Hant": "箭"
+  },
+  {
+    "id": "TZ",
+    "en": "Article",
+    "zh-Hant": "文章"
+  },
+  {
+    "id": "U0",
+    "en": "Artist",
+    "zh-Hant": "藝術家"
+  },
+  {
+    "id": "U1",
+    "en": "Assistance",
+    "zh-Hant": "協助"
+  },
+  {
+    "id": "U2",
+    "en": "Association",
+    "zh-Hant": "協會"
+  },
+  {
+    "id": "U3",
+    "en": "Atmosphere",
+    "zh-Hant": "大氣層"
+  },
+  {
+    "id": "U4",
+    "en": "Attack",
+    "zh-Hant": "攻擊"
+  },
+  {
+    "id": "U5",
+    "en": "Attempt",
+    "zh-Hant": "嘗試"
+  },
+  {
+    "id": "U6",
+    "en": "Attention",
+    "zh-Hant": "注意力"
+  },
+  {
+    "id": "U7",
+    "en": "Attitude",
+    "zh-Hant": "態度"
+  },
+  {
+    "id": "U8",
+    "en": "Audience",
+    "zh-Hant": "觀眾"
+  },
+  {
+    "id": "U9",
+    "en": "August",
+    "zh-Hant": "八月"
+  },
+  {
+    "id": "UA",
+    "en": "Authority",
+    "zh-Hant": "權威"
+  },
+  {
+    "id": "UB",
+    "en": "Average",
+    "zh-Hant": "平均值"
+  },
+  {
+    "id": "UC",
+    "en": "Balance",
+    "zh-Hant": "平衡"
+  },
+  {
+    "id": "UD",
+    "en": "Base",
+    "zh-Hant": "基地"
+  },
+  {
+    "id": "UE",
+    "en": "Beauty",
+    "zh-Hant": "美麗"
+  },
+  {
+    "id": "UF",
+    "en": "Beginning",
+    "zh-Hant": "開端"
+  },
+  {
+    "id": "UG",
+    "en": "Behavior",
+    "zh-Hant": "行為"
+  },
+  {
+    "id": "UH",
+    "en": "Belief",
+    "zh-Hant": "信念"
+  },
+  {
+    "id": "UI",
+    "en": "Birth",
+    "zh-Hant": "出生"
+  },
+  {
+    "id": "UJ",
+    "en": "Black",
+    "zh-Hant": "黑色"
+  },
+  {
+    "id": "UK",
+    "en": "Blood",
+    "zh-Hant": "血液"
+  },
+  {
+    "id": "UL",
+    "en": "Boat",
+    "zh-Hant": "小船"
+  },
+  {
+    "id": "UM",
+    "en": "Body",
+    "zh-Hant": "身體"
+  },
+  {
+    "id": "UN",
+    "en": "Bottom",
+    "zh-Hant": "底部"
+  },
+  {
+    "id": "UO",
+    "en": "Breath",
+    "zh-Hant": "氣息"
+  },
+  {
+    "id": "UP",
+    "en": "Brown",
+    "zh-Hant": "棕色"
+  },
+  {
+    "id": "UQ",
+    "en": "Budget",
+    "zh-Hant": "預算"
+  },
+  {
+    "id": "UR",
+    "en": "Building",
+    "zh-Hant": "建築物"
+  },
+  {
+    "id": "US",
+    "en": "Business",
+    "zh-Hant": "生意"
+  },
+  {
+    "id": "UT",
+    "en": "Call",
+    "zh-Hant": "打電話"
+  },
+  {
+    "id": "UU",
+    "en": "Care",
+    "zh-Hant": "照顧"
+  },
+  {
+    "id": "UV",
+    "en": "Case",
+    "zh-Hant": "案件"
+  },
+  {
+    "id": "UW",
+    "en": "Cause",
+    "zh-Hant": "起因"
+  },
+  {
+    "id": "UX",
+    "en": "Chance",
+    "zh-Hant": "機會"
+  },
+  {
+    "id": "UY",
+    "en": "Chapter",
+    "zh-Hant": "章節"
+  },
+  {
+    "id": "UZ",
+    "en": "Character",
+    "zh-Hant": "角色"
+  },
+  {
+    "id": "V0",
+    "en": "Chemical",
+    "zh-Hant": "化學品"
+  },
+  {
+    "id": "V1",
+    "en": "Choice",
+    "zh-Hant": "選擇"
+  },
+  {
+    "id": "V2",
+    "en": "City",
+    "zh-Hant": "城市"
+  },
+  {
+    "id": "V3",
+    "en": "Claim",
+    "zh-Hant": "聲稱"
+  },
+  {
+    "id": "V4",
+    "en": "Class",
+    "zh-Hant": "班級"
+  },
+  {
+    "id": "V5",
+    "en": "Clay",
+    "zh-Hant": "黏土"
+  },
+  {
+    "id": "V6",
+    "en": "Collection",
+    "zh-Hant": "收藏品"
+  },
+  {
+    "id": "V7",
+    "en": "College",
+    "zh-Hant": "學院"
+  },
+  {
+    "id": "V8",
+    "en": "Column",
+    "zh-Hant": "柱子"
+  },
+  {
+    "id": "V9",
+    "en": "Command",
+    "zh-Hant": "命令"
+  },
+  {
+    "id": "VA",
+    "en": "Commerce",
+    "zh-Hant": "商業"
+  },
+  {
+    "id": "VB",
+    "en": "Committee",
+    "zh-Hant": "委員會"
+  },
+  {
+    "id": "VC",
+    "en": "Communication",
+    "zh-Hant": "溝通"
+  },
+  {
+    "id": "VD",
+    "en": "Company",
+    "zh-Hant": "公司"
+  },
+  {
+    "id": "VE",
+    "en": "Competition",
+    "zh-Hant": "競爭"
+  },
+  {
+    "id": "VF",
+    "en": "Completion",
+    "zh-Hant": "完成"
+  },
+  {
+    "id": "VG",
+    "en": "Concern",
+    "zh-Hant": "擔憂"
+  },
+  {
+    "id": "VH",
+    "en": "Conclusion",
+    "zh-Hant": "結論"
+  },
+  {
+    "id": "VI",
+    "en": "Condition",
+    "zh-Hant": "條件"
+  },
+  {
+    "id": "VJ",
+    "en": "Conference",
+    "zh-Hant": "會議"
+  },
+  {
+    "id": "VK",
+    "en": "Confidence",
+    "zh-Hant": "自信"
+  },
+  {
+    "id": "VL",
+    "en": "Congress",
+    "zh-Hant": "國會"
+  },
+  {
+    "id": "VM",
+    "en": "Construction",
+    "zh-Hant": "施工"
+  },
+  {
+    "id": "VN",
+    "en": "Contact",
+    "zh-Hant": "接觸"
+  },
+  {
+    "id": "VO",
+    "en": "Contrast",
+    "zh-Hant": "對比"
+  },
+  {
+    "id": "VP",
+    "en": "Control",
+    "zh-Hant": "控制"
+  },
+  {
+    "id": "VQ",
+    "en": "Corner",
+    "zh-Hant": "角落"
+  },
+  {
+    "id": "VR",
+    "en": "Corporation",
+    "zh-Hant": "企業"
+  },
+  {
+    "id": "VS",
+    "en": "Cost",
+    "zh-Hant": "成本"
+  },
+  {
+    "id": "VT",
+    "en": "Council",
+    "zh-Hant": "議會"
+  },
+  {
+    "id": "VU",
+    "en": "Couple",
+    "zh-Hant": "情侶"
+  },
+  {
+    "id": "VV",
+    "en": "Course",
+    "zh-Hant": "課程"
+  },
+  {
+    "id": "VW",
+    "en": "Cousin",
+    "zh-Hant": "堂表親"
+  },
+  {
+    "id": "VX",
+    "en": "Credit",
+    "zh-Hant": "信用"
+  },
+  {
+    "id": "VY",
+    "en": "Crisis",
+    "zh-Hant": "危機"
+  },
+  {
+    "id": "VZ",
+    "en": "Crowd",
+    "zh-Hant": "人群"
+  },
+  {
+    "id": "W0",
+    "en": "Culture",
+    "zh-Hant": "文化"
+  },
+  {
+    "id": "W1",
+    "en": "Danger",
+    "zh-Hant": "危險"
+  },
+  {
+    "id": "W2",
+    "en": "Data",
+    "zh-Hant": "資料"
+  },
+  {
+    "id": "W3",
+    "en": "Daughter",
+    "zh-Hant": "女兒"
+  },
+  {
+    "id": "W4",
+    "en": "Deal",
+    "zh-Hant": "交易"
+  },
+  {
+    "id": "W5",
+    "en": "Decision",
+    "zh-Hant": "決定"
+  },
+  {
+    "id": "W6",
+    "en": "Defense",
+    "zh-Hant": "防禦"
+  },
+  {
+    "id": "W7",
+    "en": "Demand",
+    "zh-Hant": "需求"
+  },
+  {
+    "id": "W8",
+    "en": "Depth",
+    "zh-Hant": "深度"
+  },
+  {
+    "id": "W9",
+    "en": "Description",
+    "zh-Hant": "描述"
+  },
+  {
+    "id": "WA",
+    "en": "Desire",
+    "zh-Hant": "慾望"
+  },
+  {
+    "id": "WB",
+    "en": "Detail",
+    "zh-Hant": "細節"
+  },
+  {
+    "id": "WC",
+    "en": "Development",
+    "zh-Hant": "發展"
+  },
+  {
+    "id": "WD",
+    "en": "Device",
+    "zh-Hant": "裝置"
+  },
+  {
+    "id": "WE",
+    "en": "Devil",
+    "zh-Hant": "惡魔"
+  },
+  {
+    "id": "WF",
+    "en": "Dictionary",
+    "zh-Hant": "字典"
+  },
+  {
+    "id": "WG",
+    "en": "Difference",
+    "zh-Hant": "差異"
+  },
+  {
+    "id": "WH",
+    "en": "Difficulty",
+    "zh-Hant": "困難"
+  },
+  {
+    "id": "WI",
+    "en": "Dinner",
+    "zh-Hant": "晚餐"
+  },
+  {
+    "id": "WJ",
+    "en": "Direction",
+    "zh-Hant": "方向"
+  },
+  {
+    "id": "WK",
+    "en": "Discussion",
+    "zh-Hant": "討論"
+  },
+  {
+    "id": "WL",
+    "en": "Distance",
+    "zh-Hant": "距離"
+  },
+  {
+    "id": "WM",
+    "en": "Distribution",
+    "zh-Hant": "分配"
+  },
+  {
+    "id": "WN",
+    "en": "District",
+    "zh-Hant": "行政區"
+  },
+  {
+    "id": "WO",
+    "en": "Doubt",
+    "zh-Hant": "懷疑"
+  },
+  {
+    "id": "WP",
+    "en": "Dozen",
+    "zh-Hant": "一打"
+  },
+  {
+    "id": "WQ",
+    "en": "Drama",
+    "zh-Hant": "戲劇"
+  },
+  {
+    "id": "WR",
+    "en": "Dress",
+    "zh-Hant": "洋裝"
+  },
+  {
+    "id": "WS",
+    "en": "Drink",
+    "zh-Hant": "飲料"
+  },
+  {
+    "id": "WT",
+    "en": "Drive",
+    "zh-Hant": "開車"
+  },
+  {
+    "id": "WU",
+    "en": "Duty",
+    "zh-Hant": "職責"
+  },
+  {
+    "id": "WV",
+    "en": "East",
+    "zh-Hant": "東方"
+  },
+  {
+    "id": "WW",
+    "en": "Economy",
+    "zh-Hant": "經濟"
+  },
+  {
+    "id": "WX",
+    "en": "Edge",
+    "zh-Hant": "邊緣"
+  },
+  {
+    "id": "WY",
+    "en": "Editor",
+    "zh-Hant": "編輯"
+  },
+  {
+    "id": "WZ",
+    "en": "Education",
+    "zh-Hant": "教育"
+  },
+  {
+    "id": "X0",
+    "en": "Effect",
+    "zh-Hant": "效果"
+  },
+  {
+    "id": "X1",
+    "en": "Election",
+    "zh-Hant": "選舉"
+  },
+  {
+    "id": "X2",
+    "en": "Element",
+    "zh-Hant": "元素"
+  },
+  {
+    "id": "X3",
+    "en": "Emphasis",
+    "zh-Hant": "強調"
+  },
+  {
+    "id": "X4",
+    "en": "Enemy",
+    "zh-Hant": "敵人"
+  },
+  {
+    "id": "X5",
+    "en": "Energy",
+    "zh-Hant": "能量"
+  },
+  {
+    "id": "X6",
+    "en": "Entrance",
+    "zh-Hant": "入口"
+  },
+  {
+    "id": "X7",
+    "en": "Equipment",
+    "zh-Hant": "設備"
+  },
+  {
+    "id": "X8",
+    "en": "Establishment",
+    "zh-Hant": "設立"
+  },
+  {
+    "id": "X9",
+    "en": "Evening",
+    "zh-Hant": "傍晚"
+  },
+  {
+    "id": "XA",
+    "en": "Event",
+    "zh-Hant": "事件"
+  },
+  {
+    "id": "XB",
+    "en": "Everyone",
+    "zh-Hant": "每個人"
+  },
+  {
+    "id": "XC",
+    "en": "Evidence",
+    "zh-Hant": "證據"
+  },
+  {
+    "id": "XD",
+    "en": "Example",
+    "zh-Hant": "例子"
+  },
+  {
+    "id": "XE",
+    "en": "Existence",
+    "zh-Hant": "存在"
+  },
+  {
+    "id": "XF",
+    "en": "Experience",
+    "zh-Hant": "經驗"
+  },
+  {
+    "id": "XG",
+    "en": "Experiment",
+    "zh-Hant": "實驗"
+  },
+  {
+    "id": "XH",
+    "en": "Extent",
+    "zh-Hant": "程度"
+  },
+  {
+    "id": "XI",
+    "en": "Fact",
+    "zh-Hant": "事實"
+  },
+  {
+    "id": "XJ",
+    "en": "Faculty",
+    "zh-Hant": "教師群"
+  },
+  {
+    "id": "XK",
+    "en": "Failure",
+    "zh-Hant": "失敗"
+  },
+  {
+    "id": "XL",
+    "en": "Faith",
+    "zh-Hant": "信仰"
+  },
+  {
+    "id": "XM",
+    "en": "Family",
+    "zh-Hant": "家庭"
+  },
+  {
+    "id": "XN",
+    "en": "Fashion",
+    "zh-Hant": "時尚"
+  },
+  {
+    "id": "XO",
+    "en": "Father",
+    "zh-Hant": "父親"
+  },
+  {
+    "id": "XP",
+    "en": "Favor",
+    "zh-Hant": "人情"
+  },
+  {
+    "id": "XQ",
+    "en": "Fear",
+    "zh-Hant": "恐懼"
+  },
+  {
+    "id": "XR",
+    "en": "Feed",
+    "zh-Hant": "餵食"
+  },
+  {
+    "id": "XS",
+    "en": "Feeling",
+    "zh-Hant": "感受"
+  },
+  {
+    "id": "XT",
+    "en": "Fellow",
+    "zh-Hant": "夥伴"
+  },
+  {
+    "id": "XU",
+    "en": "Fight",
+    "zh-Hant": "打鬥"
+  },
+  {
+    "id": "XV",
+    "en": "Firm",
+    "zh-Hant": "事務所"
+  },
+  {
+    "id": "XW",
+    "en": "Flesh",
+    "zh-Hant": "肉"
+  },
+  {
+    "id": "XX",
+    "en": "Flow",
+    "zh-Hant": "流動"
+  },
+  {
+    "id": "XY",
+    "en": "Food",
+    "zh-Hant": "食物"
+  },
+  {
+    "id": "XZ",
+    "en": "Football",
+    "zh-Hant": "美式足球"
+  },
+  {
+    "id": "Y0",
+    "en": "Form",
+    "zh-Hant": "表格"
+  },
+  {
+    "id": "Y1",
+    "en": "Fort",
+    "zh-Hant": "堡壘"
+  },
+  {
+    "id": "Y2",
+    "en": "Frame",
+    "zh-Hant": "框架"
+  },
+  {
+    "id": "Y3",
+    "en": "Fraud",
+    "zh-Hant": "詐欺"
+  },
+  {
+    "id": "Y4",
+    "en": "Freedom",
+    "zh-Hant": "自由"
+  },
+  {
+    "id": "Y5",
+    "en": "Friend",
+    "zh-Hant": "朋友"
+  },
+  {
+    "id": "Y6",
+    "en": "Front",
+    "zh-Hant": "前方"
+  },
+  {
+    "id": "Y7",
+    "en": "Function",
+    "zh-Hant": "功能"
+  },
+  {
+    "id": "Y8",
+    "en": "Funds",
+    "zh-Hant": "資金"
+  },
+  {
+    "id": "Y9",
+    "en": "Future",
+    "zh-Hant": "未來"
+  },
+  {
+    "id": "YA",
+    "en": "Gain",
+    "zh-Hant": "收穫"
+  },
+  {
+    "id": "YB",
+    "en": "General",
+    "zh-Hant": "將軍"
+  },
+  {
+    "id": "YC",
+    "en": "Generation",
+    "zh-Hant": "世代"
+  },
+  {
+    "id": "YD",
+    "en": "Girl",
+    "zh-Hant": "女孩"
+  },
+  {
+    "id": "YE",
+    "en": "Goal",
+    "zh-Hant": "目標"
+  },
+  {
+    "id": "YF",
+    "en": "Good",
+    "zh-Hant": "好處"
+  },
+  {
+    "id": "YG",
+    "en": "Government",
+    "zh-Hant": "政府"
+  },
+  {
+    "id": "YH",
+    "en": "Group",
+    "zh-Hant": "群組"
+  },
+  {
+    "id": "YI",
+    "en": "Growth",
+    "zh-Hant": "成長"
+  },
+  {
+    "id": "YJ",
+    "en": "Hall",
+    "zh-Hant": "大廳"
+  },
+  {
+    "id": "YK",
+    "en": "Harp",
+    "zh-Hant": "豎琴"
+  },
+  {
+    "id": "YL",
+    "en": "Health",
+    "zh-Hant": "健康"
+  },
+  {
+    "id": "YM",
+    "en": "Heat",
+    "zh-Hant": "熱"
+  },
+  {
+    "id": "YN",
+    "en": "Hell",
+    "zh-Hant": "地獄"
+  },
+  {
+    "id": "YO",
+    "en": "Help",
+    "zh-Hant": "幫忙"
+  },
+  {
+    "id": "YP",
+    "en": "Hero",
+    "zh-Hant": "英雄"
+  },
+  {
+    "id": "YQ",
+    "en": "Hill",
+    "zh-Hant": "山丘"
+  },
+  {
+    "id": "YR",
+    "en": "Hockey",
+    "zh-Hant": "曲棍球"
+  },
+  {
+    "id": "YS",
+    "en": "Home",
+    "zh-Hant": "家"
+  },
+  {
+    "id": "YT",
+    "en": "Honor",
+    "zh-Hant": "榮譽"
+  },
+  {
+    "id": "YU",
+    "en": "Hope",
+    "zh-Hant": "希望"
+  },
+  {
+    "id": "YV",
+    "en": "Hour",
+    "zh-Hant": "小時"
+  },
+  {
+    "id": "YW",
+    "en": "Idea",
+    "zh-Hant": "點子"
+  },
+  {
+    "id": "YX",
+    "en": "Identity",
+    "zh-Hant": "身分"
+  },
+  {
+    "id": "YY",
+    "en": "Image",
+    "zh-Hant": "影像"
+  },
+  {
+    "id": "YZ",
+    "en": "Impact",
+    "zh-Hant": "影響"
+  },
+  {
+    "id": "Z0",
+    "en": "Importance",
+    "zh-Hant": "重要性"
+  },
+  {
+    "id": "Z1",
+    "en": "Income",
+    "zh-Hant": "收入"
+  },
+  {
+    "id": "Z2",
+    "en": "Increase",
+    "zh-Hant": "增加"
+  },
+  {
+    "id": "Z3",
+    "en": "Independence",
+    "zh-Hant": "獨立"
+  },
+  {
+    "id": "Z4",
+    "en": "Index",
+    "zh-Hant": "索引"
+  },
+  {
+    "id": "Z5",
+    "en": "Individual",
+    "zh-Hant": "個人"
+  },
+  {
+    "id": "Z6",
+    "en": "Influence",
+    "zh-Hant": "影響力"
+  },
+  {
+    "id": "Z7",
+    "en": "Intensity",
+    "zh-Hant": "強度"
+  },
+  {
+    "id": "Z8",
+    "en": "Investigation",
+    "zh-Hant": "調查"
+  },
+  {
+    "id": "Z9",
+    "en": "Issue",
+    "zh-Hant": "議題"
+  },
+  {
+    "id": "ZA",
+    "en": "Item",
+    "zh-Hant": "項目"
+  },
+  {
+    "id": "ZB",
+    "en": "Jazz",
+    "zh-Hant": "爵士樂"
+  },
+  {
+    "id": "ZC",
+    "en": "Kind",
+    "zh-Hant": "種類"
+  },
+  {
+    "id": "ZD",
+    "en": "Labor",
+    "zh-Hant": "勞動"
+  },
+  {
+    "id": "ZE",
+    "en": "Lack",
+    "zh-Hant": "缺乏"
+  },
+  {
+    "id": "ZF",
+    "en": "Lady",
+    "zh-Hant": "女士"
+  },
+  {
+    "id": "ZG",
+    "en": "Lake",
+    "zh-Hant": "湖泊"
+  },
+  {
+    "id": "ZH",
+    "en": "Land",
+    "zh-Hant": "陸地"
+  },
+  {
+    "id": "ZI",
+    "en": "Language",
+    "zh-Hant": "語言"
+  },
+  {
+    "id": "ZJ",
+    "en": "Laugh",
+    "zh-Hant": "笑"
+  },
+  {
+    "id": "ZK",
+    "en": "Leader",
+    "zh-Hant": "領袖"
+  },
+  {
+    "id": "ZL",
+    "en": "League",
+    "zh-Hant": "聯盟"
+  },
+  {
+    "id": "ZM",
+    "en": "Left",
+    "zh-Hant": "左邊"
+  },
+  {
+    "id": "ZN",
+    "en": "Length",
+    "zh-Hant": "長度"
+  },
+  {
+    "id": "ZO",
+    "en": "Level",
+    "zh-Hant": "等級"
+  },
+  {
+    "id": "ZP",
+    "en": "List",
+    "zh-Hant": "清單"
+  },
+  {
+    "id": "ZQ",
+    "en": "Literature",
+    "zh-Hant": "文學"
+  },
+  {
+    "id": "ZR",
+    "en": "Location",
+    "zh-Hant": "地點"
+  },
+  {
+    "id": "ZS",
+    "en": "Look",
+    "zh-Hant": "看"
+  },
+  {
+    "id": "ZT",
+    "en": "Lord",
+    "zh-Hant": "領主"
+  },
+  {
+    "id": "ZU",
+    "en": "Loss",
+    "zh-Hant": "損失"
+  },
+  {
+    "id": "ZV",
+    "en": "Machine",
+    "zh-Hant": "機器"
+  },
+  {
+    "id": "ZW",
+    "en": "Madness",
+    "zh-Hant": "瘋狂"
+  },
+  {
+    "id": "ZX",
+    "en": "Magic",
+    "zh-Hant": "魔法"
+  },
+  {
+    "id": "ZY",
+    "en": "Maintenance",
+    "zh-Hant": "維修"
+  },
+  {
+    "id": "ZZ",
+    "en": "Majority",
+    "zh-Hant": "多數"
+  },
+  {
+    "id": "100",
+    "en": "Man",
+    "zh-Hant": "男人"
+  },
+  {
+    "id": "101",
+    "en": "Manager",
+    "zh-Hant": "經理"
+  },
+  {
+    "id": "102",
+    "en": "Manner",
+    "zh-Hant": "舉止"
+  },
+  {
+    "id": "103",
+    "en": "March",
+    "zh-Hant": "三月"
+  },
+  {
+    "id": "104",
+    "en": "Marriage",
+    "zh-Hant": "婚姻"
+  },
+  {
+    "id": "105",
+    "en": "Master",
+    "zh-Hant": "大師"
+  },
+  {
+    "id": "106",
+    "en": "Material",
+    "zh-Hant": "材料"
+  },
+  {
+    "id": "107",
+    "en": "Matter",
+    "zh-Hant": "物質"
+  },
+  {
+    "id": "108",
+    "en": "Meaning",
+    "zh-Hant": "意義"
+  },
+  {
+    "id": "109",
+    "en": "Measure",
+    "zh-Hant": "測量"
+  },
+  {
+    "id": "10A",
+    "en": "Meeting",
+    "zh-Hant": "會面"
+  },
+  {
+    "id": "10B",
+    "en": "Member",
+    "zh-Hant": "成員"
+  },
+  {
+    "id": "10C",
+    "en": "Mermaid",
+    "zh-Hant": "美人魚"
+  },
+  {
+    "id": "10D",
+    "en": "Message",
+    "zh-Hant": "訊息"
+  },
+  {
+    "id": "10E",
+    "en": "Metal",
+    "zh-Hant": "金屬"
+  },
+  {
+    "id": "10F",
+    "en": "Mind",
+    "zh-Hant": "心智"
+  },
+  {
+    "id": "10G",
+    "en": "Minister",
+    "zh-Hant": "部長"
+  },
+  {
+    "id": "10H",
+    "en": "Moment",
+    "zh-Hant": "片刻"
+  },
+  {
+    "id": "10I",
+    "en": "Money",
+    "zh-Hant": "金錢"
+  },
+  {
+    "id": "10J",
+    "en": "Month",
+    "zh-Hant": "月份"
+  },
+  {
+    "id": "10K",
+    "en": "Morning",
+    "zh-Hant": "早晨"
+  },
+  {
+    "id": "10L",
+    "en": "Motion",
+    "zh-Hant": "動作"
+  },
+  {
+    "id": "10M",
+    "en": "Motor",
+    "zh-Hant": "馬達"
+  },
+  {
+    "id": "10N",
+    "en": "Movement",
+    "zh-Hant": "運動"
+  },
+  {
+    "id": "10O",
+    "en": "Name",
+    "zh-Hant": "名字"
+  },
+  {
+    "id": "10P",
+    "en": "Nature",
+    "zh-Hant": "大自然"
+  },
+  {
+    "id": "10Q",
+    "en": "Necklace",
+    "zh-Hant": "項鍊"
+  },
+  {
+    "id": "10R",
+    "en": "Need",
+    "zh-Hant": "需要"
+  },
+  {
+    "id": "10S",
+    "en": "Neighborhood",
+    "zh-Hant": "社區"
+  },
+  {
+    "id": "10T",
+    "en": "Nest",
+    "zh-Hant": "巢"
+  },
+  {
+    "id": "10U",
+    "en": "News",
+    "zh-Hant": "新聞"
+  },
+  {
+    "id": "10V",
+    "en": "None",
+    "zh-Hant": "一個也沒有"
+  },
+  {
+    "id": "10W",
+    "en": "North",
+    "zh-Hant": "北方"
+  },
+  {
+    "id": "10X",
+    "en": "Object",
+    "zh-Hant": "物品"
+  },
+  {
+    "id": "10Y",
+    "en": "Occasion",
+    "zh-Hant": "場合"
+  },
+  {
+    "id": "10Z",
+    "en": "Operation",
+    "zh-Hant": "手術"
+  },
+  {
+    "id": "110",
+    "en": "Opinion",
+    "zh-Hant": "意見"
+  },
+  {
+    "id": "111",
+    "en": "Order",
+    "zh-Hant": "訂單"
+  },
+  {
+    "id": "112",
+    "en": "Organization",
+    "zh-Hant": "組織"
+  },
+  {
+    "id": "113",
+    "en": "Pain",
+    "zh-Hant": "疼痛"
+  },
+  {
+    "id": "114",
+    "en": "Passenger",
+    "zh-Hant": "乘客"
+  },
+  {
+    "id": "115",
+    "en": "Past",
+    "zh-Hant": "過去"
+  },
+  {
+    "id": "116",
+    "en": "Pattern",
+    "zh-Hant": "圖案"
+  },
+  {
+    "id": "117",
+    "en": "Payment",
+    "zh-Hant": "付款"
+  },
+  {
+    "id": "118",
+    "en": "Peace",
+    "zh-Hant": "和平"
+  },
+  {
+    "id": "119",
+    "en": "People",
+    "zh-Hant": "人們"
+  },
+  {
+    "id": "11A",
+    "en": "Period",
+    "zh-Hant": "時期"
+  },
+  {
+    "id": "11B",
+    "en": "Person",
+    "zh-Hant": "人"
+  },
+  {
+    "id": "11C",
+    "en": "Phase",
+    "zh-Hant": "階段"
+  },
+  {
+    "id": "11D",
+    "en": "Philosophy",
+    "zh-Hant": "哲學"
+  },
+  {
+    "id": "11E",
+    "en": "Phone",
+    "zh-Hant": "電話"
+  },
+  {
+    "id": "11F",
+    "en": "Photograph",
+    "zh-Hant": "照片"
+  },
+  {
+    "id": "11G",
+    "en": "Picture",
+    "zh-Hant": "圖畫"
+  },
+  {
+    "id": "11H",
+    "en": "Piece",
+    "zh-Hant": "碎片"
+  },
+  {
+    "id": "11I",
+    "en": "Place",
+    "zh-Hant": "地方"
+  },
+  {
+    "id": "11J",
+    "en": "Plan",
+    "zh-Hant": "計畫"
+  },
+  {
+    "id": "11K",
+    "en": "Pleasure",
+    "zh-Hant": "愉悅"
+  },
+  {
+    "id": "11L",
+    "en": "Poker",
+    "zh-Hant": "撲克"
+  },
+  {
+    "id": "11M",
+    "en": "Politics",
+    "zh-Hant": "政治"
+  },
+  {
+    "id": "11N",
+    "en": "Pollution",
+    "zh-Hant": "污染"
+  },
+  {
+    "id": "11O",
+    "en": "Population",
+    "zh-Hant": "人口"
+  },
+  {
+    "id": "11P",
+    "en": "Portion",
+    "zh-Hant": "份量"
+  },
+  {
+    "id": "11Q",
+    "en": "Position",
+    "zh-Hant": "位置"
+  },
+  {
+    "id": "11R",
+    "en": "Potion",
+    "zh-Hant": "藥水"
+  },
+  {
+    "id": "11S",
+    "en": "Power",
+    "zh-Hant": "權力"
+  },
+  {
+    "id": "11T",
+    "en": "Practice",
+    "zh-Hant": "練習"
+  },
+  {
+    "id": "11U",
+    "en": "Preparation",
+    "zh-Hant": "準備"
+  },
+  {
+    "id": "11V",
+    "en": "Presence",
+    "zh-Hant": "在場"
+  },
+  {
+    "id": "11W",
+    "en": "Price",
+    "zh-Hant": "價格"
+  },
+  {
+    "id": "11X",
+    "en": "Principle",
+    "zh-Hant": "原則"
+  },
+  {
+    "id": "11Y",
+    "en": "Problem",
+    "zh-Hant": "難題"
+  },
+  {
+    "id": "11Z",
+    "en": "Procedure",
+    "zh-Hant": "程序"
+  },
+  {
+    "id": "120",
+    "en": "Process",
+    "zh-Hant": "過程"
+  },
+  {
+    "id": "121",
+    "en": "Product",
+    "zh-Hant": "產品"
+  },
+  {
+    "id": "122",
+    "en": "Professor",
+    "zh-Hant": "教授"
+  },
+  {
+    "id": "123",
+    "en": "Program",
+    "zh-Hant": "節目"
+  },
+  {
+    "id": "124",
+    "en": "Progress",
+    "zh-Hant": "進展"
+  },
+  {
+    "id": "125",
+    "en": "Project",
+    "zh-Hant": "專案"
+  },
+  {
+    "id": "126",
+    "en": "Property",
+    "zh-Hant": "財產"
+  },
+  {
+    "id": "127",
+    "en": "Protection",
+    "zh-Hant": "保護"
+  },
+  {
+    "id": "128",
+    "en": "Public",
+    "zh-Hant": "公眾"
+  },
+  {
+    "id": "129",
+    "en": "Purpose",
+    "zh-Hant": "目的"
+  },
+  {
+    "id": "12A",
+    "en": "Quality",
+    "zh-Hant": "品質"
+  },
+  {
+    "id": "12B",
+    "en": "Question",
+    "zh-Hant": "問題"
+  },
+  {
+    "id": "12C",
+    "en": "Radiation",
+    "zh-Hant": "輻射"
+  },
+  {
+    "id": "12D",
+    "en": "Range",
+    "zh-Hant": "範圍"
+  },
+  {
+    "id": "12E",
+    "en": "Rate",
+    "zh-Hant": "比率"
+  },
+  {
+    "id": "12F",
+    "en": "Reading",
+    "zh-Hant": "閱讀"
+  },
+  {
+    "id": "12G",
+    "en": "Reality",
+    "zh-Hant": "現實"
+  },
+  {
+    "id": "12H",
+    "en": "Reason",
+    "zh-Hant": "理由"
+  },
+  {
+    "id": "12I",
+    "en": "Reference",
+    "zh-Hant": "參考資料"
+  },
+  {
+    "id": "12J",
+    "en": "Regard",
+    "zh-Hant": "尊重"
+  },
+  {
+    "id": "12K",
+    "en": "Region",
+    "zh-Hant": "地區"
+  },
+  {
+    "id": "12L",
+    "en": "Relation",
+    "zh-Hant": "關係"
+  },
+  {
+    "id": "12M",
+    "en": "Relief",
+    "zh-Hant": "如釋重負"
+  },
+  {
+    "id": "12N",
+    "en": "Religion",
+    "zh-Hant": "宗教"
+  },
+  {
+    "id": "12O",
+    "en": "Report",
+    "zh-Hant": "報告"
+  },
+  {
+    "id": "12P",
+    "en": "Response",
+    "zh-Hant": "回應"
+  },
+  {
+    "id": "12Q",
+    "en": "Responsibility",
+    "zh-Hant": "責任"
+  },
+  {
+    "id": "12R",
+    "en": "Rest",
+    "zh-Hant": "休息"
+  },
+  {
+    "id": "12S",
+    "en": "Result",
+    "zh-Hant": "結果"
+  },
+  {
+    "id": "12T",
+    "en": "Right",
+    "zh-Hant": "右邊"
+  },
+  {
+    "id": "12U",
+    "en": "Rise",
+    "zh-Hant": "上升"
+  },
+  {
+    "id": "12V",
+    "en": "Room",
+    "zh-Hant": "房間"
+  },
+  {
+    "id": "12W",
+    "en": "Rule",
+    "zh-Hant": "規則"
+  },
+  {
+    "id": "12X",
+    "en": "Sadness",
+    "zh-Hant": "悲傷"
+  },
+  {
+    "id": "12Y",
+    "en": "Sample",
+    "zh-Hant": "樣本"
+  },
+  {
+    "id": "12Z",
+    "en": "Scene",
+    "zh-Hant": "場景"
+  },
+  {
+    "id": "130",
+    "en": "Search",
+    "zh-Hant": "搜尋"
+  },
+  {
+    "id": "131",
+    "en": "Season",
+    "zh-Hant": "季節"
+  },
+  {
+    "id": "132",
+    "en": "Seat",
+    "zh-Hant": "座位"
+  },
+  {
+    "id": "133",
+    "en": "Secretary",
+    "zh-Hant": "秘書"
+  },
+  {
+    "id": "134",
+    "en": "Section",
+    "zh-Hant": "區段"
+  },
+  {
+    "id": "135",
+    "en": "Security",
+    "zh-Hant": "安全"
+  },
+  {
+    "id": "136",
+    "en": "Sense",
+    "zh-Hant": "感官"
+  },
+  {
+    "id": "137",
+    "en": "Series",
+    "zh-Hant": "系列"
+  },
+  {
+    "id": "138",
+    "en": "Service",
+    "zh-Hant": "服務"
+  },
+  {
+    "id": "139",
+    "en": "Session",
+    "zh-Hant": "場次"
+  },
+  {
+    "id": "13A",
+    "en": "Shape",
+    "zh-Hant": "形狀"
+  },
+  {
+    "id": "13B",
+    "en": "Share",
+    "zh-Hant": "分享"
+  },
+  {
+    "id": "13C",
+    "en": "Shelter",
+    "zh-Hant": "庇護所"
+  },
+  {
+    "id": "13D",
+    "en": "Shore",
+    "zh-Hant": "岸邊"
+  },
+  {
+    "id": "13E",
+    "en": "Show",
+    "zh-Hant": "表演"
+  },
+  {
+    "id": "13F",
+    "en": "Side",
+    "zh-Hant": "側邊"
+  },
+  {
+    "id": "13G",
+    "en": "Sight",
+    "zh-Hant": "視覺"
+  },
+  {
+    "id": "13H",
+    "en": "Site",
+    "zh-Hant": "場地"
+  },
+  {
+    "id": "13I",
+    "en": "Situation",
+    "zh-Hant": "情況"
+  },
+  {
+    "id": "13J",
+    "en": "Size",
+    "zh-Hant": "大小"
+  },
+  {
+    "id": "13K",
+    "en": "Society",
+    "zh-Hant": "社會"
+  },
+  {
+    "id": "13L",
+    "en": "Soil",
+    "zh-Hant": "土壤"
+  },
+  {
+    "id": "13M",
+    "en": "Solution",
+    "zh-Hant": "解決方案"
+  },
+  {
+    "id": "13N",
+    "en": "Someone",
+    "zh-Hant": "某人"
+  },
+  {
+    "id": "13O",
+    "en": "Song",
+    "zh-Hant": "歌曲"
+  },
+  {
+    "id": "13P",
+    "en": "Sort",
+    "zh-Hant": "分類"
+  },
+  {
+    "id": "13Q",
+    "en": "Source",
+    "zh-Hant": "來源"
+  },
+  {
+    "id": "13R",
+    "en": "South",
+    "zh-Hant": "南方"
+  },
+  {
+    "id": "13S",
+    "en": "Speech",
+    "zh-Hant": "演說"
+  },
+  {
+    "id": "13T",
+    "en": "Stage",
+    "zh-Hant": "舞台"
+  },
+  {
+    "id": "13U",
+    "en": "Start",
+    "zh-Hant": "開始"
+  },
+  {
+    "id": "13V",
+    "en": "Station",
+    "zh-Hant": "車站"
+  },
+  {
+    "id": "13W",
+    "en": "Store",
+    "zh-Hant": "商店"
+  },
+  {
+    "id": "13X",
+    "en": "Strength",
+    "zh-Hant": "力量"
+  },
+  {
+    "id": "13Y",
+    "en": "Stress",
+    "zh-Hant": "壓力"
+  },
+  {
+    "id": "13Z",
+    "en": "Structure",
+    "zh-Hant": "結構"
+  },
+  {
+    "id": "140",
+    "en": "Struggle",
+    "zh-Hant": "掙扎"
+  },
+  {
+    "id": "141",
+    "en": "Student",
+    "zh-Hant": "學生"
+  },
+  {
+    "id": "142",
+    "en": "Study",
+    "zh-Hant": "讀書"
+  },
+  {
+    "id": "143",
+    "en": "Style",
+    "zh-Hant": "風格"
+  },
+  {
+    "id": "144",
+    "en": "Subject",
+    "zh-Hant": "科目"
+  },
+  {
+    "id": "145",
+    "en": "Success",
+    "zh-Hant": "成功"
+  },
+  {
+    "id": "146",
+    "en": "Summer",
+    "zh-Hant": "夏天"
+  },
+  {
+    "id": "147",
+    "en": "Supply",
+    "zh-Hant": "供應"
+  },
+  {
+    "id": "148",
+    "en": "Support",
+    "zh-Hant": "支援"
+  },
+  {
+    "id": "149",
+    "en": "Symbol",
+    "zh-Hant": "符號"
+  },
+  {
+    "id": "14A",
+    "en": "System",
+    "zh-Hant": "系統"
+  },
+  {
+    "id": "14B",
+    "en": "Task",
+    "zh-Hant": "任務"
+  },
+  {
+    "id": "14C",
+    "en": "Technique",
+    "zh-Hant": "技巧"
+  },
+  {
+    "id": "14D",
+    "en": "Temperature",
+    "zh-Hant": "溫度"
+  },
+  {
+    "id": "14E",
+    "en": "Tension",
+    "zh-Hant": "張力"
+  },
+  {
+    "id": "14F",
+    "en": "Term",
+    "zh-Hant": "術語"
+  },
+  {
+    "id": "14G",
+    "en": "Test",
+    "zh-Hant": "測驗"
+  },
+  {
+    "id": "14H",
+    "en": "Text",
+    "zh-Hant": "文字"
+  },
+  {
+    "id": "14I",
+    "en": "Theme",
+    "zh-Hant": "主題"
+  },
+  {
+    "id": "14J",
+    "en": "Theory",
+    "zh-Hant": "理論"
+  },
+  {
+    "id": "14K",
+    "en": "Thought",
+    "zh-Hant": "想法"
+  },
+  {
+    "id": "14L",
+    "en": "Throat",
+    "zh-Hant": "喉嚨"
+  },
+  {
+    "id": "14M",
+    "en": "Title",
+    "zh-Hant": "標題"
+  },
+  {
+    "id": "14N",
+    "en": "Today",
+    "zh-Hant": "今天"
+  },
+  {
+    "id": "14O",
+    "en": "Tomorrow",
+    "zh-Hant": "明天"
+  },
+  {
+    "id": "14P",
+    "en": "Tone",
+    "zh-Hant": "語氣"
+  },
+  {
+    "id": "14Q",
+    "en": "Total",
+    "zh-Hant": "總計"
+  },
+  {
+    "id": "14R",
+    "en": "Touch",
+    "zh-Hant": "觸摸"
+  },
+  {
+    "id": "14S",
+    "en": "Town",
+    "zh-Hant": "城鎮"
+  },
+  {
+    "id": "14T",
+    "en": "Trade",
+    "zh-Hant": "貿易"
+  },
+  {
+    "id": "14U",
+    "en": "Tradition",
+    "zh-Hant": "傳統"
+  },
+  {
+    "id": "14V",
+    "en": "Traffic",
+    "zh-Hant": "車流"
+  },
+  {
+    "id": "14W",
+    "en": "Treatment",
+    "zh-Hant": "治療"
+  },
+  {
+    "id": "14X",
+    "en": "Tree",
+    "zh-Hant": "樹"
+  },
+  {
+    "id": "14Y",
+    "en": "Trial",
+    "zh-Hant": "審判"
+  },
+  {
+    "id": "14Z",
+    "en": "Trouble",
+    "zh-Hant": "麻煩"
+  },
+  {
+    "id": "150",
+    "en": "Truck",
+    "zh-Hant": "卡車"
+  },
+  {
+    "id": "151",
+    "en": "Truth",
+    "zh-Hant": "真相"
+  },
+  {
+    "id": "152",
+    "en": "Turn",
+    "zh-Hant": "轉彎"
+  },
+  {
+    "id": "153",
+    "en": "Type",
+    "zh-Hant": "類型"
+  },
+  {
+    "id": "154",
+    "en": "Uncle",
+    "zh-Hant": "叔叔"
+  },
+  {
+    "id": "155",
+    "en": "Understanding",
+    "zh-Hant": "理解"
+  },
+  {
+    "id": "156",
+    "en": "Union",
+    "zh-Hant": "工會"
+  },
+  {
+    "id": "157",
+    "en": "Unit",
+    "zh-Hant": "單位"
+  },
+  {
+    "id": "158",
+    "en": "Universe",
+    "zh-Hant": "宇宙"
+  },
+  {
+    "id": "159",
+    "en": "Value",
+    "zh-Hant": "價值"
+  },
+  {
+    "id": "15A",
+    "en": "Variety",
+    "zh-Hant": "多樣性"
+  },
+  {
+    "id": "15B",
+    "en": "Version",
+    "zh-Hant": "版本"
+  },
+  {
+    "id": "15C",
+    "en": "Victory",
+    "zh-Hant": "勝利"
+  },
+  {
+    "id": "15D",
+    "en": "View",
+    "zh-Hant": "景色"
+  },
+  {
+    "id": "15E",
+    "en": "Village",
+    "zh-Hant": "村莊"
+  },
+  {
+    "id": "15F",
+    "en": "Vision",
+    "zh-Hant": "視力"
+  },
+  {
+    "id": "15G",
+    "en": "Visit",
+    "zh-Hant": "拜訪"
+  },
+  {
+    "id": "15H",
+    "en": "Voice",
+    "zh-Hant": "嗓音"
+  },
+  {
+    "id": "15I",
+    "en": "Wage",
+    "zh-Hant": "薪資"
+  },
+  {
+    "id": "15J",
+    "en": "Ways",
+    "zh-Hant": "方式"
+  },
+  {
+    "id": "15K",
+    "en": "Weather",
+    "zh-Hant": "天氣"
+  },
+  {
+    "id": "15L",
+    "en": "Week",
+    "zh-Hant": "星期"
+  },
+  {
+    "id": "15M",
+    "en": "Weight",
+    "zh-Hant": "重量"
+  },
+  {
+    "id": "15N",
+    "en": "Welfare",
+    "zh-Hant": "福利"
+  },
+  {
+    "id": "15O",
+    "en": "West",
+    "zh-Hant": "西方"
+  },
+  {
+    "id": "15P",
+    "en": "Wheat",
+    "zh-Hant": "小麥"
+  },
+  {
+    "id": "15Q",
+    "en": "Wife",
+    "zh-Hant": "妻子"
+  },
+  {
+    "id": "15R",
+    "en": "Will",
+    "zh-Hant": "意志"
+  },
+  {
+    "id": "15S",
+    "en": "Wine",
+    "zh-Hant": "葡萄酒"
+  },
+  {
+    "id": "15T",
+    "en": "Winter",
+    "zh-Hant": "冬天"
+  },
+  {
+    "id": "15U",
+    "en": "Woman",
+    "zh-Hant": "女人"
+  },
+  {
+    "id": "15V",
+    "en": "Word",
+    "zh-Hant": "詞語"
+  },
+  {
+    "id": "15W",
+    "en": "Work",
+    "zh-Hant": "工作"
+  },
+  {
+    "id": "15X",
+    "en": "World",
+    "zh-Hant": "世界"
+  },
+  {
+    "id": "15Y",
+    "en": "Writer",
+    "zh-Hant": "作家"
+  },
+  {
+    "id": "15Z",
+    "en": "Year",
+    "zh-Hant": "年"
+  },
+  {
+    "id": "160",
+    "en": "Yellow",
+    "zh-Hant": "黃色"
+  },
+  {
+    "id": "161",
+    "en": "Yesterday",
+    "zh-Hant": "昨天"
+  },
+  {
+    "id": "162",
+    "en": "Youth",
+    "zh-Hant": "青春"
   }
 ]

@@ -3,14 +3,17 @@
 | Source | Size | File and provenance |
 | --- | ---: | --- |
 | ZinkLu Encrypto | 757 Simplified Chinese and English pairs | [Pinned list](https://github.com/ZinkLu/decrypto-the-game/blob/9f990f173de3945e5ec232ffc4ac9d3cb20bd26e/server/internal/core/word_providers/words.txt) · [Author’s source and license notes](https://github.com/ZinkLu/decrypto-the-game/blob/9f990f173de3945e5ec232ffc4ac9d3cb20bd26e/README.md) |
-| Meta Decrypto research benchmark | 680 English entries | [Word list](https://github.com/facebookresearch/decrypto/blob/HEAD/src/env/decrypto_words.txt) · [Project notes](https://github.com/facebookresearch/decrypto) |
+| Word Relay original deck | 440 bilingual entries | [First revision](https://github.com/tszyaul6/word-relay/blob/9f9f212/cards.json) |
+| Meta Decrypto research benchmark | 680 English entries | [Pinned word list](https://github.com/facebookresearch/decrypto/blob/d79f6c266e50be6ff077cf91be030c1e3828a330/src/env/decrypto_words.txt) · [Paper describing the curated list](https://arxiv.org/abs/2506.20664) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | WhoaWhoa Decrypto web adaptation | 1,368 English entries | [Word list](https://github.com/WhoaWhoa/decrypto/blob/master/wordlist.txt) · [Project notes](https://github.com/WhoaWhoa/decrypto) |
 
-Word Relay uses **755 cards from ZinkLu’s author-compiled list**, localized for Taiwan. The benchmark and web adaptation are references for a future switch. Verify the terms for a candidate list before redistributing it. The [previous 440-card library](https://github.com/tszyaul6/word-relay/blob/0260c2a9077d4cde84684922de90fa396aea4ffb/cards.json) is available in Git history.
+The active deck contains **1,513 cards**. It keeps 755 ZinkLu entries, adds 301 from Word Relay’s original deck, and adds 457 from the benchmark. The merge removed 362 overlaps across the two added sources. It compared normalized English and Traditional Chinese labels independently and merged clear equivalents such as **Telephone / Phone**, **Harbor / Port**, and **Pine Tree / Pine**. WhoaWhoa’s list remains a reference because its repository has no published reuse license.
+
+The wording review aligned both languages to the same clueable meaning. Examples include **掉落 / Drop**, **兜帽 / Hood**, **洗衣房 / Laundry room**, **情人節 / Valentine’s Day**, and **水貨 / Parallel imports**. The earlier ZinkLu localization is recorded below.
 
 ## Switch the active deck
 
-Replace `cards.json` with 16–1,296 cards. Each entry needs a unique two-character uppercase alphanumeric `id`, an `en` label, and a `zh-Hant` label. Review both labels for duplicates and ambiguous senses. Run `npm run build`, copy `index.html` to `docs/index.html`, and commit both the library and the Pages build. Both phones must load the same build to join a room.
+Replace `cards.json` with 16–2,000 cards. Each entry needs a unique two- or three-character uppercase alphanumeric `id`, an `en` label, and a `zh-Hant` label. The build checks for duplicate labels in each language. Run `npm run build`, copy `index.html` to `docs/index.html`, and commit both the library and the Pages build. Both phones must load the same deck to join a room. Updating the deck starts a fresh room history.
 
 ## ZinkLu localization
 

@@ -21,4 +21,4 @@ The QR carries the previous card IDs and the upcoming host’s four card IDs in 
 
 ## Card library
 
-`cards.json` holds 755 English and Taiwan Traditional Chinese entries adapted from ZinkLu’s word list. See [card library sources and localization](CARD_LIBRARIES.md) for the original list, alternatives, and how to switch decks. See [third-party notices](THIRD_PARTY.md) for attribution.
+`cards.json` holds 1,513 English and Taiwan Traditional Chinese entries from ZinkLu’s list, Word Relay’s original deck, and the Decrypto research benchmark. The benchmark additions are licensed for noncommercial use. See [card library sources and localization](CARD_LIBRARIES.md) for the source counts, wording changes, and how to switch decks. See [third-party notices](THIRD_PARTY.md) for attribution.

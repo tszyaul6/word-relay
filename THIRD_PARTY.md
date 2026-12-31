@@ -38,3 +38,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Decrypto research benchmark word list
+
+The added benchmark entries adapt the curated keyword list from **The Decrypto Benchmark for Multi-Agent Reasoning and Theory of Mind** by Andrei Lupu, Timon Willi, and Jakob Foerster. Word Relay deduplicates the English keywords and provides Taiwan Traditional Chinese translations.
+
+- [Original word list](https://github.com/facebookresearch/decrypto/blob/d79f6c266e50be6ff077cf91be030c1e3828a330/src/env/decrypto_words.txt)
+- [Research paper](https://arxiv.org/abs/2506.20664)
+- [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/)

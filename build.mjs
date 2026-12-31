@@ -8,10 +8,21 @@ const filenames = [
   'QRMode', 'QRPolynomial', 'QRRSBlock', 'QRUtil', 'index'
 ];
 const cards = JSON.parse(await source('cards.json'));
-if (!Array.isArray(cards) || cards.length < 16 || cards.length > 1296 ||
-    cards.some(card => !/^[0-9A-Z]{2}$/.test(card.id) || !card.en?.trim() || !card['zh-Hant']?.trim()) ||
+const normalizeLabel = label => label.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+// 2,000 cards keep the used-card bitset and room metadata within the QR wire limit.
+if (!Array.isArray(cards) || cards.length < 16 || cards.length > 2000 ||
+    cards.some(card => !/^[0-9A-Z]{2,3}$/.test(card?.id) ||
+      ['en', 'zh-Hant'].some(language => typeof card[language] !== 'string' || !normalizeLabel(card[language]))) ||
     new Set(cards.map(card => card.id)).size !== cards.length) {
-  throw Error('Use 16–1,296 bilingual cards with unique two-character IDs.');
+  throw Error('Use 16–2,000 bilingual cards with unique two- or three-character IDs.');
+}
+for (const language of ['en', 'zh-Hant']) {
+  const labels = new Set();
+  for (const card of cards) {
+    const label = normalizeLabel(card[language]);
+    if (labels.has(label)) throw Error(`Duplicate ${language} card label: ${card[language]}`);
+    labels.add(label);
+  }
 }
 const json = JSON.stringify(cards);
 const version = createHash('sha256').update(json).digest('hex').slice(0, 12);
