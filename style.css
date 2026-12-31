@@ -244,28 +244,38 @@ body[data-view="countdown"] #app {
 }
 .countdown-screen {
   display: grid;
-  grid-template-rows: 1fr auto 1fr;
-  justify-items: center;
-  gap: clamp(8px, 3vmin, 26px);
+  grid-template-rows: auto minmax(0, 280px) auto;
+  align-content: center;
+  gap: clamp(8px, calc(var(--vh) * 3), 26px);
   text-align: center;
 }
-.countdown-screen h1 { align-self: end; font-size: clamp(1.4rem, 5vmin, 2.5rem); }
-.countdown-screen p { align-self: start; }
+.screen.countdown-screen h1 { font-size: clamp(1.4rem, calc(var(--vh) * 6), 2.5rem); }
+.countdown-screen p { margin: 0; }
+.countdown-dial {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+}
 .countdown-circle {
+  --dial-size: clamp(40px, calc(var(--viewport-height) - 150px), min(80vw, 280px));
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
-  inline-size: clamp(130px, 48vmin, 280px);
+  inline-size: var(--dial-size);
   aspect-ratio: 1;
   overflow: hidden;
   border: 3px solid var(--green);
   border-radius: 50%;
   background: var(--yellow);
-  font-size: clamp(4.4rem, 28vmin, 9.4rem);
+  font-size: calc(var(--dial-size) * .58);
   line-height: 1;
   font-weight: 950;
   font-variant-numeric: tabular-nums;
+}
+@supports (width: 1cqh) {
+  .countdown-circle { --dial-size: min(100cqw, 100cqh); }
 }
 @property --sweep-angle {
   syntax: "<angle>";
@@ -286,6 +296,9 @@ body[data-view="countdown"] #app {
 @keyframes countdown-sweep { to { --sweep-angle: 360deg; } }
 [hidden] { display: none !important; }
 @media (orientation: portrait) {
+  body[data-view="board"] .screen { height: min(100%, clamp(495px, 88vw, 670px)); }
+  .word strong { font-size: clamp(1rem, min(5.2vw, calc(var(--vh) * 5.5)), 1.75rem); }
+  .word [lang="en"] { font-size: clamp(1rem, min(5.6vw, calc(var(--vh) * 5.5)), 1.9rem); }
   .short-viewport body:is([data-view="share"], [data-view="scan"]) .topbar { display: none; }
   .art-keys b { font-size: clamp(.9rem, calc(var(--vh) * 3), 1.5rem); }
   .art-board { width: min(65%, 250px); width: min(65%, 110cqh, 250px); padding: 4%; }

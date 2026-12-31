@@ -601,8 +601,10 @@
   function countdown() {
     render('countdown', `<section class="screen countdown-screen">
       <h1>${bilingual('準備開牌', 'Get ready')}</h1>
-      <div class="countdown-circle">
-        <span id="countdown" role="status" aria-live="polite"></span>
+      <div class="countdown-dial">
+        <div class="countdown-circle">
+          <span id="countdown" role="status" aria-live="polite"></span>
+        </div>
       </div>
       <p>${bilingual('請將手機轉向自己的隊伍。', 'Turn the phone toward your team.')}</p>
     </section>`);
